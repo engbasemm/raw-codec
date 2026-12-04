@@ -79,7 +79,8 @@ ROWS = [("A", "L1 hyperprior ($\\lambda{=}0.05$) + JPEG XL residual", "l1_lin_l0
         ("F", "RAW-JointGAD codec L1 (stage 1) + learned residual, spatial context", "jgcodec_l0.05_s0", "l2sp_on_jgcodec_l0.05_s0_s0"),
         ("G", "Control: no L1, learned residual alone, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_nol1_r2_s0"),
         ("H", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, fractional mean, mixture, noise input (20k)", "l1_lin_l0.05_s0",
-         "l2spf_on_l1_lin_l0.05_s0_s0")]
+         "l2spf_on_l1_lin_l0.05_s0_s0"),
+        ("I", "as H, 50k steps", "l1_lin_l0.05_s0", "l2spf_on_l1_lin_l0.05_s0_50k_s0")]
 floor = None; lines = []
 for tag, label, l1run, l2run in ROWS:
     s = summary(l1run, l2run)
@@ -116,7 +117,8 @@ def boot(tot, ref, B=10000, seed=0):
 
 
 STAT_ROWS = [("D", "l2sp_on_l1_lin_l0.05_s0_s0"), ("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("F", "l2sp_on_jgcodec_l0.05_s0_s0"),
-             ("G", "l2sp_nol1_r2_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0")]
+             ("G", "l2sp_nol1_r2_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0"),
+             ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0")]
 stat_lines = []
 for tag, run in STAT_ROWS:
     d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
@@ -148,7 +150,8 @@ for tag, run in STAT_ROWS:
 # points of the floor's mean rate, bootstrap 95 % interval (10,000 resamples of files, seed 0), and files where D < G
 # also row H against row D (decision rule 2: adopt H if it beats D at >= 3 of 4 k with intervals excluding 0): gapHD* > 0 = H better
 for pre, run_a, run_b in (("gapDG", "l2sp_on_l1_lin_l0.05_s0_s0", "l2sp_nol1_r2_s0"),
-                          ("gapHD", "l2spf_on_l1_lin_l0.05_s0_s0", "l2sp_on_l1_lin_l0.05_s0_s0")):
+                          ("gapHD", "l2spf_on_l1_lin_l0.05_s0_s0", "l2sp_on_l1_lin_l0.05_s0_s0"),
+                          ("gapIE", "l2spf_on_l1_lin_l0.05_s0_50k_s0", "l2sp_on_l1_lin_l0.05_s0_50k_s0")):
   dD = jload(os.path.join(RUNS, run_a, "eval_val", "l2_learned.json"))
   dG = jload(os.path.join(RUNS, run_b, "eval_val", "l2_learned.json"))
   for k in KS:
@@ -176,7 +179,8 @@ def npix(stem):
         return sh[0] * sh[1] * sh[2]                                  # packed planes x H x W = sensor pixels
     except Exception:
         return None
-for tag, run in (("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0")):
+for tag, run in (("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0"),
+                  ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0")):
     d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
     for k in KS:
         base = f"swM{tag}{KN[k]}"

@@ -319,3 +319,5 @@ centred crop; or ask the NOD authors.
 - Row H + M0 switch: +2.5 / +6.2 / +6.3 / +3.7 % vs floor; +3.7 / +8.5 / +9.6 / +8.8 % vs simulcast. Macros swMH*, gapHD*.
 - The M0 numbers for row E were ad hoc before; now produced by make_numbers.py (same values).
 - Next: entropy-model screening (running), then a longer row H (50k, like E) as a candidate only after the screening; ask first.
+- 5 Dec 03:00 (author approved): row I = row H at 50k (row E's settings), `tools/queue_l2f_50k.sh`, after the screening.
+  Macros devI*, stI*, swMI*, gapIE* (I vs E) are \TODO until it finishes.
