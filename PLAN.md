@@ -321,3 +321,8 @@ centred crop; or ask the NOD authors.
 - Next: entropy-model screening (running), then a longer row H (50k, like E) as a candidate only after the screening; ask first.
 - 5 Dec 03:00 (author approved): row I = row H at 50k (row E's settings), `tools/queue_l2f_50k.sh`, after the screening.
   Macros devI*, stI*, swMI*, gapIE* (I vs E) are \TODO until it finishes.
+- 5 Dec 03:20 (author approved): stage-2 joint training on PASCAL RAW, `tools/queue_stage2_pascal.sh` → runs/stage2_pascal_R_l0.05_s0.
+  Waits for row I and PASCAL's DONE; then index, box calibration (train split vs data/PASCAL_RAW/png, `--ext .png`; stops if the
+  spread > 2 px), stage-1 conversion (done: 159 tensors), 12 epochs, val every epoch, seed 0, via run_job. Test split untouched.
+  Not yet queued: the matching baseline (same config without the codec loss), needed for gate G1a; ask the author.
+  GPU order: screening → row I → stage 2. PASCAL download: 14 parts, two streams, ~6 parts left at 01:40.

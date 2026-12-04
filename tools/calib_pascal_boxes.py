@@ -66,6 +66,7 @@ def to_ref(rgb_or_gray):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index"); ap.add_argument("--jpg"); ap.add_argument("--out"); ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--ext", default=".jpg")                         # the 600 x 400 PNGs of data/PASCAL_RAW/png work too
     ap.add_argument("--max-spread", type=float, default=2.0); ap.add_argument("--selftest")
     g = ap.parse_args()
     if g.selftest:
@@ -85,7 +86,7 @@ def main():
     rows = []
     for s in stems:
         P, off, _, _ = read_planes(idx[s]["nef"]); G, off = green_sensor(P, off)
-        ref = to_ref(Image.open(os.path.join(g.jpg, s + ".jpg")))
+        ref = to_ref(Image.open(os.path.join(g.jpg, s + g.ext)))
         p, sc = register(G, off, ref)
         rows.append(dict(stem=s, sx=p[0], sy=p[1], ox=p[2], oy=p[3], score=sc)); print(rows[-1], flush=True)
     A = np.array([[r["sx"], r["sy"], r["ox"], r["oy"]] for r in rows]); med = np.median(A, 0)
