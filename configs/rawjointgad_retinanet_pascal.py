@@ -1,5 +1,6 @@
 # RAW-JointGAD v0 on PASCAL RAW original NEFs (PLAN 2a), stage 2 (joint): RetinaNet-R50 with the RAW-JointGAD backbone
-# (MuZone4 -> stem F0 = L1 latent -> stages 1-4, path S) and the codec loss, balanced by learned uncertainties.
+# (MuZone4 -> stem F0 = L1 latent -> codec -> decoded F0_hat -> stages 1-4: path R, the detector at the receiver; author
+# decision 4 Dec 2026) and the codec loss, balanced by learned uncertainties. path='S' (stages on F0 before coding) for comparison.
 # Data: rawdet.pascal (NEF read on the fly, 4 Bayer planes, never resized; boxes through the measured calibration).
 # Splits: 'train' (90 % of the official train.txt), 'val' (10 %, design choices), 'test' (official val.txt, reported only).
 # Evaluation as paper 1: VOC mAP at IoU 0.5, 11 points, last epoch. Run from paper2_raw_codec with PYTHONPATH=. :
@@ -15,7 +16,7 @@ STAGE1 = None   # converted stage-1 checkpoint (tools/convert_stage1.py), set wi
 model = dict(
     type='RawJointGADRetinaNet', lmbda=0.05, uncertainty=True, aux_weight=1.0,
     data_preprocessor=dict(type='DetDataPreprocessor', mean=[0.0], std=[1.0], bgr_to_rgb=False, pad_size_divisor=32),
-    backbone=dict(type='RawJointGADResNet', depth=50, frozen_stages=-1, norm_eval=True,      # the stem is the latent: trains
+    backbone=dict(type='RawJointGADResNet', depth=50, frozen_stages=-1, norm_eval=True, path='R',   # the stem is the latent: trains
                   stem_from='torchvision://resnet50',
                   init_cfg=dict(type='Pretrained', checkpoint='torchvision://resnet50')),
     bbox_head=dict(num_classes=3))

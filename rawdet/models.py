@@ -1,14 +1,14 @@
 """RAW-JointGAD in MMDetection (PLAN 2a): backbone and detector. Load with custom_imports=dict(imports=['rawdet.models']) and
 paper2_raw_codec on PYTHONPATH (openmmlab env).
 
-RawJointGADResNet: ResNet with a 4-plane input. MuZone4 -> stem -> F0; F0 goes to the LatentCodec (L1: rate, x_hat) and to
-  stages 1-4 (path S, on board). The stem's 3-channel pretrained kernel is spread over the planes as (R, G/2, G/2, B).
+RawJointGADResNet: ResNet with a 4-plane input. MuZone4 -> stem -> F0 -> LatentCodec (L1: rate, x_hat, F0_hat). Stages 1-4
+  read F0_hat (path='R', default: the detector at the receiver, on the decoded L1; the detection loss reaches the codec's step,
+  the stem and MuZone4) or F0 (path='S': on board, before coding). The stem's 3-channel pretrained kernel is spread over the planes as (R, G/2, G/2, B).
 RawJointGADRetinaNet: RetinaNet whose loss adds the codec terms, balanced by learned uncertainties (Kendall et al. 2018):
   L = exp(-s_det) L_det + exp(-s_cod) (R + lambda D_noise) + s_det + s_cod, plus the entropy bottleneck's auxiliary loss
   (which reaches only its quantiles). R in bits per sensor pixel; D_noise = mean(((x_hat - x) / sigma(x))^2) over the valid
   (unpadded) area, sigma from the per-file noise fit carried in the data sample's metainfo (noise, black, white).
 The pipeline must not resize: the noise model and the Bayer grid hold only at native resolution (crop instead).
-Path R (detection on the decoded x_hat) is not in v0.
 """
 import math
 import os
@@ -32,13 +32,15 @@ SCALES = torch.exp(torch.linspace(math.log(0.11), math.log(256.0), 64)).tolist()
 
 @MODELS.register_module()
 class RawJointGADResNet(ResNet):
-    def __init__(self, codec=None, muzone=True, stem_from="torchvision://resnet50", **kwargs):
+    def __init__(self, codec=None, muzone=True, stem_from="torchvision://resnet50", path="R", **kwargs):
         kwargs.pop("in_channels", None)
         assert kwargs.get("frozen_stages", -1) < 0, "the stem is the L1 latent and must train: set frozen_stages=-1"
         super().__init__(in_channels=4, **kwargs)
         self.muzone = MuZone4() if muzone else nn.Identity()
         self.codec = LatentCodec(M=self.stem_channels if hasattr(self, "stem_channels") else 64, **(codec or {}))
         self.stem_from = stem_from
+        assert path in ("R", "S"), path
+        self.path = path
         self.codec_out = None
 
     def init_weights(self):
@@ -60,9 +62,10 @@ class RawJointGADResNet(ResNet):
 
     def forward(self, x):
         f0 = self.stem_f0(x)
-        self.codec_out = self.codec(f0) if self.training else None
+        co = self.codec(f0, synth=self.training) if (self.training or self.path == "R") else None
+        self.codec_out = co if self.training else None
         outs = []
-        h = f0
+        h = co["f0_hat"] if self.path == "R" else f0
         for i, name in enumerate(self.res_layers):
             h = getattr(self, name)(h)
             if i in self.out_indices:

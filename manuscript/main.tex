@@ -155,16 +155,21 @@ context~\cite{he2021checkerboard}. A synthesis transform with attention blocks~\
 planes. The receiver runs the detector's stages 1--4 and head on the decoded $\hat F_0$ (path R, as in split
 inference~\cite{eimon2025fctm}), so the detector's accuracy depends on the L1 rate, and the detection loss reaches the codec
 through $\hat F_0$; rate--accuracy curves are reported over $\lambda$. On board, the same stages may read $F_0$ before coding
-(path S), which needs no bits. \TODO{implement path R in stage 2; until then the detection loss does not reach the codec}
+(path S), which needs no bits. On path R the receiver's $\hat F_0$ is $(\lfloor y-\mu\rceil+\mu)\cdot\Delta$, with $y=F_0/\Delta$, $\mu$ the
+predicted mean and $\Delta$ the learned step; in training the rounding passes the gradient straight through, so the detection
+loss trains $\Delta$, the stem and $\mu$Zone but not the entropy model, which only sets the rate. At inference the stages read
+exactly the bitstream decoder's output (both checked by test).
 Distortion is measured in noise units, $D = \mathrm{mean}\big(((\hat x - x)/\sigma(x))^2\big)$. Losses are balanced by learned
 uncertainties~\cite{kendall2018multi}: $L = e^{-s_1}L_\mathrm{det} + e^{-s_2}(R + \lambda D) + s_1 + s_2$.
 During development we also use L1 codecs with a separate analysis transform (hyperprior, and hyperprior with checkerboard).
 
 \begin{figure}[!tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/tikz_l1}}
-\caption{RAW-JointGAD task layer. The stem output $F_0$ is both the detector's feature and the L1 latent. Dashed: where each
-loss sends its gradient. The detection loss trains the stages and the stem but not the codec; the rate--distortion loss trains
-the codec, the stem and $\mu$Zone. Both routes are checked by unit test.}
+\caption{RAW-JointGAD task layer. The stem output $F_0$ is the L1 latent, and the detector at the receiver reads its decoded
+version $\hat F_0$. Dashed: where each
+loss sends its gradient. On path R (shown) the detector reads the decoded $\hat F_0$, so the detection loss also reaches the
+codec's quantisation step; on path S it reads $F_0$ and does not reach the codec. The rate--distortion loss trains the codec, the
+stem and $\mu$Zone. All routes are checked by unit test.}
 \label{fig:l1}
 \end{figure}
 

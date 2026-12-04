@@ -272,3 +272,4 @@ loss reaches the codec through it, rate-accuracy curves; path S stays as the on-
 reviews/make_response_pdf.py); review stored as reviews/paper2_v1.0_review.pdf. Copies on SSD 02_Academic/PHDWork. Not sent yet
 (waits for row G + SIDD).
 4 Dec, 21:00: git repo created locally (branch main, tags v1.1, v1.2), remote to be git@github.com:engbasemm/raw-codec.git (private). Draft and response -> v1.2 with the repo link; package manuscript/paper2_supervisor_package_v1.2.zip (v1.1 package removed; v1.1 stays as git tag).
+4 Dec, 21:40: path R implemented (rawcodec/jointgad.py f0_hat; rawdet/models.py path='R' default; config path='R'); tools/test_jointgad.py 13/13 PASS incl. gradient routing for both paths and decoder equality; tools/test_joint_config.py ALL PASS. Fig. 3 redrawn for path R. LOD checked: its RAW PNGs are demosaiced 3-channel 1200x800, not sensor data -> unusable for the codec.

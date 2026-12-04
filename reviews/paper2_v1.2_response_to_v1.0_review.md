@@ -42,7 +42,8 @@ Status: **done**, **running** (queued on the machine), **planned**, or **decisio
 **4. The system model is inconsistent (path S versus path R).** Agreed.
 - **Decided: path R.** The receiver runs detector stages 1–4 on the decoded F̂0, as in feature-coding split inference. The
   detection loss reaches the codec through it, and we report rate–accuracy curves over λ. Path S stays as the on-board use.
-  The text is updated; the code change for stage 2 is in progress.
+  Implemented and tested on CPU: in training the rounding passes the gradient straight through, so the detection loss
+  trains the quantisation step, the stem and μZone; at inference the detector reads exactly the bitstream decoder's output.
 
 **5. The guarantee is weaker than stated.**
 - **Done (text):** the limitations section now says that a one-code difference in the decoder's L1 can break the bound

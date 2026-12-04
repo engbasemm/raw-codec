@@ -5,9 +5,13 @@
       -> ResNet stem (conv 7x7 s2, BN, ReLU, max-pool s2): F0, 64 channels at 1/4 of the packed grid = the L1 latent
       -> LatentCodec: y = F0 / step (learned per-channel step), hyperprior + checkerboard context, real rANS bitstreams
       -> synthesis g_s: y_hat * step -> x_hat (4 planes, linear) ; distortion in noise units, D = mean(((x_hat - x) / sigma(x))^2)
-    and on board the detector's stages 1-4 read F0 itself (path S).
+    and the detector's stages 1-4 read either
+      path R (default since 4 Dec 2026, author decision): the decoded latent F0_hat = (round(y - mean) + mean) * step, i.e. what
+        the receiver gets from the L1 bitstream (split inference). In training the rounding is a straight-through estimate, so
+        the detection loss reaches the step, the stem and MuZone4 (not the entropy model, which only sets the rate). At
+        inference F0_hat equals the bitstream decoder's y_hat * step (checked by tools/test_jointgad.py).
+      path S: F0 itself, on board, before coding (no bits; the detector's accuracy does not depend on the rate).
 The rate and distortion gradients reach the codec, the stem and MuZone4 only: stages 1-4 are not on the codec's path.
-Path R (the detector on the decoded x_hat) is not in this first version (v0).
 
 F0's grid must be divisible by 4 (hyper-analysis) and even (checkerboard squeeze): packed input divisible by 16.
 """
@@ -77,7 +81,7 @@ class LatentCodec(nn.Module):
     def _params(self, hyper, ctx):
         return self.entropy_parameters(torch.cat([hyper, ctx], 1)).chunk(2, 1)
 
-    def forward(self, f0):
+    def forward(self, f0, synth=True):
         step = torch.exp(self.log_step)
         y = f0 / step
         z = self.h_a(y)
@@ -89,8 +93,9 @@ class LatentCodec(nn.Module):
         s_n, m_n = self._params(hyper, self.context_prediction(y_anchor))
         scales, means = torch.where(am, s_a, s_n), torch.where(am, m_a, m_n)
         _, y_lik = self.gaussian_conditional(y, scales, means=means)
-        x_hat = self.g_s((ste_round(y - means) + means) * step)
-        return {"x_hat": x_hat, "likelihoods": {"y": y_lik, "z": z_lik}}
+        f0_hat = (ste_round(y - means) + means) * step          # = the decoder's y_hat * step at inference
+        x_hat = self.g_s(f0_hat) if synth else None
+        return {"x_hat": x_hat, "f0_hat": f0_hat, "likelihoods": {"y": y_lik, "z": z_lik}}
 
     @torch.no_grad()
     def compress(self, f0):

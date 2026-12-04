@@ -3,7 +3,9 @@
 1. MuZone4 starts as paper 1's core (same scalars) and keeps planes separate.
 2. Latent codec: real bitstreams decode deterministically; every y_hat is within 0.5 of y around its mean (rounding only).
 3. Detector loss on a synthetic batch (4 planes, boxes, noise metadata), backward.
-4. Gradient routing: the codec loss reaches codec + stem + MuZone4 and not stages 1-4; the detection loss does not reach the codec.
+4. Gradient routing: the codec loss reaches codec + stem + MuZone4 and not stages 1-4. The detection loss: path S, stem + stages,
+   not the codec; path R (default), also the codec's quantisation step (log_step), and never the entropy model or the synthesis.
+5. Path R at inference: the stages read exactly the bitstream decoder's y_hat * step (what the receiver has).
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -35,6 +37,7 @@ m.type = "RawJointGADRetinaNet"; m.lmbda = 0.01
 m.data_preprocessor = dict(type="DetDataPreprocessor", mean=[0.0], std=[1.0], bgr_to_rgb=False, pad_size_divisor=32)
 m.backbone.type = "RawJointGADResNet"; m.backbone.stem_from = None; m.backbone.init_cfg = None; m.backbone.frozen_stages = -1   # the stem is the latent: it must train
 m.bbox_head.num_classes = 3
+m.backbone.path = "S"
 det = MODELS.build(m); det.init_weights()
 bb = det.backbone
 bb.eval(); bb.update()
@@ -73,5 +76,38 @@ res.append(ok(g_cod["codec"] and g_cod["stem"] and g_cod["muzone"] and not g_cod
 losses = det.loss(inp, ds)
 g_det = grads(sum(sum(v) if isinstance(v, (list, tuple)) else v for k, v in losses.items() if k.startswith("loss_") and k not in
                   ("loss_codec", "loss_uncert", "loss_aux")))
-res.append(ok(not g_det["codec"] and g_det["stem"] and g_det["layer1"], f"detection loss reaches stem + stages, not the codec: {g_det}"))
+res.append(ok(not g_det["codec"] and g_det["stem"] and g_det["layer1"], f"path S: detection loss reaches stem + stages, not the codec: {g_det}"))
+
+# 4b: path R
+m.backbone.path = "R"
+torch.manual_seed(0); det = MODELS.build(m); det.init_weights(); bb = det.backbone; det.train()
+def grads_r(loss):
+    det.zero_grad(set_to_none=True); loss.backward(retain_graph=True)
+    has = lambda ps: any(p.grad is not None and p.grad.abs().sum() > 0 for p in ps)
+    c = bb.codec
+    return dict(step=has([c.log_step]), entropy=has(list(c.entropy_parameters.parameters()) + list(c.h_s.parameters())),
+                synth=has(c.g_s.parameters()), stem=has(bb.conv1.parameters()), muzone=has(bb.muzone.parameters()),
+                layer1=has(bb.layer1.parameters()))
+losses = det.loss(inp, ds)
+tot, logs = det.parse_losses(losses)
+res.append(ok(torch.isfinite(tot).item(), "path R: detector loss finite: " + ", ".join(f"{k} {float(v):.3f}" for k, v in logs.items())))
+g = grads_r(sum(sum(v) if isinstance(v, (list, tuple)) else v for k, v in det.loss(inp, ds).items() if k.startswith("loss_") and k not in
+                ("loss_codec", "loss_uncert", "loss_aux")))
+res.append(ok(g["step"] and g["stem"] and g["muzone"] and g["layer1"] and not g["entropy"] and not g["synth"],
+              f"path R: detection loss reaches the codec step, stem, MuZone4 and stages; not the entropy model or synthesis: {g}"))
+g = grads_r(det.loss(inp, ds)["loss_codec"])
+res.append(ok(g["step"] and g["entropy"] and g["synth"] and g["stem"] and not g["layer1"], f"path R: codec loss reaches codec/stem only: {g}"))
+
+# 5: path R at inference = what the bitstream decoder gives
+bb.eval(); bb.update()
+xin = torch.rand(1, 4, 64, 96) * 0.3
+with torch.no_grad():
+    f0 = bb.stem_f0(xin); fh = bb.codec(f0, synth=False)["f0_hat"]
+    c = bb.codec.compress(f0); dec = bb.codec.decompress(c["strings"], c["shape"])
+    ref = dec["y_hat"] * torch.exp(bb.codec.log_step)
+err = float((fh - ref).abs().max())
+res.append(ok(err < 1e-4, f"path R at inference: stages read the decoder's F0_hat (max difference {err:.2e})"))
+with torch.no_grad():
+    outs = bb(xin)
+res.append(ok(len(outs) == 4 and bb.codec_out is None, "path R at inference: backbone runs on F0_hat, no training outputs kept"))
 print("ALL PASS" if all(res) else "SOME FAILED")
