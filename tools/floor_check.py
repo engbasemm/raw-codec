@@ -60,10 +60,12 @@ def load(path):
     raise ValueError(f"unexpected CFA {names}")
 
 
-def noise_fit(p, black, white):
+def noise_fit(p, black, white, lo=None):
+    """lo: lowest unclipped value for block selection (default black + 1; NOD index uses the sensor minimum + 1 as a fallback
+    for night frames where no 8 x 8 block lies fully above black, since D750 values are not clipped at black)."""
     h, w = p.shape[0] // 8 * 8, p.shape[1] // 8 * 8
     b = p[:h, :w].reshape(h // 8, 8, w // 8, 8).swapaxes(1, 2).reshape(-1, 64).astype(float)
-    ok = (b.min(1) > black + 1) & (b.max(1) < white - 1)
+    ok = (b.min(1) > (black + 1 if lo is None else lo)) & (b.max(1) < white - 1)
     b = b[ok]
     d = (b.reshape(-1, 8, 8)[:, :, 1:] - b.reshape(-1, 8, 8)[:, :, :-1]).reshape(len(b), -1) / np.sqrt(2)
     mad = np.median(np.abs(d - np.median(d, 1, keepdims=True)), 1)

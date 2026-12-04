@@ -307,3 +307,6 @@ centred crop; or ask the NOD authors.
   score < 0.5 or > 60 px from the median are flagged and use the median. Loader (`rawdet/pascal.py`) uses `images[stem]` when `use`.
   `tools/queue_nod_calib.sh` follows the download (reindex + calibrate every 30 min, final pass after the download exits);
   output `evidence/nod/calib_perimage.json`, log `logs/queue_nod_calib.log`.
+- NOD noise fit (5 Dec 01:50): black + 1 block rule gave degenerate fits on 231/1098 night frames (ISO 12800; D750 not clipped at
+  black, min 284). NOD index now selects blocks above sensor min + 1 (`noise_lo`); agrees with the old rule where it was healthy
+  (~10 % in sigma). Degenerate left: 23/1116; open. Matters for the noise-normalised distortion in joint training on NOD.

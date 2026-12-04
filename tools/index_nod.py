@@ -25,10 +25,19 @@ def one(args):
         P, off, black, white = read_planes(nef)
     except Exception as e:
         return stem, None, str(e)[:120]
-    fits = [noise_fit(p, black, white) for p in P]
+    # Noise-fit block selection for NOD (5 Dec 2026): blocks above the sensor minimum + 1, not above black + 1. D750 values are
+    # not clipped at black (minimum 284 for black 600), and at ISO 12800 about half of a night frame is below black, so the
+    # black + 1 rule kept only bright blocks: 231 / 1098 images had a degenerate fit (sigma at black = 0.5 DN) or none.
+    # Where the black + 1 fit is healthy the two agree within ~10 % in sigma over 0-1000 DN (12-image check, PLAN.md).
+    lo = float(P.min()) + 1
+    try:
+        fits = [noise_fit(p, black, white, lo=lo) for p in P]
+    except Exception as e:
+        return stem, None, "noise fit: " + str(e)[:100]
     return stem, dict(nef=nef, split=split, offset=list(off), black=black, white=white, shape=list(P.shape),
                       noise=[dict(a=float(a), b=float(c)) for a, c, _ in fits], ann_size=[3936, 2624],
-                      boxes_ref=boxes.tolist(), labels=labels.tolist(), difficult=[0] * len(labels)), ""
+                      boxes_ref=boxes.tolist(), labels=labels.tolist(), difficult=[0] * len(labels),
+                      noise_lo=lo), ""
 
 
 def main():
