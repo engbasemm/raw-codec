@@ -43,13 +43,13 @@ def sample(G, off, p, shape):
     return ndimage.map_coordinates(G, [(v - off[0]) / 2 - 0.5, (u - off[1]) / 2 - 0.5], order=1, mode="nearest")
 
 
-def register(G, off, ref):
+def register(G, off, ref, x0=X0, starts=(-6, 0, 6)):
     fr = feat(ref)
     cost = lambda p: -float((feat(sample(G, off, p, ref.shape)) * fr).mean())
     best = None
-    for dx in (-6, 0, 6):                                           # a few starts: the offsets are not known to a pixel
-        for dy in (-6, 0, 6):
-            r = optimize.minimize(cost, X0 + [0, 0, dx, dy], method="Nelder-Mead",
+    for dx in starts:                                               # a few starts: the offsets are not known to a pixel
+        for dy in starts:
+            r = optimize.minimize(cost, np.asarray(x0, float) + [0, 0, dx, dy], method="Nelder-Mead",
                                   options=dict(xatol=0.02, fatol=1e-5, maxiter=600, initial_simplex=None))
             if best is None or r.fun < best.fun:
                 best = r

@@ -25,7 +25,10 @@ import argparse, glob, json, os, time
 
 os.environ.setdefault("OMP_NUM_THREADS", "4")
 import numpy as np
-import imagecodecs as ic
+try:
+    import imagecodecs as ic
+except ImportError:                 # the openmmlab env (index tools) needs only noise_fit / load
+    ic = None
 import rawpy
 
 KS = [0.0, 0.25, 0.5, 1.0]

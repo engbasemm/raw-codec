@@ -123,7 +123,7 @@ if _MM:
             for stem, e in sorted(idx.items()):
                 if e["split"] != self.split:
                     continue
-                b = map_boxes(np.array(e["boxes600"], np.float32).reshape(-1, 4), calib, e["offset"])
+                b = map_boxes(np.array(e.get("boxes_ref", e.get("boxes600")), np.float32).reshape(-1, 4), calib, e["offset"])
                 inst = [dict(bbox=bb.tolist(), bbox_label=int(l), ignore_flag=int(d))
                         for bb, l, d in zip(b, e["labels"], e["difficult"])]
                 nef = e["nef"] if os.path.isabs(e["nef"]) or not self.nef_root else os.path.join(self.nef_root, e["nef"])
