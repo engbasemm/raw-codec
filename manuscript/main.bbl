@@ -1,4 +1,4 @@
-\begin{thebibliography}{38}
+\begin{thebibliography}{39}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -277,6 +277,15 @@ Igor Morawski, Yu-An Chen, Yu-Sheng Lin, and Winston~H. Hsu.
 \newblock In \emph{Proceedings of the British Machine Vision Conference 2021},
   BMVC 2021. British Machine Vision Association, 2021.
 \newblock \doi{10.5244/c.35.317}.
+
+\bibitem[Morawski et~al.(2022)Morawski, Chen, Lin, Dangi, He, and
+  Hsu]{morawski2022genisp}
+Igor Morawski, Yu-An Chen, Yu-Sheng Lin, Shusil Dangi, Kai He, and Winston~H.
+  Hsu.
+\newblock {GenISP}: Neural {ISP} for low-light machine cognition.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR) Workshops}, pages 630--639, 2022.
+\newblock RAW-NOD annotations: github.com/igor-morawski/RAW-NOD.
 
 \bibitem[Ball{\'e} et~al.(2019)Ball{\'e}, Johnston, and
   Minnen]{balle2019integer}

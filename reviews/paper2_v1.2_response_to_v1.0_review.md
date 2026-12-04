@@ -28,7 +28,7 @@ Status: **done**, **running** (queued on the machine), **planned**, or **decisio
   1 % of the true σ, but the noise is heavy-tailed (kurtosis 6.5). For a given variance the Gaussian has the largest entropy,
   so the Gaussian bound, ours and the estimate in the review alike, may be too high. The SIDD-CC download finishes tonight;
   then the limit is recomputed with the measured noise law.
-- **Done (decided by the authors):** both forms. G1a, the primary gate, is detection on PASCAL RAW and AODRaw. G1b, the rate
+- **Done (decided by the authors):** both forms. G1a, the primary gate, is detection on PASCAL RAW and NOD. G1b, the rate
   gate, is the fraction of the floor's excess over the noise limit that is closed, reported also against simulcast. The
   thresholds are still to be fixed, before any test run.
 
@@ -62,7 +62,10 @@ Status: **done**, **running** (queued on the machine), **planned**, or **decisio
 - **Planned:** many crops or full frames per file, 3 seeds, a held-out split by maker, ISO strata.
 
 **7. The detection data are too weak.**
-- **Decided:** AODRaw is the second labelled dataset (mandatory gate G3), with three seeds.
+- **Decided:** NOD, Nikon D750 set (Morawski et al. 2021; RAW-NOD annotations), is the second labelled dataset (mandatory
+  gate G3), with three seeds. It has real 14-bit Bayer NEFs at night and three classes. We use all 400 test and 400 validation
+  images and 1,888 of the 3,206 training images (fixed random subset, seed 0; 38 GB; download running). AODRaw was our first
+  choice, but its RAW is only on Baidu/TeraBox (435 GB) and cannot be fetched by script; it stays an option.
 - **Open:** whether the PASCAL RAW NEFs (Nikon D3200) use lossy compression will be checked as soon as the full archive is
   in (download running, about 110 GB left).
 

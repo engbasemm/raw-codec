@@ -50,7 +50,7 @@ quantiser whose bins guarantee the bound by construction. We also show how far a
 level, the residual is mostly sensor noise, and its entropy, computed from each capture's own noise fit, caps the saving
 that any coder can make against JPEG~XL for $k\le0.5$ (development estimate: from \nbZeroMax\,\% at $k=0$ to \nbHalfMax\,\% at $k=0.5$). The value of learning therefore lies in the task layer: the detector runs on L1 at a small
 fraction of the RAW rate, and the RAW stays recoverable within the noise. \TODO{rates and detection accuracy on PASCAL RAW and
-AODRaw}.
+NOD}.
 \end{abstract}
 
 \begin{figure}[!tbp]
@@ -209,10 +209,10 @@ saving of the mean rate over files, with a paired bootstrap 95\,\% interval (10,
 files that win.
 \textbf{Gates.} G1 was first fixed as ``L1+L2 at least 15\,\% below the floor at every $k$''; the noise limit
 (Section~\ref{sec:limit}) shows that no coder can meet it for $k\le0.5$, so it was revised on 4 Dec 2026, before any
-test-split run, into two gates. G1a (detection, primary): on PASCAL RAW and on AODRaw the detector at the receiver, reading
+test-split run, into two gates. G1a (detection, primary): on PASCAL RAW and on NOD the detector at the receiver, reading
 the decoded L1 (path R), reaches the mAP of the same detector on uncompressed RAW within \TODO{margin, e.g.\ 1 point} at an L1
 rate of at most \TODO{rate}. G1b (rate): L1+L2 meets the bound at every pixel and closes at least \TODO{fraction} of the
-floor's excess over the noise limit of each file at $k\in\{0.25,0.5\}$, reported also against simulcast; G2, a clear separation from JointGAD; G3, AODRaw~\cite{li2024aodraw} as the second labelled dataset (mandatory); G4, an ISP-recoverability test; G5, comparisons
+floor's excess over the noise limit of each file at $k\in\{0.25,0.5\}$, reported also against simulcast; G2, a clear separation from JointGAD; G3, NOD~\cite{morawski2021nod,morawski2022genisp} (Nikon D750 set) as the second labelled dataset (mandatory); G4, an ISP-recoverability test; G5, comparisons
 with standard and learned codec baselines. \TODO{G2--G5 details}
 
 \section{Development results (validation crops, one seed)}\label{sec:dev}
@@ -357,10 +357,13 @@ decoded neighbours buys at most about a tenth of the bits.}
 \item Classical noise-bound baselines: JPEG-LS near-lossless and JPEG~XL after a variance-stabilising transform; DLPR with
   that transform; JPEG~XS; RAWIC at $k=0$. Integer L1 for deterministic decoding. Complexity (operations per pixel, time,
   memory).
-\item RAW-JointGAD on PASCAL RAW and AODRaw: stage-1 codec pre-training (running), joint training with RetinaNet-R50 on
+\item RAW-JointGAD on PASCAL RAW and NOD: stage-1 codec pre-training (running), joint training with RetinaNet-R50 on
   path R, rate--accuracy curves against the uncompressed-RAW detector and against a decoupled codec followed by a detector.
 \item Baselines for G5 and the ISP-recoverability test for G4. \TODO{choose}
-\item AODRaw~\cite{li2024aodraw} as the second labelled dataset (decided 4 Dec 2026), with three seeds.
+\item NOD~\cite{morawski2021nod,morawski2022genisp}, Nikon D750 set, as the second labelled dataset (decided 4 Dec 2026): 14-bit
+  Bayer NEF, night scenes, person/bicycle/car; all 400 test and 400 validation images of the official split and 1,888 of the
+  3,206 training images (fixed random subset, seed 0; 38 GB); three seeds. AODRaw (62 classes) is distributed only through
+  file-hosting services that cannot be scripted, and is kept as an option.
 \item G4 as a quantitative test: bias and photon-transfer curves on flat patches before and after coding, post-ISP error and
   shadow lift, banding, and training on decoded RAW; subtractive dithering~\cite{bernstein2010sqrt} if bias appears.
 \end{enumerate}
