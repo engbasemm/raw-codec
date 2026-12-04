@@ -289,3 +289,12 @@ tools/test_l2f.py ALL PASS; smoke train + real-bitstream eval pass) queued after
 architecture_options.md (use cases U1-U4, methods M0-M9, decision rules fixed before results) and an entropy-model screening on
 the frozen JointGAD front (rawcodec/screen_entropy.py; hyper, ckbd, charm, charm_attn, ar; causality tested), queued after row H
 (tools/queue_screen_entropy.sh).
+4 Dec, 23:55: NOD box frame (val images only; evidence/nod/). Facts: NOD boxes are clipped to 3936x2624 (= the camera JPEG size);
+the NEF and NOD's own rawpy JPEGs (Nikon_rawpy.zip, 30 fetched) are 3968x2640; raw_new and rawpy_new boxes are identical.
+(1) registration against the embedded camera JPEG: scale 0.97-0.99, offsets ~(58, 32) varying per image (lens correction), spread
+26x65 px -> refused by the 2 px rule (calib_val30.json). (2) box-edge score on rawpy JPEGs: too weak (2 % contrast;
+calib_edges_val30.json). (3) COCO Faster R-CNN on rawpy JPEGs, 95 matched boxes in 25 images (calib_detector_val30.json): centre
+shift (+20.2, +6.9) px, CI [13.7, 26.3] x [2.6, 17.4]; centred crop (16, 8) inside, (0, 0) outside; the x shift falls with x
+(-13 px per 1000 px, CI [-20, -6]), i.e. a scale ~0.987 as the camera-JPEG mapping, not a pure crop. Median |residual| ~28-30 px
+under both models (detector/annotation noise): not decisive. OPEN, author's call: camera-JPEG mapping (per image or median) vs
+centred crop; or ask the NOD authors.
