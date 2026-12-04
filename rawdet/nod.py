@@ -42,6 +42,6 @@ try:
 
     @DATASETS.register_module()
     class NODRawNEF(PascalRawNEF):
-        """ann_file: index JSON of tools/index_nod.py (boxes in 'boxes_ref'); calib_file: JSON of tools/calib_nod_boxes.py."""
+        """ann_file: index JSON of tools/index_nod.py (boxes in 'boxes_ref'); calib_file: JSON of tools/calib_nod_perimage.py (per-image, median fallback)."""
 except ImportError:
     pass

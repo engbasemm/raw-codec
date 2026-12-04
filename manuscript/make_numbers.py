@@ -142,6 +142,25 @@ for tag, run in STAT_ROWS:
         k = cells[i][0]; kk = {"0.0": "0", "1.0": "1"}.get(k, k)
         stat_lines.append(f"{tag if i == 0 else ''} & {kk} & {cells[i][1]} & {cells[i + 1][1]} \\\\")
     stat_lines.append("\\addlinespace")
+# ---------- does L1 help L2? row D (L1 + learned L2) against row G (learned L2 alone), paired over the same files: the gap in
+# points of the floor's mean rate, bootstrap 95 % interval (10,000 resamples of files, seed 0), and files where D < G
+dD = jload(os.path.join(RUNS, "l2sp_on_l1_lin_l0.05_s0_s0", "eval_val", "l2_learned.json"))
+dG = jload(os.path.join(RUNS, "l2sp_nol1_r2_s0", "eval_val", "l2_learned.json"))
+for k in KS:
+    base = f"gapDG{KN[k]}"
+    if not (dD and dG):
+        for x in ("", "Lo", "Hi", "Wins"):
+            mac(base + x, todo("rows D and G"))
+        continue
+    A = {r["file"]: r for r in dD["rows"]}; Bg = {r["file"]: r for r in dG["rows"]}; fs = sorted(set(A) & set(Bg))
+    d = [A[f]["res"][f"k{k}"]["total_bpp"] for f in fs]; g = [Bg[f]["res"][f"k{k}"]["total_bpp"] for f in fs]
+    fl = [A[f]["res"][f"k{k}"]["floor_bpp"] for f in fs]
+    gap = lambda ix: 100 * (sum(g[i] for i in ix) - sum(d[i] for i in ix)) / sum(fl[i] for i in ix)
+    rng = random.Random(0); n = len(fs); vals = sorted(gap([rng.randrange(n) for _ in range(n)]) for _ in range(10000))
+    mac(base, f"{gap(range(n)):.1f}"); mac(base + "Lo", f"{vals[250]:.1f}"); mac(base + "Hi", f"{vals[9749]:.1f}")
+    mac(base + "Wins", f"{sum(1 for a, b in zip(d, g) if a < b)}/{n}")
+
+
 # ---------- noise limit (tools/noise_bound.py) and where the L2 bits go (tools/l2_breakdown.py), validation crops
 nb = jload(os.path.join(EVID, "noise_bound_val.json"))
 if nb:

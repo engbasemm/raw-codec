@@ -128,6 +128,6 @@ Sequential passes are counted for one 24 MP frame (packed 3000 × 2000; latent 7
 
 | Run | Status | Result |
 |---|---|---|
-| Row G (`runs/l2sp_nol1_r2_s0`) | pending | — |
+| Row G (`runs/l2sp_nol1_r2_s0`) | done 5 Dec 00:41 | Learned L2 alone loses to the floor by 18.0 / 18.2 / 23.4 / 38.3 % (k = 0 / 0.25 / 0.5 / 1). Row D beats it on 46/46 files at every k, by 13.2 / 22.4 / 25.1 / 28.9 points of the floor (bootstrap CIs 11–36, all exclude 0; macros `gapDG*`). **Rule 3: L1 helps L2; the layered design stands and M9 stays a candidate.** |
 | Row H (`runs/l2spf_on_l1_lin_l0.05_s0_s0`) | pending | — |
 | Screen: hyper, ckbd, charm, charm_attn, ar (`runs/screen_*_s0`) | pending | — |

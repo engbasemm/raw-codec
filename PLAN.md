@@ -298,3 +298,12 @@ shift (+20.2, +6.9) px, CI [13.7, 26.3] x [2.6, 17.4]; centred crop (16, 8) insi
 (-13 px per 1000 px, CI [-20, -6]), i.e. a scale ~0.987 as the camera-JPEG mapping, not a pure crop. Median |residual| ~28-30 px
 under both models (detector/annotation noise): not decisive. OPEN, author's call: camera-JPEG mapping (per image or median) vs
 centred crop; or ask the NOD authors.
+
+### 5 Dec 2026, 01:30 · row G in; NOD per-image box mapping started
+- Row G (no L1): −18.0 / −18.2 / −23.4 / −38.3 % vs the floor. Row D better on 46/46 files at every k, gap 13–29 points (CIs exclude 0).
+  Decision rule 3: L1 helps L2 → layered design kept, M9 a candidate. Macros `gapDG*` in make_numbers.py.
+- NOD box frame, author's decision: per-image camera-JPEG mapping. `tools/calib_nod_perimage.py` (one start from the val30 median,
+  D = 8 then D = 4, ~7 s/image; matches the 9-start fits within 0.3 px on 4 of 5 checks and beats it on DSC_0586). Images with
+  score < 0.5 or > 60 px from the median are flagged and use the median. Loader (`rawdet/pascal.py`) uses `images[stem]` when `use`.
+  `tools/queue_nod_calib.sh` follows the download (reindex + calibrate every 30 min, final pass after the download exits);
+  output `evidence/nod/calib_perimage.json`, log `logs/queue_nod_calib.log`.
