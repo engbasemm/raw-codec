@@ -1,9 +1,10 @@
 # Paper 2 — response to the review of draft v1.0
 
-**Draft reviewed:** v1.0 (4 December 2026, 5 pages). **This response comes with:** draft v1.1 (4 December 2026, 12 pages),
-package `paper2_supervisor_package_v1.1.zip`.
+**Draft reviewed:** v1.0 (4 December 2026, 5 pages). **This response comes with:** draft v1.2 (4 December 2026, 12 pages),
+package `paper2_supervisor_package_v1.2.zip`. **Code and evidence:** private repository
+https://github.com/engbasemm/paper2-raw-codec (tag `v1.2`; access on request).
 
-Thank you for the review. It was written on draft v1.0. Draft v1.1, which comes with this note, already
+Thank you for the review. It was written on draft v1.0. Draft v1.2, which comes with this note, already
 handles some of the points. Each point below says what was done, what is running, and what is still open.
 Status: **done**, **running** (queued on the machine), **planned**, or **decision** (needs the authors).
 
