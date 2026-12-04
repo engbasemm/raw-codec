@@ -30,7 +30,8 @@ ROWS = [("A", "hyperprior L1 + JPEG XL residual", L1RUN, None),
         ("C", "checkerboard L1 + learned residual, no context", "ckbd_l2.0_s0", "l2_on_ckbd_l2.0_s0_s0"),
         ("D", "hyperprior L1 + learned residual, spatial context", L1RUN, "l2sp_on_l1_lin_l0.05_s0_s0"),
         ("E", "as D, 50k steps", L1RUN, "l2sp_on_l1_lin_l0.05_s0_50k_s0"),
-        ("F", "RAW-JointGAD L1 + learned residual", "jgcodec_l0.05_s0", "l2sp_on_jgcodec_l0.05_s0_s0")]
+        ("F", "RAW-JointGAD L1 + learned residual", "jgcodec_l0.05_s0", "l2sp_on_jgcodec_l0.05_s0_s0"),
+        ("H", "as D, fractional mean + mixture + noise input", L1RUN, "l2spf_on_l1_lin_l0.05_s0_s0")]
 COL = {"A": "#9e9e9e", "B": "#c98a3c", "C": "#b5524b", "D": "#2f6db5", "E": "#5aa36a", "F": "#7b4fa3"}
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7, "font.family": "serif",
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.bbox": "tight", "savefig.pad_inches": 0.02})

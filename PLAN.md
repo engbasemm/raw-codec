@@ -313,3 +313,9 @@ centred crop; or ask the NOD authors.
 - NOD read noise (5 Dec 02:20): the last 23 degenerate images (63 planes) had a plausible slope but the intercept at the clamp.
   `index_nod.fill_read_noise`: b = median healthy b at the same ISO and plane (nearest ISO otherwise), a refit with b fixed;
   ISO read from the embedded EXIF. 0 planes unmeasured on 1188 images. a scales with ISO (1.3 @ 360, 11.6 @ 6400, 22.7 @ 12800).
+
+### 5 Dec 2026, 02:40 · row H adopted (decision rule 2), M0 scripted
+- Row H real bitstreams vs floor: −3.5 / +6.2 / +6.3 / +3.3 % (k = 0 / 0.25 / 0.5 / 1); beats row D at every k (CIs exclude 0).
+- Row H + M0 switch: +2.5 / +6.2 / +6.3 / +3.7 % vs floor; +3.7 / +8.5 / +9.6 / +8.8 % vs simulcast. Macros swMH*, gapHD*.
+- The M0 numbers for row E were ad hoc before; now produced by make_numbers.py (same values).
+- Next: entropy-model screening (running), then a longer row H (50k, like E) as a candidate only after the screening; ask first.

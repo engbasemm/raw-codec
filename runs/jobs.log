@@ -48,3 +48,9 @@
 2026-12-05 00:34:56 eval_l2sp_nol1_r2_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2sp_nol1_r2_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/l2sp_nol1_r2_s0/eval_val
 2026-12-05 00:41:17 eval_l2sp_nol1_r2_s0: finished, exit 0
 2026-12-05 00:45:02 l2spf_on_l1_lin_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatialf --l1 runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2spf_on_l1_lin_l0.05_s0_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-05 01:38:59 l2spf_on_l1_lin_l0.05_s0_s0: finished, exit 0
+2026-12-05 01:38:59 eval_l2spf_on_l1_lin_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2spf_on_l1_lin_l0.05_s0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/l2spf_on_l1_lin_l0.05_s0_s0/eval_val
+2026-12-05 01:40:36 eval_l2spf_on_l1_lin_l0.05_s0_s0: finished, exit 0
+2026-12-05 01:45:02 screen_hyper_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant hyper --out runs/screen_hyper_s0 --iters 10000 --val-every 2500 --seed 0
+2026-12-05 01:47:20 screen_hyper_s0: finished, exit 0
+2026-12-05 01:47:20 screen_ckbd_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant ckbd --out runs/screen_ckbd_s0 --iters 10000 --val-every 2500 --seed 0

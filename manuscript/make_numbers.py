@@ -77,7 +77,9 @@ ROWS = [("A", "L1 hyperprior ($\\lambda{=}0.05$) + JPEG XL residual", "l1_lin_l0
         ("D", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_on_l1_lin_l0.05_s0_s0"),
         ("E", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, spatial context (50k)", "l1_lin_l0.05_s0", "l2sp_on_l1_lin_l0.05_s0_50k_s0"),
         ("F", "RAW-JointGAD codec L1 (stage 1) + learned residual, spatial context", "jgcodec_l0.05_s0", "l2sp_on_jgcodec_l0.05_s0_s0"),
-        ("G", "Control: no L1, learned residual alone, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_nol1_r2_s0")]
+        ("G", "Control: no L1, learned residual alone, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_nol1_r2_s0"),
+        ("H", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, fractional mean, mixture, noise input (20k)", "l1_lin_l0.05_s0",
+         "l2spf_on_l1_lin_l0.05_s0_s0")]
 floor = None; lines = []
 for tag, label, l1run, l2run in ROWS:
     s = summary(l1run, l2run)
@@ -114,7 +116,7 @@ def boot(tot, ref, B=10000, seed=0):
 
 
 STAT_ROWS = [("D", "l2sp_on_l1_lin_l0.05_s0_s0"), ("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("F", "l2sp_on_jgcodec_l0.05_s0_s0"),
-             ("G", "l2sp_nol1_r2_s0")]
+             ("G", "l2sp_nol1_r2_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0")]
 stat_lines = []
 for tag, run in STAT_ROWS:
     d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
@@ -144,13 +146,16 @@ for tag, run in STAT_ROWS:
     stat_lines.append("\\addlinespace")
 # ---------- does L1 help L2? row D (L1 + learned L2) against row G (learned L2 alone), paired over the same files: the gap in
 # points of the floor's mean rate, bootstrap 95 % interval (10,000 resamples of files, seed 0), and files where D < G
-dD = jload(os.path.join(RUNS, "l2sp_on_l1_lin_l0.05_s0_s0", "eval_val", "l2_learned.json"))
-dG = jload(os.path.join(RUNS, "l2sp_nol1_r2_s0", "eval_val", "l2_learned.json"))
-for k in KS:
-    base = f"gapDG{KN[k]}"
+# also row H against row D (decision rule 2: adopt H if it beats D at >= 3 of 4 k with intervals excluding 0): gapHD* > 0 = H better
+for pre, run_a, run_b in (("gapDG", "l2sp_on_l1_lin_l0.05_s0_s0", "l2sp_nol1_r2_s0"),
+                          ("gapHD", "l2spf_on_l1_lin_l0.05_s0_s0", "l2sp_on_l1_lin_l0.05_s0_s0")):
+  dD = jload(os.path.join(RUNS, run_a, "eval_val", "l2_learned.json"))
+  dG = jload(os.path.join(RUNS, run_b, "eval_val", "l2_learned.json"))
+  for k in KS:
+    base = f"{pre}{KN[k]}"
     if not (dD and dG):
         for x in ("", "Lo", "Hi", "Wins"):
-            mac(base + x, todo("rows D and G"))
+            mac(base + x, todo(f"{run_a} vs {run_b}"))
         continue
     A = {r["file"]: r for r in dD["rows"]}; Bg = {r["file"]: r for r in dG["rows"]}; fs = sorted(set(A) & set(Bg))
     d = [A[f]["res"][f"k{k}"]["total_bpp"] for f in fs]; g = [Bg[f]["res"][f"k{k}"]["total_bpp"] for f in fs]
@@ -159,6 +164,35 @@ for k in KS:
     rng = random.Random(0); n = len(fs); vals = sorted(gap([rng.randrange(n) for _ in range(n)]) for _ in range(10000))
     mac(base, f"{gap(range(n)):.1f}"); mac(base + "Lo", f"{vals[250]:.1f}"); mac(base + "Hi", f"{vals[9749]:.1f}")
     mac(base + "Wins", f"{sum(1 for a, b in zip(d, g) if a < b)}/{n}")
+
+
+# ---------- M0, per-file mode switch: the encoder sends whichever of (L1 + learned L2), (L1 + JPEG XL residual) or simulcast
+# (floor + L1) is smallest for the file, plus a 1-byte mode flag charged over the file's sensor pixels (crop shape from the
+# packed .npy header). Measured bitstreams of each row; savings against the floor and against simulcast, paired bootstrap as above.
+def npix(stem):
+    try:
+        import numpy as np
+        m = jload(PACKED)[stem]; sh = np.load(os.path.join(os.path.dirname(PACKED), m["crops"][0]), mmap_mode="r").shape
+        return sh[0] * sh[1] * sh[2]                                  # packed planes x H x W = sensor pixels
+    except Exception:
+        return None
+for tag, run in (("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0")):
+    d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
+    for k in KS:
+        base = f"swM{tag}{KN[k]}"
+        if not d:
+            for x in ("Floor", "FloorLo", "FloorHi", "Sim", "SimLo", "SimHi", "NLearned"):
+                mac(base + x, todo(f"row {tag}"))
+            continue
+        tot, fl, sim, nl = [], [], [], 0
+        for r in d["rows"]:
+            q = r["res"][f"k{k}"]; n = npix(r["file"]); flag = 8.0 / n if n else 8.0 / 1e6
+            opts = [q["total_bpp"], q["l2_jxl_total_bpp"], q["floor_bpp"] + r["l1_bpp"]]
+            tot.append(min(opts) + flag); fl.append(q["floor_bpp"]); sim.append(opts[2]); nl += opts.index(min(opts)) == 0
+        for ref, rn in ((fl, "Floor"), (sim, "Sim")):
+            pt, lo, hi = boot(tot, ref)
+            mac(base + rn, f"{pt:+.1f}"); mac(base + rn + "Lo", f"{lo:+.1f}"); mac(base + rn + "Hi", f"{hi:+.1f}")
+        mac(base + "NLearned", f"{nl}/{len(tot)}")
 
 
 # ---------- noise limit (tools/noise_bound.py) and where the L2 bits go (tools/l2_breakdown.py), validation crops

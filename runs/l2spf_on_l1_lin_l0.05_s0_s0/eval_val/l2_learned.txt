@@ -1,0 +1,7 @@
+# produced by rawcodec/eval_l2_learned.py: 46 files, L2 runs/l2spf_on_l1_lin_l0.05_s0_s0/last.pth, L1 from runs/l1_lin_l0.05_s0/last.pth; bits per sensor pixel,
+# real bitstreams, decoded and checked; every pixel within k*sigma(x) (asserted). floor = indices + JPEG XL (eval_l2.py)
+L1 alone: mean 0.087
+k 0.00  L1+learned L2 mean 6.749  floor mean 6.519  saving vs floor -3.5 %  (below floor in 31/46)
+k 0.25  L1+learned L2 mean 3.135  floor mean 3.340  saving vs floor +6.2 %  (below floor in 45/46)
+k 0.50  L1+learned L2 mean 2.242  floor mean 2.393  saving vs floor +6.3 %  (below floor in 44/46)
+k 1.00  L1+learned L2 mean 1.502  floor mean 1.553  saving vs floor +3.3 %  (below floor in 30/46)

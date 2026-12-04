@@ -129,5 +129,5 @@ Sequential passes are counted for one 24 MP frame (packed 3000 × 2000; latent 7
 | Run | Status | Result |
 |---|---|---|
 | Row G (`runs/l2sp_nol1_r2_s0`) | done 5 Dec 00:41 | Learned L2 alone loses to the floor by 18.0 / 18.2 / 23.4 / 38.3 % (k = 0 / 0.25 / 0.5 / 1). Row D beats it on 46/46 files at every k, by 13.2 / 22.4 / 25.1 / 28.9 points of the floor (bootstrap CIs 11–36, all exclude 0; macros `gapDG*`). **Rule 3: L1 helps L2; the layered design stands and M9 stays a candidate.** |
-| Row H (`runs/l2spf_on_l1_lin_l0.05_s0_s0`) | pending | — |
+| Row H (`runs/l2spf_on_l1_lin_l0.05_s0_s0`) | done 5 Dec 01:40 | Real bitstreams vs the floor: −3.5 / +6.2 / +6.3 / **+3.3 %** (row D: −4.8 / +4.2 / +1.7 / −9.4). Beats row D at all 4 k: +1.3 / +1.9 / +4.6 / +12.7 points, 43–46/46 files, bootstrap CIs exclude 0 (`gapHD*`). **Rule 2: adopt row H.** With M0 on top (`swMH*`, scripted in make_numbers.py; reproduces the row E figures): +2.5 / +6.2 / +6.3 / +3.7 % vs the floor, +3.7 / +8.5 / +9.6 / +8.8 % vs simulcast. Learned L2 chosen in 33 / 46 / 46 / 42 of 46 files. First configuration above the floor at every k. |
 | Screen: hyper, ckbd, charm, charm_attn, ar (`runs/screen_*_s0`) | pending | — |
