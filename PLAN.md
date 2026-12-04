@@ -310,3 +310,6 @@ centred crop; or ask the NOD authors.
 - NOD noise fit (5 Dec 01:50): black + 1 block rule gave degenerate fits on 231/1098 night frames (ISO 12800; D750 not clipped at
   black, min 284). NOD index now selects blocks above sensor min + 1 (`noise_lo`); agrees with the old rule where it was healthy
   (~10 % in sigma). Degenerate left: 23/1116; open. Matters for the noise-normalised distortion in joint training on NOD.
+- NOD read noise (5 Dec 02:20): the last 23 degenerate images (63 planes) had a plausible slope but the intercept at the clamp.
+  `index_nod.fill_read_noise`: b = median healthy b at the same ISO and plane (nearest ISO otherwise), a refit with b fixed;
+  ISO read from the embedded EXIF. 0 planes unmeasured on 1188 images. a scales with ISO (1.3 @ 360, 11.6 @ 6400, 22.7 @ 12800).
