@@ -271,4 +271,4 @@ loss reaches the codec through it, rate-accuracy curves; path S stays as the on-
 (draft PDF, response .md + .pdf, sources); response reviews/paper2_v1.1_response_to_v1.0_review.md (PDF via
 reviews/make_response_pdf.py); review stored as reviews/paper2_v1.0_review.pdf. Copies on SSD 02_Academic/PHDWork. Not sent yet
 (waits for row G + SIDD).
-4 Dec, 21:00: git repo created locally (branch main, tags v1.1, v1.2), remote to be git@github.com:engbasemm/paper2-raw-codec.git (private). Draft and response -> v1.2 with the repo link; package manuscript/paper2_supervisor_package_v1.2.zip (v1.1 package removed; v1.1 stays as git tag).
+4 Dec, 21:00: git repo created locally (branch main, tags v1.1, v1.2), remote to be git@github.com:engbasemm/raw-codec.git (private). Draft and response -> v1.2 with the repo link; package manuscript/paper2_supervisor_package_v1.2.zip (v1.1 package removed; v1.1 stays as git tag).
