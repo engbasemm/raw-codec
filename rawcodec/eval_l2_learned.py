@@ -13,7 +13,7 @@ import argparse, json, os
 import numpy as np
 import torch
 
-from .l2 import ARCHS
+from .l2f import ARCHS, sigma_feature
 from .train_l2 import KS, Tables, residuals
 
 SIDE_BYTES = 64
@@ -24,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--l2", required=True); ap.add_argument("--data", required=True); ap.add_argument("--l1-eval", required=True)
     ap.add_argument("--floor", default=None); ap.add_argument("--out", required=True); ap.add_argument("--tile", type=int, default=512)
+    ap.add_argument("--max-files", type=int, default=0)      # smoke tests only
     g = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     ck = torch.load(g.l2, map_location="cpu"); a = ck["args"]
@@ -36,7 +37,7 @@ def main():
     floor = {}
     if g.floor and os.path.exists(g.floor):
         floor = {r["file"]: r["res"] for r in json.load(open(g.floor))["rows"]}
-    stems = sorted(l1["files"]); tab = Tables([meta[s] for s in stems], dev)
+    stems = sorted(l1["files"])[: g.max_files or None]; tab = Tables([meta[s] for s in stems], dev)
     os.makedirs(g.out, exist_ok=True); rows = []
     for fid, stem in enumerate(stems):
         m = meta[stem]
@@ -52,6 +53,8 @@ def main():
         for k in KS:
             ks = torch.tensor([k])
             d, logw, qh = residuals(tab, P, XH, [fid], ks)
+            if getattr(l2, "needs_sigma", False):
+                logw = torch.cat([logw, sigma_feature(tab, XH, [fid], logw)], 1)
             nbytes = SIDE_BYTES
             H, W = P.shape[-2:]
             dec = torch.zeros_like(d)

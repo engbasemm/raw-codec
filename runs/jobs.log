@@ -40,3 +40,7 @@
 2026-12-04 20:41:57 eval_jgcodec_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l1 --ckpt runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/jgcodec_l0.05_s0/eval_val --split val
 2026-12-04 20:42:12 eval_jgcodec_l0.05_s0: finished, exit 0
 2026-12-04 20:42:51 l2sp_on_jgcodec_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatial --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2sp_on_jgcodec_l0.05_s0_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-04 22:52:23 l2sp_on_jgcodec_l0.05_s0_s0: finished, exit 0
+2026-12-04 22:52:23 eval_l2sp_on_jgcodec_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2sp_on_jgcodec_l0.05_s0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/jgcodec_l0.05_s0/eval_val --floor runs/jgcodec_l0.05_s0/eval_val/l2_summary.json --out runs/l2sp_on_jgcodec_l0.05_s0_s0/eval_val
+2026-12-04 22:58:48 eval_l2sp_on_jgcodec_l0.05_s0_s0: finished, exit 0
+2026-12-04 23:03:26 l2sp_nol1_r2_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatial --no-l1 --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2sp_nol1_r2_s0 --iters 20000 --val-every 5000 --seed 0

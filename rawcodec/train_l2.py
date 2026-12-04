@@ -6,7 +6,8 @@ estimated L2 bits per sensor pixel. Validation (fixed crops) reports the estimat
 The last checkpoint is used.
 
     python -m rawcodec.train_l2 --l1 runs/<l1>/last.pth --data <packed> --out runs/<name> --seed 0 [--arch spatial] [--no-l1]
---arch spatial (4 Dec, default): in-plane spatial context (l2.L2Spatial); --arch plane: the first L2 (l2.L2Coder).
+--arch spatial (4 Dec, default): in-plane spatial context (l2.L2Spatial); --arch plane: the first L2 (l2.L2Coder);
+--arch spatialf (row H): l2f.L2SpatialF, fractional mean, Gaussian/Laplace mixture, the known noise as an input.
 --no-l1: control without any L1: x_l1 is the black level everywhere, so d is the plain bin index and the L1 input is zero;
 it measures what L1 adds over a learned index coder alone.
 """
@@ -19,7 +20,7 @@ from torch.utils.data import DataLoader
 from .bounds import bins_starts
 from .ckbd import RawCkbd
 from .data import PackedRaw
-from .l2 import ARCHS
+from .l2f import ARCHS, sigma_feature
 from .model import Compander, RawMSH
 
 MODELS = {"msh": RawMSH, "ckbd": RawCkbd}
@@ -80,7 +81,8 @@ def main():
     ap.add_argument("--crop", type=int, default=224); ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--val-every", type=int, default=5000); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--channels", type=int, default=64); ap.add_argument("--blocks", type=int, default=3)
-    ap.add_argument("--arch", default="spatial", choices=["plane", "spatial"]); ap.add_argument("--no-l1", action="store_true")
+    ap.add_argument("--arch", default="spatial", choices=["plane", "spatial", "spatialf"]); ap.add_argument("--no-l1", action="store_true")
+    ap.add_argument("--val-batches", type=int, default=0)                 # smoke tests only
     g = ap.parse_args()
     os.makedirs(g.out, exist_ok=True); json.dump(vars(g), open(os.path.join(g.out, "args.json"), "w"), indent=1)
     random.seed(g.seed); np.random.seed(g.seed); torch.manual_seed(g.seed)
@@ -95,9 +97,11 @@ def main():
     tl = DataLoader(tr, batch_size=g.batch, shuffle=True, num_workers=2, drop_last=True, generator=gen, persistent_workers=True)
     np.random.seed(1234); torch.manual_seed(1234)
     vfixed = [b for b in DataLoader(va, batch_size=g.batch, shuffle=False, num_workers=0)]
+    vfixed = vfixed[: g.val_batches or None]
     np.random.seed(g.seed); torch.manual_seed(g.seed)
     l2 = ARCHS[g.arch](g.channels, g.blocks).to(dev)
-    kw = dict(sample=False) if g.arch == "spatial" else {}
+    kw = dict(sample=False) if g.arch in ("spatial", "spatialf") else {}
+    sig = getattr(l2, "needs_sigma", False)
     opt = torch.optim.Adam(l2.parameters(), lr=g.lr)
     sched = torch.optim.lr_scheduler.MultiStepLR(opt, [int(g.iters * 0.8), int(g.iters * 0.95)], 0.1)
     logf = open(os.path.join(g.out, "log.jsonl"), "a"); it, t0 = 0, time.time()
@@ -112,6 +116,7 @@ def main():
                 for k in KS:
                     ks = torch.full((len(fids),), k)
                     d, logw, _ = residuals(vtab, P, xdn, fids, ks)
+                    if sig: logw = torch.cat([logw, sigma_feature(vtab, xdn, fids, logw)], 1)
                     acc[k].append((l2(xh, logw, ks.to(dev), d, **kw).sum() / d.numel()).item())
         l2.train()
         return {f"val_bpp_k{k}": float(np.mean(v)) for k, v in acc.items()}
@@ -123,6 +128,7 @@ def main():
             xh, xdn = decode_l1(net, comp, x, ttab.metas, fids)
             ks = torch.tensor(rng.choice(KS, len(fids)), dtype=torch.float32)
             d, logw, _ = residuals(ttab, P, xdn, fids, ks)
+            if sig: logw = torch.cat([logw, sigma_feature(ttab, xdn, fids, logw)], 1)
             loss = l2(xh, logw, ks.to(dev), d).sum() / d.numel()
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(l2.parameters(), 1.0); opt.step(); sched.step()
             it += 1

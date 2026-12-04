@@ -276,3 +276,16 @@ reviews/make_response_pdf.py); review stored as reviews/paper2_v1.0_review.pdf. 
 4 Dec, 20:05: NOD (author's link): RAW/Nikon.zip 59.6 GB, Sony.zip 86 GB. Subset by rule under 40 GB via HTTP Range (tools/remote_zip.py, CRC-checked): Nikon D750, all test (400) + val (400) + 1,888 of 3,206 train (random.Random(0)), 38.0 GB -> /media/PortableHDD/06_Datasets/NOD_Nikon_subset (SUBSET.json, names.txt, annotations from github RAW-NOD). First NEF: 14-bit RGGB, black 600, white 16383. Log logs/fetch_nod_nikon.log, ~1 MB/s.
 4 Dec, 20:20: AUTHOR DECISION: G3 = NOD Nikon D750 set (replaces AODRaw; AODRaw kept as option). Draft + response updated.
 4 Dec, 20:20: tools/sidd_morning.sh scheduled (author approved): runs noise_sidd.py at 08:00 on 5 Dec on the complete SIDD-CC scenes by then -> evidence/noise_sidd.json; log logs/sidd_morning.log.
+4 Dec, 22:58: row F evaluated (runs/l2sp_on_jgcodec_l0.05_s0_s0/eval_val): learned L2 on the JointGAD codec L1, real bitstreams
+-21.6 / -21.9 / -32.5 / -56.9 % vs the floor (k = 0 / 0.25 / 0.5 / 1). Its real bits are 10-34 % above its training estimate (rows
+D/E: within ~3 %); forward and decoded L1 are identical (checked), suspect: large L1 outliers coded in rANS's escape path. Open.
+4 Dec, 23:00: NOD code: rawdet/nod.py, tools/index_nod.py, tools/calib_nod_boxes.py (box mapping measured against the NEF's
+embedded 3936x2624 JPEG; val images only), tools/test_nod_loader.py. floor_check: imagecodecs optional (the PASCAL waiter's index
+step runs in the openmmlab env and would have failed).
+4 Dec, 23:20: AUTHOR APPROVED: row H = rawcodec/l2f.py (fractional mean, Gaussian/Laplace mixture, the known noise as an input;
+tools/test_l2f.py ALL PASS; smoke train + real-bitstream eval pass) queued after row G (tools/queue_l2f_after_g.sh). Mode switch
+(per file: learned L2 / JPEG XL residual / simulcast) from row E's measured bitstreams: +2.1 / +4.8 / +2.5 / -2.3 % vs the floor,
++3.4 / +7.2 / +5.9 / +3.1 % vs simulcast. AUTHOR REQUEST: evaluate autoregressive + JointGAD + self-attention -> notes/
+architecture_options.md (use cases U1-U4, methods M0-M9, decision rules fixed before results) and an entropy-model screening on
+the frozen JointGAD front (rawcodec/screen_entropy.py; hyper, ckbd, charm, charm_attn, ar; causality tested), queued after row H
+(tools/queue_screen_entropy.sh).
