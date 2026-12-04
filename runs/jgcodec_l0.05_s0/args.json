@@ -1,0 +1,12 @@
+{
+ "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+ "out": "runs/jgcodec_l0.05_s0",
+ "lmbda": 0.05,
+ "iters": 50000,
+ "batch": 8,
+ "crop": 224,
+ "lr": 0.0001,
+ "val_every": 5000,
+ "seed": 0,
+ "stem_from": "torchvision://resnet50"
+}

@@ -1,0 +1,20 @@
+# produced by tools/cfa_survey.py from 450 Bayer RAW files in /media/PortableHDD/06_Datasets/rawpixls_cc0_sample (20 skipped: not 2x2 Bayer or unreadable)
+# descriptive statistics only; no rate is claimed from them
+CFA as stored: BGGR 57, GBRG 63, GRBG 46, RGGB 284
+bit depth: 10b 40, 12b 189, 13b 37, 14b 135, 15b 32, 16b 17
+green code density (codes used / codes in 1st-99th percentile range): n 450 median   1.000 q25   0.769 q75   1.000
+files with density < 0.5 (camera-side quantisation, e.g. lossy NEF/ARW curves): 104
+corr_lp G1G2  n 450 median   0.992 q25   0.982 q75   0.996
+corr_hp G1G2  n 450 median   0.385 q25   0.256 q75   0.461
+corr_lp RG1   n 450 median   0.966 q25   0.936 q75   0.984
+corr_hp RG1   n 450 median   0.490 q25   0.307 q75   0.589
+corr_lp BG1   n 450 median   0.967 q25   0.938 q75   0.984
+corr_hp BG1   n 450 median   0.468 q25   0.284 q75   0.576
+gain    R_G1  n 450 median   0.508 q25   0.429 q75   0.610
+gain    B_G1  n 450 median   0.604 q25   0.501 q75   0.698
+gain    G2_G1 n 450 median   1.000 q25   0.998 q75   1.002
+pred G2 from G1 neighbours / from own left neighbour: n 450 median   0.213 q25   0.158 q75   0.324
+  BGGR: corr_hp G1G2 n  57 median   0.367 q25   0.241 q75   0.442
+  GBRG: corr_hp G1G2 n  63 median   0.388 q25   0.239 q75   0.461
+  GRBG: corr_hp G1G2 n  46 median   0.323 q25   0.177 q75   0.393
+  RGGB: corr_hp G1G2 n 284 median   0.400 q25   0.285 q75   0.470

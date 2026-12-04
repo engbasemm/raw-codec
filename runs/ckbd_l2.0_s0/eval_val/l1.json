@@ -1,0 +1,527 @@
+{
+ "ckpt": "runs/ckbd_l2.0_s0/last.pth",
+ "args": {
+  "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+  "out": "runs/ckbd_l2.0_s0",
+  "lmbda": 2.0,
+  "mu": 0.0,
+  "N": 128,
+  "M": 192,
+  "iters": 100000,
+  "batch": 8,
+  "crop": 224,
+  "lr": 0.0001,
+  "val_every": 5000,
+  "seed": 0,
+  "workers": 2,
+  "model": "ckbd"
+ },
+ "files": {
+  "Apple_-_iPhone_8_-_16bit_4_3_": {
+   "bytes": 21528,
+   "bpp": 0.656982421875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_": {
+   "bytes": 33668,
+   "bpp": 1.0274658203125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_100D_-_RAW_3_2_": {
+   "bytes": 42932,
+   "bpp": 1.3101806640625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_M10_-_RAW_3_2_": {
+   "bytes": 16904,
+   "bpp": 0.515869140625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_M3_-_RAW_3_2_": {
+   "bytes": 38804,
+   "bpp": 1.1842041015625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.966005904681569
+  },
+  "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_": {
+   "bytes": 33248,
+   "bpp": 1.0146484375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_Rebel_SL1_-_RAW_3_2_": {
+   "bytes": 11272,
+   "bpp": 0.343994140625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.9998488626917554
+  },
+  "Canon_-_EOS_Rebel_T100_-_RAW_3_2_": {
+   "bytes": 4360,
+   "bpp": 0.133056640625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_Rebel_T3i_-_RAW_3_2_": {
+   "bytes": 2232,
+   "bpp": 0.068115234375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_EOS_Rebel_T7_-_RAW_3_2_": {
+   "bytes": 40896,
+   "bpp": 1.248046875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Canon_-_PowerShot_SX20_IS_-_12bit_12bit_CHDK_ver._1.5.0_4_3_": {
+   "bytes": 35444,
+   "bpp": 1.0816650390625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "FIMI_-_X8SE_-_16bit_16_9_": {
+   "bytes": 39716,
+   "bpp": 1.2120361328125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.06257530725359467
+  },
+  "Google_-_Pixel_4a_-_16bit_4_3_": {
+   "bytes": 14164,
+   "bpp": 0.4322509765625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.9996083039561301
+  },
+  "HUAWEI_-_PRA-LX1_-_16bit_4_3_": {
+   "bytes": 42392,
+   "bpp": 1.293701171875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.2502740226525393
+  },
+  "HUAWEI_-_VOG-L29_-_16bit_4_3_": {
+   "bytes": 25628,
+   "bpp": 0.7821044921875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.25082872928176797
+  },
+  "LG_-_LG-H850_-_16bit_4_3_": {
+   "bytes": 22480,
+   "bpp": 0.68603515625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Leica_-_D-LUX_4_-_3_2": {
+   "bytes": 58040,
+   "bpp": 1.771240234375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Nikon_-_1_S1_-_12bit_12bit_compressed_Lossy_type_2_3_2_": {
+   "bytes": 9356,
+   "bpp": 0.2855224609375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.3181242078580482
+  },
+  "Nikon_-_Coolpix_P1100_-_12bit_uncompressed_4_3_": {
+   "bytes": 28188,
+   "bpp": 0.8602294921875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Nikon_-_D200_-_12bit_12bit_uncompressed_3_2_": {
+   "bytes": 20616,
+   "bpp": 0.629150390625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Nikon_-_D610_-_12bit_12bit_compressed_Lossless_3_2_": {
+   "bytes": 3032,
+   "bpp": 0.092529296875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Nikon_-_Z_7_2_-_12bit_12bit_compressed_Lossy_type_2_3_2_": {
+   "bytes": 21744,
+   "bpp": 0.66357421875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.315939957112223
+  },
+  "Nikon_-_Z_f_-_14bit_14bit_compressed_3_2_": {
+   "bytes": 22736,
+   "bpp": 0.69384765625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Olympus_-_C5060WZ_-_12bit_4_3_": {
+   "bytes": 45416,
+   "bpp": 1.385986328125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Olympus_-_E-PL2_-_16bit_4_3_": {
+   "bytes": 31636,
+   "bpp": 0.9654541015625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "PARROT_-_Bebop_Drone_-_16bit_4_3_": {
+   "bytes": 23432,
+   "bpp": 0.715087890625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DC-G100D_-_4_3": {
+   "bytes": 34552,
+   "bpp": 1.054443359375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DC-G90_-_4_3": {
+   "bytes": 7044,
+   "bpp": 0.2149658203125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DC-TZ200_-_4_3": {
+   "bytes": 31708,
+   "bpp": 0.9676513671875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DMC-G2_-_1_1": {
+   "bytes": 12724,
+   "bpp": 0.3883056640625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DMC-G3_-_4_3": {
+   "bytes": 23860,
+   "bpp": 0.7281494140625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DMC-G7_-_4_3": {
+   "bytes": 31712,
+   "bpp": 0.9677734375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Panasonic_-_DMC-G80_-_16_9": {
+   "bytes": 25164,
+   "bpp": 0.7679443359375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.9833690987124464
+  },
+  "Panasonic_-_DMC-TZ61_-_1_1": {
+   "bytes": 40356,
+   "bpp": 1.2315673828125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Phase_One_-_P20_-_IIQ_L_1_1_": {
+   "bytes": 12876,
+   "bpp": 0.3929443359375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.2500213110561759
+  },
+  "Samsung_-_NX210_-_12bit_3_2_": {
+   "bytes": 13116,
+   "bpp": 0.4002685546875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.7664041994750657
+  },
+  "Samsung_-_SM-G930F_-_16bit_4_3_": {
+   "bytes": 33268,
+   "bpp": 1.0152587890625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Samsung_-_SM-G930T_-_16bit_4_3_": {
+   "bytes": 32900,
+   "bpp": 1.0040283203125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  },
+  "Sony_-_DSC-HX99_-_12bit_12bit_compressed_4_3_": {
+   "bytes": 28280,
+   "bpp": 0.863037109375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.1385033624266705
+  },
+  "Sony_-_DSC-RX100M5A_-_12bit_12bit_compressed_3_2_": {
+   "bytes": 25812,
+   "bpp": 0.7877197265625,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.17950297802423495
+  },
+  "Sony_-_DSLR-A230_-_12bit_12bit_compressed_3_2_": {
+   "bytes": 43944,
+   "bpp": 1.341064453125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.7094266277939747
+  },
+  "Sony_-_ILCE-7C_-_14bit_14bit_compressed_3_2_": {
+   "bytes": 3276,
+   "bpp": 0.0999755859375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.2981544060306732
+  },
+  "Sony_-_ILCE-7S_-_14bit_14bit_compressed_3_2_": {
+   "bytes": 34148,
+   "bpp": 1.0421142578125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.21898714573331268
+  },
+  "Sony_-_NEX-3N_-_12bit_12bit_compressed_3_2_": {
+   "bytes": 2020,
+   "bpp": 0.0616455078125,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.2503139388865634
+  },
+  "Sony_-_ZV-1M2_-_12bit_3_2_": {
+   "bytes": 36784,
+   "bpp": 1.12255859375,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 0.15414954806902217
+  },
+  "bq_-_Aquaris_U_Plus_-_16bit_4_3_": {
+   "bytes": 30780,
+   "bpp": 0.9393310546875,
+   "tiles": 1,
+   "shape": [
+    4,
+    256,
+    256
+   ],
+   "density": 1.0
+  }
+ }
+}

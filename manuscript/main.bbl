@@ -1,0 +1,289 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ball{\'e} et~al.(2018)Ball{\'e}, Minnen, Singh, Hwang, and
+  Johnston]{balle2018variational}
+Johannes Ball{\'e}, David Minnen, Saurabh Singh, Sung~Jin Hwang, and Nick
+  Johnston.
+\newblock Variational image compression with a scale hyperprior.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem[Minnen et~al.(2018)Minnen, Ball{\'e}, and Toderici]{minnen2018joint}
+David Minnen, Johannes Ball{\'e}, and George Toderici.
+\newblock Joint autoregressive and hierarchical priors for learned image
+  compression.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2018.
+
+\bibitem[Cheng et~al.(2020)Cheng, Sun, Takeuchi, and Katto]{cheng2020learned}
+Zhengxue Cheng, Heming Sun, Masaru Takeuchi, and Jiro Katto.
+\newblock Learned image compression with discretized {G}aussian mixture
+  likelihoods and attention modules.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2020.
+
+\bibitem[He et~al.(2021)He, Zheng, Sun, Wang, and Qin]{he2021checkerboard}
+Dailan He, Yaoyan Zheng, Baocheng Sun, Yan Wang, and Hongwei Qin.
+\newblock Checkerboard context model for efficient learned image compression.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2021.
+
+\bibitem[Weinberger et~al.(2000)Weinberger, Seroussi, and
+  Sapiro]{weinberger2000loco}
+Marcelo~J. Weinberger, Gadiel Seroussi, and Guillermo Sapiro.
+\newblock The {LOCO-I} lossless image compression algorithm: principles and
+  standardization into {JPEG-LS}.
+\newblock \emph{IEEE Transactions on Image Processing}, 9\penalty0
+  (8):\penalty0 1309--1324, 2000.
+
+\bibitem[Alakuijala et~al.(2019)]{alakuijala2019jpegxl}
+Jyrki Alakuijala et~al.
+\newblock {JPEG XL} next-generation image compression architecture and coding
+  tools.
+\newblock In \emph{Applications of Digital Image Processing XLII, Proc. SPIE
+  11137}, 2019.
+
+\bibitem[Bai et~al.(2024)Bai, Liu, Wang, Ji, Wu, and Gao]{bai2024dlpr}
+Yuanchao Bai, Xianming Liu, Kai Wang, Xiangyang Ji, Xiaolin Wu, and Wen Gao.
+\newblock Deep lossy plus residual coding for lossless and near-lossless image
+  compression.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 46\penalty0 (5):\penalty0 3577--3594, 2024.
+\newblock \doi{10.1109/TPAMI.2023.3348486}.
+
+\bibitem[Barakat et~al.(2026)Barakat, Islam, and Rasmy]{jointgad}
+Basem Barakat, Muhammad A.~M. Islam, and Mohammed E.~M. Rasmy.
+\newblock {JointGAD}: joint learned compression and multi-task perception for
+  automotive fisheye cameras \todo{working title; replace with the title as
+  submitted}, 2026.
+\newblock Manuscript NCAA-D-25-00269R3, under review.
+
+\bibitem[Foi et~al.(2008)Foi, Trimeche, Katkovnik, and
+  Egiazarian]{foi2008practical}
+A.~Foi, M.~Trimeche, V.~Katkovnik, and K.~Egiazarian.
+\newblock Practical poissonian-gaussian noise modeling and fitting for
+  single-image raw-data.
+\newblock \emph{IEEE Transactions on Image Processing}, 17\penalty0
+  (10):\penalty0 1737–1754, 2008.
+\newblock ISSN 1057-7149.
+\newblock \doi{10.1109/tip.2008.2001399}.
+
+\bibitem[J{\"a}hne and Schwarzbauer(2016)]{jahne2016noiseeq}
+Bernd J{\"a}hne and Manuel Schwarzbauer.
+\newblock Noise equalisation and quasi loss-less image data compression -- or
+  how many bits needs an image sensor?
+\newblock \emph{tm -- Technisches Messen}, 83\penalty0 (1):\penalty0 16--24,
+  2016.
+\newblock \doi{10.1515/teme-2015-0093}.
+
+\bibitem[Pence et~al.(2009)Pence, Seaman, and White]{pence2009lossless}
+W.~D. Pence, R.~Seaman, and R.~L. White.
+\newblock Lossless astronomical image compression and the effects of noise.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  121\penalty0 (878):\penalty0 414--427, 2009.
+\newblock \doi{10.1086/599023}.
+
+\bibitem[Pence et~al.(2010)Pence, White, and Seaman]{pence2010optimal}
+W.~D. Pence, R.~L. White, and R.~Seaman.
+\newblock Optimal compression of floating-point astronomical images without
+  significant loss of information.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  122\penalty0 (895):\penalty0 1065--1076, 2010.
+\newblock \doi{10.1086/656249}.
+
+\bibitem[Bernstein et~al.(2010)Bernstein, Bebek, Rhodes, Stoughton, Vanderveld,
+  and Yeh]{bernstein2010sqrt}
+Gary~M. Bernstein, Chris Bebek, Jason Rhodes, Chris Stoughton, R.~Ali
+  Vanderveld, and Penshu Yeh.
+\newblock Noise and bias in square-root compression schemes.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  122\penalty0 (889):\penalty0 336--346, 2010.
+\newblock \doi{10.1086/651281}.
+
+\bibitem[Omid-Zohoor et~al.(2014)Omid-Zohoor, Ta, and
+  Murmann]{omidzohoor2014pascalraw}
+Alex Omid-Zohoor, David Ta, and Boris Murmann.
+\newblock {PASCALRAW}: Raw image database for object detection.
+\newblock Stanford Digital Repository,
+  \url{https://purl.stanford.edu/hq050zr7488}, 2014.
+
+\bibitem[Lin et~al.(2017)Lin, Goyal, Girshick, He, and Dollar]{lin2017focal}
+Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Dollar.
+\newblock Focal loss for dense object detection.
+\newblock In \emph{2017 IEEE International Conference on Computer Vision
+  (ICCV)}, page 2999–3007. IEEE, 2017.
+\newblock \doi{10.1109/iccv.2017.324}.
+
+\bibitem[B{\'e}gaint et~al.(2020)B{\'e}gaint, Rakotovao, Ha, and
+  Guillemot]{begaint2020compressai}
+Jean B{\'e}gaint, Fabien Rakotovao, Nada Ha, and Aline Guillemot.
+\newblock Compressai: a pytorch library and evaluation platform for end-to-end
+  compression research.
+\newblock \emph{arXiv preprint arXiv:2011.03029}, 2020.
+
+\bibitem[Bazhyna and Egiazarian(2008)]{bazhyna2008cfa}
+Andriy Bazhyna and Karen Egiazarian.
+\newblock Lossless and near lossless compression of real color filter array
+  data.
+\newblock \emph{IEEE Transactions on Consumer Electronics}, 54\penalty0
+  (4):\penalty0 1492--1500, 2008.
+
+\bibitem[Ayyoubzadeh and Wu(2020)]{ayyoubzadeh2020mosaic}
+Seyed~Mehdi Ayyoubzadeh and Xiaolin Wu.
+\newblock Lossless compression of mosaic images with convolutional neural
+  network prediction.
+\newblock \emph{arXiv preprint arXiv:2001.10484}, 2020.
+
+\bibitem[Zheng et~al.(2026)Zheng, Xu, Xie, Wang, and Li]{zheng2026rawic}
+Chunhang Zheng, Tongda Xu, Mingli Xie, Yan Wang, and Dou Li.
+\newblock {RAWIC}: Bit-depth adaptive lossless raw image compression.
+\newblock In \emph{IEEE International Conference on Multimedia and Expo
+  (ICME)}, 2026.
+\newblock arXiv:2603.28105.
+
+\bibitem[Li et~al.(2024{\natexlab{a}})Li, Lu, Zhang, Feng, Asif, and
+  Ma]{li2024rawsnapshots}
+Zhihao Li, Ming Lu, Xu~Zhang, Xin Feng, M.~Salman Asif, and Zhan Ma.
+\newblock Efficient visual computing with camera raw snapshots.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 46\penalty0 (7):\penalty0 4684–4701, 2024{\natexlab{a}}.
+\newblock ISSN 1939-3539.
+\newblock \doi{10.1109/tpami.2024.3359326}.
+
+\bibitem[Bai et~al.(2021)Bai, Liu, Zuo, Wang, and Ji]{bai2021linf}
+Yuanchao Bai, Xianming Liu, Wangmeng Zuo, Yaowei Wang, and Xiangyang Ji.
+\newblock Learning scalable $\ell_\infty$-constrained near-lossless image
+  compression via joint lossy image and residual compression.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2021.
+\newblock arXiv:2103.17015.
+
+\bibitem[Zhang and Wu(2024)]{zhang2024fllic}
+Xi~Zhang and Xiaolin Wu.
+\newblock {FLLIC}: Functionally lossless image compression.
+\newblock \emph{arXiv preprint arXiv:2401.13616}, 2024.
+
+\bibitem[jpe(2022)]{jpegxs2022}
+Information technology -- {JPEG XS} low-latency lightweight image coding system
+  -- part 1: Core coding system.
+\newblock ISO/IEC 21122-1, 2022.
+\newblock \todo{verify edition and the RAW/CFA part}.
+
+\bibitem[Suzuki et~al.(2026)Suzuki, Yokota, and Onuki]{suzuki2026cflstt}
+Taizo Suzuki, Soma Yokota, and Masaki Onuki.
+\newblock Spatially-aligned chroma from luma prediction for lossless {JPEG XS}
+  raw image compression.
+\newblock \emph{arXiv preprint arXiv:2607.12636}, 2026.
+
+\bibitem[Choi and Baji{\'c}(2022)]{choi2022scalable}
+Hyomin Choi and Ivan~V. Baji{\'c}.
+\newblock Scalable image coding for humans and machines.
+\newblock \emph{IEEE Transactions on Image Processing}, 31:\penalty0
+  2739--2754, 2022.
+\newblock \doi{10.1109/TIP.2022.3160602}.
+
+\bibitem[Eimon et~al.(2025)Eimon, Merlos, Perera, Kalva, Adzic, and
+  Furht]{eimon2025fctm}
+Md~Eimran~Hossain Eimon, Juan Merlos, Ashan Perera, Hari Kalva, Velibor Adzic,
+  and Borko Furht.
+\newblock Feature coding for scalable machine vision.
+\newblock \emph{IEEE Consumer Electronics Magazine}, 2025.
+\newblock \doi{10.1109/MCE.2025.3630304}.
+\newblock arXiv:2512.10209.
+
+\bibitem[Cui and Harada(2024)]{raw_adapter_eccv2024}
+Ziteng Cui and Tatsuya Harada.
+\newblock \emph{RAW-Adapter: Adapting Pre-trained Visual Model to Camera RAW
+  Images}, page 37–56.
+\newblock Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031732355.
+\newblock \doi{10.1007/978-3-031-73235-5_3}.
+
+\bibitem[Xu et~al.(2023)Xu, Chen, Peng, Li, Huang, Song, Yan, and
+  Xiong]{xu2023toward}
+Ruikang Xu, Chang Chen, Jingyang Peng, Cheng Li, Yibin Huang, Fenglong Song,
+  Youliang Yan, and Zhiwei Xiong.
+\newblock Toward raw object detection: A new benchmark and a new model.
+\newblock In \emph{2023 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, page 13384–13393. IEEE, 2023.
+\newblock \doi{10.1109/cvpr52729.2023.01286}.
+
+\bibitem[Ljungbergh et~al.(2023)Ljungbergh, Johnander, Petersson, and
+  Felsberg]{ljungbergh2023raw}
+William Ljungbergh, Joakim Johnander, Christoffer Petersson, and Michael
+  Felsberg.
+\newblock \emph{Raw or Cooked? Object Detection on RAW Images}, page
+  374–385.
+\newblock Springer Nature Switzerland, 2023.
+\newblock ISBN 9783031314353.
+\newblock \doi{10.1007/978-3-031-31435-3_25}.
+
+\bibitem[Li et~al.(2024{\natexlab{b}})Li, Jin, Sun, Guo, and
+  Cheng]{li2024aodraw}
+Zhong-Yu Li, Xin Jin, Boyuan Sun, Chun-Le Guo, and Ming-Ming Cheng.
+\newblock Towards {RAW} object detection in diverse conditions.
+\newblock \emph{arXiv preprint arXiv:2411.15678}, 2024{\natexlab{b}}.
+
+\bibitem[Fatima et~al.(2026)Fatima, Agnihotri, Gandikota, Moeller, and
+  Keuper]{fatima2026rawdet7}
+Mishal Fatima, Shashank Agnihotri, Kanchana~Vaishnavi Gandikota, Michael
+  Moeller, and Margret Keuper.
+\newblock {RAWDet-7}: A multi-scenario benchmark for object detection and
+  description on quantized {RAW} images.
+\newblock \emph{arXiv preprint arXiv:2602.03760}, 2026.
+
+\bibitem[Brummer and De~Vleeschouwer(2025)]{brummer2025rawnind}
+Benoit Brummer and Christophe De~Vleeschouwer.
+\newblock Learning joint denoising, demosaicing, and compression from the raw
+  natural image noise dataset.
+\newblock \emph{arXiv preprint arXiv:2501.08924}, 2025.
+
+\bibitem[Wei et~al.(2020)Wei, Fu, Yang, and Huang]{wei2020physics}
+Kaixuan Wei, Ying Fu, Jiaolong Yang, and Hua Huang.
+\newblock A physics-based noise formation model for extreme low-light raw
+  denoising.
+\newblock In \emph{2020 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, page 2755–2764. IEEE, 2020.
+\newblock \doi{10.1109/cvpr42600.2020.00283}.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016deep}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{2016 IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, page 770–778. IEEE, 2016.
+\newblock \doi{10.1109/cvpr.2016.90}.
+
+\bibitem[Kendall et~al.(2018)Kendall, Gal, and Cipolla]{kendall2018multi}
+Alex Kendall, Yarin Gal, and Roberto Cipolla.
+\newblock Multi-task learning using uncertainty to weigh losses for scene
+  geometry and semantics.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2018.
+
+\bibitem[raw()]{rawpixls}
+{RAW} samples repository.
+\newblock \url{https://raw.pixls.us}.
+\newblock CC0 files; accessed 3 December 2026.
+
+\bibitem[Morawski et~al.(2021)Morawski, Chen, Lin, and Hsu]{morawski2021nod}
+Igor Morawski, Yu-An Chen, Yu-Sheng Lin, and Winston~H. Hsu.
+\newblock Nod: Taking a closer look at detection under extreme low-light
+  conditions with night object detection dataset.
+\newblock In \emph{Proceedings of the British Machine Vision Conference 2021},
+  BMVC 2021. British Machine Vision Association, 2021.
+\newblock \doi{10.5244/c.35.317}.
+
+\bibitem[Ball{\'e} et~al.(2019)Ball{\'e}, Johnston, and
+  Minnen]{balle2019integer}
+Johannes Ball{\'e}, Nick Johnston, and David Minnen.
+\newblock Integer networks for data compression with latent-variable models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+\newblock \todo{verify entry}.
+
+\end{thebibliography}

@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Every number of the paper-2 draft, written as LaTeX macros from the evidence files and run outputs (project rule: no number
+enters the text by hand). A value whose run has not finished becomes \\TODO{...}. Development numbers (raw.pixls.us
+validation crops) are labelled as such in the text; the test split is not touched until the design is frozen.
+
+    python3 manuscript/make_numbers.py      ->  manuscript/generated/numbers.tex, manuscript/generated/tab_dev.tex
+"""
+import json, os, statistics
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+EVID, RUNS, GEN = os.path.join(ROOT, "evidence"), os.path.join(ROOT, "runs"), os.path.join(HERE, "generated")
+PACKED = "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed/meta.json"
+KS = ("0.0", "0.25", "0.5", "1.0"); KN = {"0.0": "Zero", "0.25": "Quarter", "0.5": "Half", "1.0": "One"}
+out = []
+mac = lambda n, v: out.append(f"\\newcommand{{\\{n}}}{{{v}}}")
+f2 = lambda x: f"{x:.2f}"; f3 = lambda x: f"{x:.3f}"
+todo = lambda what: f"\\TODO{{{what}}}"
+
+
+def jload(p):
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+# ---------- development data (raw.pixls.us, CC0)
+meta = jload(PACKED)
+if meta:
+    sp = {s: sum(1 for v in meta.values() if v["split"] == s) for s in ("train", "val", "test")}
+    mac("nFilesDev", len(meta)); mac("nTrainDev", sp["train"]); mac("nValDev", sp["val"]); mac("nTestDev", sp["test"])
+    mac("nModelsDev", len({v["model"] for v in meta.values()})); mac("nMakersDev", len({v["maker"] for v in meta.values()}))
+
+# ---------- CFA survey (descriptive)
+cfa = jload(os.path.join(EVID, "cfa_survey_rawpixls.json"))
+if cfa:
+    rows = cfa["rows"]; mac("nSurvey", len(rows)); mac("nSurveySkipped", len(cfa["skipped"]))
+    for key, name in (("G1G2", "corrHpGG"), ("RG1", "corrHpRG"), ("BG1", "corrHpBG")):
+        mac(name, f2(statistics.median(r["corr_hp"][key] for r in rows if r["corr_hp"].get(key) is not None)))
+    mac("nLowDensity", sum(1 for r in rows if r["code_density_G"] < 0.5))
+
+# ---------- floor check (raw.pixls.us sample, real bitstreams, bound asserted)
+fc = jload(os.path.join(EVID, "floor_check_rawpixls.json"))
+if fc:
+    mac("nFloorFiles", len(fc))
+    mean = lambda vals: sum(vals) / len(vals)
+    mac("rawStoredBpp", f2(mean([r["nef_bpp"] for r in fc])))
+    for codec, cn in (("jpegxl", "Jxl"), ("jpegls", "Jls"), ("png", "Png")):
+        mac(f"stored{cn}", f2(mean([r["res"][f"stored_{codec}"] for r in fc if f"stored_{codec}" in r["res"]])))
+        for k in ("0.25", "0.5", "1.0"):
+            v = [r["res"][f"k{k}_{codec}"] for r in fc if f"k{k}_{codec}" in r["res"]]
+            mac(f"floor{cn}{KN[k]}", f2(mean(v)) if v else todo("floor"))
+
+# ---------- development comparison on the val crops (L1 + L2 vs the floor), real bitstreams
+def summary(run_dir, learned=None):
+    """per k: mean floor, mean total; from eval_l2 (JPEG XL L2) or eval_l2_learned (learned L2)."""
+    if learned:
+        d = jload(os.path.join(RUNS, learned, "eval_val", "l2_learned.json"))
+        key = "total_bpp"
+    else:
+        d = jload(os.path.join(RUNS, run_dir, "eval_val", "l2_summary.json"))
+        key = "total_bpp"
+    if not d:
+        return None
+    res = {}
+    for k in KS:
+        rr = [r["res"][f"k{k}"] for r in d["rows"]]
+        if "floor_bpp" not in rr[0]:
+            return None
+        fl = sum(r["floor_bpp"] for r in rr) / len(rr); tot = sum(r[key] for r in rr) / len(rr)
+        below = sum(1 for r in rr if r[key] < r["floor_bpp"])
+        res[k] = (fl, tot, 100 * (1 - tot / fl), below, len(rr))
+    l1 = sum(r["l1_bpp"] for r in d["rows"]) / len(d["rows"])
+    return res, l1
+
+
+ROWS = [("A", "L1 hyperprior ($\\lambda{=}0.05$) + JPEG XL residual", "l1_lin_l0.05_s0", None),
+        ("B", "L1 checkerboard ($\\lambda{=}2$) + JPEG XL residual", "ckbd_l2.0_s0", None),
+        ("C", "L1 checkerboard ($\\lambda{=}2$) + learned residual, no spatial context", "ckbd_l2.0_s0", "l2_on_ckbd_l2.0_s0_s0"),
+        ("D", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_on_l1_lin_l0.05_s0_s0"),
+        ("E", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, spatial context (50k)", "l1_lin_l0.05_s0", "l2sp_on_l1_lin_l0.05_s0_50k_s0"),
+        ("F", "RAW-JointGAD codec L1 (stage 1) + learned residual, spatial context", "jgcodec_l0.05_s0", "l2sp_on_jgcodec_l0.05_s0_s0"),
+        ("G", "Control: no L1, learned residual alone, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_nol1_r2_s0")]
+floor = None; lines = []
+for tag, label, l1run, l2run in ROWS:
+    s = summary(l1run, l2run)
+    if s and floor is None:
+        floor = {k: s[0][k][0] for k in KS}; nval = s[0]["0.0"][4]
+    if s:
+        res, l1 = s
+        cells = " & ".join(f"{res[k][1]:.2f} ({res[k][2]:+.1f})" for k in KS)
+        lines.append(f"{tag} & {label} & {l1:.3f} & {cells} \\\\")
+        for k in KS:
+            mac(f"dev{tag}{KN[k]}", f2(res[k][1])); mac(f"dev{tag}{KN[k]}Save", f"{res[k][2]:+.1f}")
+        mac(f"dev{tag}Lone", f3(l1))
+    else:
+        lines.append(f"{tag} & {label} & \\multicolumn{{5}}{{c}}{{{todo('run not finished')}}} \\\\")
+        for k in KS:
+            mac(f"dev{tag}{KN[k]}", todo(f"row {tag}")); mac(f"dev{tag}{KN[k]}Save", todo(f"row {tag}"))
+        mac(f"dev{tag}Lone", todo(f"row {tag}"))
+if floor:
+    for k in KS:
+        mac(f"devFloor{KN[k]}", f2(floor[k]))
+    mac("nValCrops", nval)
+
+
+# ---------- statistics for the learned rows (supervisor review, 4 Dec): savings against the floor and against simulcast
+# (simulcast = the same L1 stream sent beside the floor, i.e. floor + L1 per file); ratio of means over files with a paired
+# bootstrap 95 % interval (10,000 resamples of files, seed 0); per-file win counts; all files and the dense files (density >= 0.5)
+import random
+def boot(tot, ref, B=10000, seed=0):
+    rng = random.Random(seed); n = len(tot); pt = 100 * (1 - sum(tot) / sum(ref)); vals = []
+    for _ in range(B):
+        idx = [rng.randrange(n) for _ in range(n)]
+        vals.append(100 * (1 - sum(tot[i] for i in idx) / sum(ref[i] for i in idx)))
+    vals.sort(); return pt, vals[int(0.025 * B)], vals[int(0.975 * B) - 1]
+
+
+STAT_ROWS = [("D", "l2sp_on_l1_lin_l0.05_s0_s0"), ("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("F", "l2sp_on_jgcodec_l0.05_s0_s0"),
+             ("G", "l2sp_nol1_r2_s0")]
+stat_lines = []
+for tag, run in STAT_ROWS:
+    d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
+    if not d:
+        stat_lines.append(f"{tag} & & \\multicolumn{{6}}{{c}}{{{todo('run not finished')}}} \\\\"); continue
+    cells = []
+    for sub, sel in (("", d["rows"]), ("Dense", [r for r in d["rows"] if r["density"] >= 0.5])):
+        if not sub:
+            mac(f"st{tag}N", len(sel))
+        else:
+            mac(f"st{tag}NDense", len(sel))
+        for k in KS:
+            tot = [r["res"][f"k{k}"]["total_bpp"] for r in sel]; fl = [r["res"][f"k{k}"]["floor_bpp"] for r in sel]
+            sim = [r["res"][f"k{k}"]["floor_bpp"] + r["l1_bpp"] for r in sel]
+            l2 = [r["res"][f"k{k}"]["l2_bpp"] for r in sel]
+            for ref, rn in ((fl, "Floor"), (sim, "Sim")):
+                pt, lo, hi = boot(tot, ref); w = sum(1 for a, b in zip(tot, ref) if a < b)
+                base = f"st{tag}{sub}{KN[k]}{rn}"
+                mac(base, f"{pt:+.1f}"); mac(base + "Lo", f"{lo:+.1f}"); mac(base + "Hi", f"{hi:+.1f}"); mac(base + "Wins", w)
+                if not sub:
+                    cells.append((k, f"{pt:+.1f} & [{lo:+.1f}, {hi:+.1f}] & {w}/{len(sel)}"))
+            mac(f"st{tag}{sub}{KN[k]}LtwoOnly", f2(sum(l2) / len(l2)))
+    # cells: per k, floor then simulcast
+    for i in range(0, len(cells), 2):
+        k = cells[i][0]; kk = {"0.0": "0", "1.0": "1"}.get(k, k)
+        stat_lines.append(f"{tag if i == 0 else ''} & {kk} & {cells[i][1]} & {cells[i + 1][1]} \\\\")
+    stat_lines.append("\\addlinespace")
+# ---------- noise limit (tools/noise_bound.py) and where the L2 bits go (tools/l2_breakdown.py), validation crops
+nb = jload(os.path.join(EVID, "noise_bound_val.json"))
+if nb:
+    dense = nb["summary"]["density>=0.5"]; mac("nbDense", dense["n"]); mac("nbAll", nb["summary"]["all"]["n"])
+    rD = {r["file"]: r for r in (jload(os.path.join(RUNS, "l2sp_on_l1_lin_l0.05_s0_s0", "eval_val", "l2_learned.json")) or {"rows": []})["rows"]}
+    hi = [r for r in nb["rows"] if r["density"] >= 0.5]
+    for k in KS:
+        z = dense[f"k{k}"]; mac(f"nb{KN[k]}Bound", f2(z["bound"])); mac(f"nb{KN[k]}Floor", f2(z["floor"]))
+        mac(f"nb{KN[k]}Max", f"{z['max_saving_pct']:+.1f}")
+        mac(f"nb{KN[k]}FloorBelow", sum(1 for r in hi if r["res"][f"k{k}"]["floor_bpp"] < r["res"][f"k{k}"]["bound_bpp"]))
+        if rD:
+            t = sum(rD[r["file"]]["res"][f"k{k}"]["total_bpp"] for r in hi) / len(hi)
+            sv = 100 * (1 - t / z["floor"]); mac(f"nb{KN[k]}RowD", f"{sv:+.1f}")
+            mac(f"nb{KN[k]}Capture", f"{100 * sv / z['max_saving_pct']:.0f}" if sv > 0 else "0")
+            mac(f"nb{KN[k]}RowDBelow", sum(1 for r in hi if rD[r["file"]]["res"][f"k{k}"]["total_bpp"] < r["res"][f"k{k}"]["bound_bpp"]))
+# ---------- classical noise-bound baselines on the same crops (tools/gat_baseline.py)
+gb = jload(os.path.join(EVID, "gat_baseline_val.json"))
+if gb:
+    for k in KS:
+        z = gb["summary"]["all"][f"k{k}"]
+        mac(f"gbVst{KN[k]}", f2(z["jls_vst"]["mean"])); mac(f"gbVst{KN[k]}Save", f"{z['jls_vst']['saving_vs_floor_pct']:+.1f}")
+        mac(f"gbConst{KN[k]}", f2(z["jls_const"]["mean"])); mac(f"gbConst{KN[k]}Save", f"{z['jls_const']['saving_vs_floor_pct']:+.1f}")
+bd = jload(os.path.join(RUNS, "l2sp_on_l1_lin_l0.05_s0_s0", "breakdown_val.json"))
+if bd:
+    for k in KS:
+        r = bd["res"][f"k{k}"]
+        mac(f"bd{KN[k]}GonePassOne", f2(r["bits_per_pixel"][0][0])); mac(f"bd{KN[k]}GonePassFour", f2(r["bits_per_pixel"][0][3]))
+        mac(f"bd{KN[k]}GoneHzero", f2(r["h0"][0][3]))
+        p4 = sum(r["bits_per_pixel"][i][3] for i in range(4)); hz = sum(r["h0"][i][3] for i in range(4))
+        mac(f"bd{KN[k]}PassFourVsH", f"{100 * (1 - p4 / hz):.0f}")
+
+tab = ["\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
+       " & Bitstream & L1 & $k=0$ & $k=0.25$ & $k=0.5$ & $k=1$ \\\\", "\\midrule",
+       "-- & Floor: noise-bounded indices + JPEG XL (no L1) & -- & " + (" & ".join(f"{floor[k]:.2f}" for k in KS) if floor else "\\multicolumn{4}{c}{--}") + " \\\\",
+       *lines, "\\bottomrule", "\\end{tabular}"]
+os.makedirs(GEN, exist_ok=True)
+hdr = "% generated by manuscript/make_numbers.py from evidence/ and runs/ -- do not edit\n"
+open(os.path.join(GEN, "numbers.tex"), "w").write(hdr + "\n".join(out) + "\n")
+open(os.path.join(GEN, "tab_dev.tex"), "w").write(hdr + "\n".join(tab) + "\n")
+stab = ["\\begin{tabular}{@{}lcrcrrcr@{}}", "\\toprule",
+        "Row & $k$ & \\multicolumn{3}{c}{Against the floor} & \\multicolumn{3}{c}{Against simulcast} \\\\",
+        "\\cmidrule(lr){3-5}\\cmidrule(l){6-8}",
+        " & & saving (\\%) & 95\\,\\% interval & wins & saving (\\%) & 95\\,\\% interval & wins \\\\", "\\midrule",
+        *stat_lines, "\\bottomrule", "\\end{tabular}"]
+open(os.path.join(GEN, "tab_dev_stats.tex"), "w").write(hdr + "\n".join(stab) + "\n")
+print(f"{len(out)} macros; table rows: {len(lines)}")

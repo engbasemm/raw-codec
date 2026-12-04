@@ -1,0 +1,34 @@
+% The two-layer system. Drawn in TikZ from the method description (no generated image).
+\begin{tikzpicture}[>=Stealth, font=\small,
+  blk/.style={draw, rounded corners=2pt, thick, align=center, minimum height=1.0cm, inner sep=4pt},
+  sens/.style={blk, fill=gray!15}, l1/.style={blk, fill=blue!8}, l2/.style={blk, fill=orange!12},
+  det/.style={blk, fill=green!8}, use/.style={blk, fill=gray!5},
+  bits/.style={draw, thick, fill=yellow!25, minimum width=1.3cm, minimum height=0.6cm, font=\scriptsize, align=center},
+  note/.style={font=\scriptsize, align=center, text=black!75}, lab/.style={font=\small\bfseries, anchor=west}]
+\node[lab] at (-0.7,2.35) {Camera / vehicle};
+\node[sens] (s) at (0,0) {Sensor\\ RAW};
+\node[sens] (pk) at (2.4,0) {4 Bayer planes\\ R, G1, G2, B};
+\node[l1] (e1) at (5.7,0) {L1 encoder:\\ $\mu$Zone + stem $\to F_0$,\\ entropy coding};
+\node[det] (dt) at (10.2,1.6) {detector stages 1--4,\\ FPN, RetinaNet head};
+\node[use] (bx) at (13.6,1.6) {boxes\\ on board};
+\node[l2] (e2) at (10.2,-1.7) {L2 encoder: residual of the\\ noise-shaped bin indices,\\ learned Laplacian coder};
+\node[sens] (nf) at (5.7,-3.2) {noise fit $\sigma(x)$,\\ bound $k$};
+\node[bits] (b1) at (13.6,0) {L1 stream};
+\node[bits] (b2) at (13.6,-1.7) {L2 stream};
+\draw[->, thick] (s) -- (pk); \draw[->, thick] (pk) -- (e1);
+\draw[->, thick] (e1.north) |- node[pos=0.72, above, note] {$F_0$ (path S)} (dt.west); \draw[->, thick] (dt) -- (bx);
+\draw[->, thick] (e1.east) -- (b1.west);
+\draw[->, thick] (e1.south) |- node[pos=0.72, below, note] {local decode $\hat x_{L1}$} (e2.west);
+\draw[->, thick] (pk.south) |- node[pos=0.25, left, note] {$x$} (9.2,-2.55) -- (e2.south -| 9.2,0);
+\draw[->, thick] (nf.east) -| (11.2,-2.55);
+\draw[->, thick] (e2.east) -- (b2.west);
+\draw[dashed, black!50] (-0.8,-4.05) -- (15.9,-4.05);
+\node[note, anchor=south east] at (14.9,-4.0) {link / storage: L1 alone, or L1 + L2};
+\node[lab] at (-0.7,-4.45) {Receiver};
+\node[l1] (d1) at (2.2,-5.5) {L1 decoder:\\ synthesis $\to \hat x_{L1}$};
+\node[l2] (d2) at (6.6,-5.5) {L2 decoder:\\ $\hat x = \mathrm{rep}_k\!\left[q_k(\hat x_{L1}) + d\right]$};
+\node[use] (u) at (11.7,-5.5) {$|\hat x - x| \le k\,\sigma(x)$ at every pixel\\ ($k=0$: lossless):\\ ISP, storage, re-training};
+\draw[->, thick] (b1.east) -- (15.5,0) |- (2.2,-6.65) -- (d1.south);
+\draw[->, thick] (b2.east) -- (15.1,-1.7) |- (6.6,-6.4) -- (d2.south);
+\draw[->, thick] (d1) -- (d2); \draw[->, thick] (d2) -- (u);
+\end{tikzpicture}

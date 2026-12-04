@@ -1,0 +1,38 @@
+2026-12-04 00:01:50 smoke_l1: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/smoke_l1 --iters 300 --val-every 150 --lmbda 0.01 --mu 0 --seed 0 --batch 8
+2026-12-04 00:02:15 smoke_l1: finished, exit 0
+2026-12-04 00:15:56 l1_lin_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l1_lin_l0.05_s0 --iters 100000 --val-every 5000 --lmbda 0.05 --mu 0 --seed 0 --batch 8
+2026-12-04 00:55:38 ckbd_l2.0_s0: another training job holds the machine lock; waiting
+2026-12-04 01:42:47 l1_lin_l0.05_s0: finished, exit 0
+2026-12-04 01:42:48 ckbd_l2.0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train --model ckbd --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/ckbd_l2.0_s0 --iters 100000 --val-every 5000 --lmbda 2.0 --mu 0 --seed 0 --batch 8
+2026-12-04 04:12:55 ckbd_l2.0_s0: finished, exit 0
+2026-12-04 04:12:55 eval_l1_lin_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l1 --ckpt runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l1_lin_l0.05_s0/eval_val --split val
+2026-12-04 04:13:05 eval_l1_lin_l0.05_s0: finished, exit 0
+2026-12-04 04:13:41 eval_ckbd_l2.0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l1 --ckpt runs/ckbd_l2.0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/ckbd_l2.0_s0/eval_val --split val
+2026-12-04 04:13:51 eval_ckbd_l2.0_s0: finished, exit 0
+2026-12-04 04:15:06 l2_on_ckbd_l2.0_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --l1 runs/ckbd_l2.0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2_on_ckbd_l2.0_s0_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-04 05:33:00 l2_on_ckbd_l2.0_s0_s0: finished, exit 0
+2026-12-04 05:33:00 eval_l2_on_ckbd_l2.0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2_on_ckbd_l2.0_s0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/ckbd_l2.0_s0/eval_val --floor runs/ckbd_l2.0_s0/eval_val/l2_summary.json --out runs/l2_on_ckbd_l2.0_s0_s0/eval_val
+2026-12-04 05:34:56 eval_l2_on_ckbd_l2.0_s0: finished, exit 0
+2026-12-04 09:09:29 smoke_spatial_lin: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --l1 runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/smoke_spatial_lin --iters 200 --val-every 200 --seed 0
+2026-12-04 09:10:40 smoke_spatial_lin: finished, exit 0
+2026-12-04 09:10:40 smoke_eval_spatial_lin: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/smoke_spatial_lin/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/smoke_spatial_lin/eval_val
+2026-12-04 09:17:17 smoke_eval_spatial_lin: finished, exit 0
+2026-12-04 09:17:17 smoke_spatial_nol1: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --no-l1 --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/smoke_spatial_nol1 --iters 200 --val-every 200 --seed 0
+2026-12-04 09:19:44 l2sp_on_l1_lin_l0.05_s0_s0: another training job holds the machine lock; waiting
+2026-12-04 09:19:59 smoke_spatial_nol1: finished, exit 0
+2026-12-04 09:19:59 smoke_eval_spatial_nol1: another training job holds the machine lock; waiting
+2026-12-04 09:19:59 l2sp_on_l1_lin_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatial --l1 runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2sp_on_l1_lin_l0.05_s0_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-04 11:04:53 l2sp_on_l1_lin_l0.05_s0_s0: finished, exit 0
+2026-12-04 11:04:53 eval_l2sp_on_l1_lin_l0.05_s0_s0: another training job holds the machine lock; waiting
+2026-12-04 11:04:53 smoke_eval_spatial_nol1: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/smoke_spatial_nol1/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/smoke_spatial_nol1/eval_val
+2026-12-04 11:11:23 smoke_eval_spatial_nol1: finished, exit 0
+2026-12-04 11:11:23 eval_l2sp_on_l1_lin_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2sp_on_l1_lin_l0.05_s0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/l2sp_on_l1_lin_l0.05_s0_s0/eval_val
+2026-12-04 11:17:44 eval_l2sp_on_l1_lin_l0.05_s0_s0: finished, exit 0
+2026-12-04 11:17:44 l2sp_nol1_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatial --no-l1 --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2sp_nol1_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-04 12:01:10 smoke_jgcodec: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_jointgad_codec --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/smoke_jgcodec --iters 300 --val-every 300 --seed 0
+2026-12-04 12:03:23 smoke_jgcodec: finished, exit 0
+2026-12-04 12:05:15 l2sp_on_l1_lin_l0.05_s0_50k_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatial --l1 runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2sp_on_l1_lin_l0.05_s0_50k_s0 --iters 50000 --val-every 10000 --seed 0
+2026-12-04 16:10:37 l2sp_on_l1_lin_l0.05_s0_50k_s0: finished, exit 0
+2026-12-04 16:10:37 eval_l2sp_on_l1_lin_l0.05_s0_50k_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2sp_on_l1_lin_l0.05_s0_50k_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/l2sp_on_l1_lin_l0.05_s0_50k_s0/eval_val
+2026-12-04 16:16:58 eval_l2sp_on_l1_lin_l0.05_s0_50k_s0: finished, exit 0
+2026-12-04 16:16:58 jgcodec_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_jointgad_codec --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/jgcodec_l0.05_s0 --lmbda 0.05 --iters 50000 --val-every 5000 --seed 0

@@ -1,0 +1,1829 @@
+{
+ "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+ "floor": "runs/l1_lin_l0.05_s0/eval_val/l2_summary.json",
+ "S": 16,
+ "summary": {
+  "all": {
+   "n": 46,
+   "k0.0": {
+    "floor": {
+     "mean": 6.519359422766644,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 7.136585401452106,
+     "saving_vs_floor_pct": -9.467586286622144
+    },
+    "jls_vst": {
+     "mean": 7.136585401452106,
+     "saving_vs_floor_pct": -9.467586286622144
+    }
+   },
+   "k0.25": {
+    "floor": {
+     "mean": 3.340465379797894,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 5.883960226307744,
+     "saving_vs_floor_pct": -76.1419310582329
+    },
+    "jls_vst": {
+     "mean": 4.0839691162109375,
+     "saving_vs_floor_pct": -22.257489657265282
+    }
+   },
+   "k0.5": {
+    "floor": {
+     "mean": 2.392534338909647,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 5.27372874384341,
+     "saving_vs_floor_pct": -120.42437001120803
+    },
+    "jls_vst": {
+     "mean": 2.878188423488451,
+     "saving_vs_floor_pct": -20.29872995679267
+    }
+   },
+   "k1.0": {
+    "floor": {
+     "mean": 1.5529015582540762,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 4.657070657481318,
+     "saving_vs_floor_pct": -199.894776505811
+    },
+    "jls_vst": {
+     "mean": 1.907128375509511,
+     "saving_vs_floor_pct": -22.810642141005456
+    }
+   }
+  },
+  "density>=0.5": {
+   "n": 34,
+   "k0.0": {
+    "floor": {
+     "mean": 6.755162856158088,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 6.902716243968291,
+     "saving_vs_floor_pct": -2.1843054113150018
+    },
+    "jls_vst": {
+     "mean": 6.902716243968291,
+     "saving_vs_floor_pct": -2.1843054113150018
+    }
+   },
+   "k0.25": {
+    "floor": {
+     "mean": 3.3555064481847428,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 5.762477201573989,
+     "saving_vs_floor_pct": -71.73196626373243
+    },
+    "jls_vst": {
+     "mean": 4.159036075367647,
+     "saving_vs_floor_pct": -23.94659761770377
+    }
+   },
+   "k0.5": {
+    "floor": {
+     "mean": 2.4015386244829964,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 5.228025548598346,
+     "saving_vs_floor_pct": -117.6948351069655
+    },
+    "jls_vst": {
+     "mean": 2.931178373448989,
+     "saving_vs_floor_pct": -22.054184078759654
+    }
+   },
+   "k1.0": {
+    "floor": {
+     "mean": 1.5582733154296875,
+     "saving_vs_floor_pct": 0.0
+    },
+    "jls_const": {
+     "mean": 4.658304551068475,
+     "saving_vs_floor_pct": -198.94014772267124
+    },
+    "jls_vst": {
+     "mean": 1.933633243336397,
+     "saving_vs_floor_pct": -24.088195837660574
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.268096923828125,
+     "jls_const_bpp": 6.379913330078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.379913330078125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.319976806640625,
+     "jls_const_bpp": 6.379913330078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.06134033203125,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.30828857421875,
+     "jls_const_bpp": 6.379913330078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.804901123046875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.4210205078125,
+     "jls_const_bpp": 6.379913330078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.767852783203125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.710784912109375,
+     "jls_const_bpp": 6.896575927734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.896575927734375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.55902099609375,
+     "jls_const_bpp": 6.896575927734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.505584716796875,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.6031494140625,
+     "jls_const_bpp": 6.896575927734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.20281982421875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.7586669921875,
+     "jls_const_bpp": 6.896575927734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.15594482421875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.943572998046875,
+     "jls_const_bpp": 9.14324951171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.14324951171875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 2.941314697265625,
+     "jls_const_bpp": 9.14324951171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.30810546875,
+     "jls_vst_near": 3,
+     "jls_vst_S": 15
+    },
+    "k0.5": {
+     "floor_bpp": 2.11834716796875,
+     "jls_const_bpp": 9.14324951171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.518341064453125,
+     "jls_vst_near": 6,
+     "jls_vst_S": 15
+    },
+    "k1.0": {
+     "floor_bpp": 1.464630126953125,
+     "jls_const_bpp": 9.14324951171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.8070068359375,
+     "jls_vst_near": 13,
+     "jls_vst_S": 15
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.239105224609375,
+     "jls_const_bpp": 7.295745849609375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.295745849609375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 4.201202392578125,
+     "jls_const_bpp": 4.986297607421875,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 4.94384765625,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 3.201019287109375,
+     "jls_const_bpp": 4.13653564453125,
+     "jls_const_near": 4,
+     "jls_vst_bpp": 3.598785400390625,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.260498046875,
+     "jls_const_bpp": 3.1077880859375,
+     "jls_const_near": 9,
+     "jls_vst_bpp": 2.50091552734375,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "density": 0.966005904681569,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 9.4737548828125,
+     "jls_const_bpp": 9.5147705078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.5147705078125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.218017578125,
+     "jls_const_bpp": 4.32275390625,
+     "jls_const_near": 18,
+     "jls_vst_bpp": 3.570648193359375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.264190673828125,
+     "jls_const_bpp": 3.382781982421875,
+     "jls_const_near": 36,
+     "jls_vst_bpp": 2.513916015625,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.39471435546875,
+     "jls_const_bpp": 2.4404296875,
+     "jls_const_near": 73,
+     "jls_vst_bpp": 1.713531494140625,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.429534912109375,
+     "jls_const_bpp": 8.637481689453125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.637481689453125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.073486328125,
+     "jls_const_bpp": 8.637481689453125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.88677978515625,
+     "jls_vst_near": 2,
+     "jls_vst_S": 15
+    },
+    "k0.5": {
+     "floor_bpp": 2.206939697265625,
+     "jls_const_bpp": 8.637481689453125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.582489013671875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 15
+    },
+    "k1.0": {
+     "floor_bpp": 1.422088623046875,
+     "jls_const_bpp": 8.637481689453125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.800872802734375,
+     "jls_vst_near": 12,
+     "jls_vst_S": 15
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_Rebel_SL1_-_RAW_3_2_",
+   "density": 0.9998488626917554,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.808685302734375,
+     "jls_const_bpp": 6.8740234375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.8740234375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.33026123046875,
+     "jls_const_bpp": 4.07196044921875,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 3.653106689453125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.3607177734375,
+     "jls_const_bpp": 3.22076416015625,
+     "jls_const_near": 6,
+     "jls_vst_bpp": 2.608245849609375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.503143310546875,
+     "jls_const_bpp": 2.2398681640625,
+     "jls_const_near": 13,
+     "jls_vst_bpp": 1.795989990234375,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_Rebel_T100_-_RAW_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.399383544921875,
+     "jls_const_bpp": 7.32373046875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.32373046875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.182403564453125,
+     "jls_const_bpp": 4.97979736328125,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 3.599517822265625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.21990966796875,
+     "jls_const_bpp": 3.862823486328125,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 2.53509521484375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.349822998046875,
+     "jls_const_bpp": 2.853851318359375,
+     "jls_const_near": 11,
+     "jls_vst_bpp": 1.660430908203125,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_Rebel_T3i_-_RAW_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.373565673828125,
+     "jls_const_bpp": 6.50860595703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.50860595703125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.241790771484375,
+     "jls_const_bpp": 6.50860595703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.85418701171875,
+     "jls_vst_near": 2,
+     "jls_vst_S": 14
+    },
+    "k0.5": {
+     "floor_bpp": 2.249420166015625,
+     "jls_const_bpp": 6.50860595703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.592010498046875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 14
+    },
+    "k1.0": {
+     "floor_bpp": 1.37176513671875,
+     "jls_const_bpp": 6.50860595703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.752838134765625,
+     "jls_vst_near": 12,
+     "jls_vst_S": 14
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_Rebel_T7_-_RAW_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.74847412109375,
+     "jls_const_bpp": 9.072845458984375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.072845458984375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.266571044921875,
+     "jls_const_bpp": 4.344879150390625,
+     "jls_const_near": 13,
+     "jls_vst_bpp": 3.776123046875,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.439605712890625,
+     "jls_const_bpp": 3.380157470703125,
+     "jls_const_near": 27,
+     "jls_vst_bpp": 2.773651123046875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.717132568359375,
+     "jls_const_bpp": 2.518035888671875,
+     "jls_const_near": 55,
+     "jls_vst_bpp": 1.941986083984375,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Canon_-_PowerShot_SX20_IS_-_12bit_12bit_CHDK_ver._1.5.0_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.751617431640625,
+     "jls_const_bpp": 7.786468505859375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.786468505859375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.353912353515625,
+     "jls_const_bpp": 6.19781494140625,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.73394775390625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.418243408203125,
+     "jls_const_bpp": 5.45904541015625,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 2.9027099609375,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.5516357421875,
+     "jls_const_bpp": 4.333526611328125,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 1.875640869140625,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "FIMI_-_X8SE_-_16bit_16_9_",
+   "density": 0.06257530725359467,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.283416748046875,
+     "jls_const_bpp": 9.442840576171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.442840576171875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.58111572265625,
+     "jls_const_bpp": 9.442840576171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.889251708984375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.64227294921875,
+     "jls_const_bpp": 9.442840576171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.853240966796875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.77587890625,
+     "jls_const_bpp": 9.442840576171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.008514404296875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Google_-_Pixel_4a_-_16bit_4_3_",
+   "density": 0.9996083039561301,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.659149169921875,
+     "jls_const_bpp": 6.788909912109375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.788909912109375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 1.872406005859375,
+     "jls_const_bpp": 6.788909912109375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.6263427734375,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 1.167144775390625,
+     "jls_const_bpp": 6.788909912109375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.88720703125,
+     "jls_vst_near": 4,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 0.70654296875,
+     "jls_const_bpp": 6.788909912109375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.290802001953125,
+     "jls_vst_near": 8,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "HUAWEI_-_PRA-LX1_-_16bit_4_3_",
+   "density": 0.2502740226525393,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.559478759765625,
+     "jls_const_bpp": 7.694061279296875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.694061279296875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.88623046875,
+     "jls_const_bpp": 5.366058349609375,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 4.1956787109375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.90478515625,
+     "jls_const_bpp": 4.520172119140625,
+     "jls_const_near": 4,
+     "jls_vst_bpp": 3.15740966796875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.991607666015625,
+     "jls_const_bpp": 3.63116455078125,
+     "jls_const_near": 8,
+     "jls_vst_bpp": 2.268310546875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "HUAWEI_-_VOG-L29_-_16bit_4_3_",
+   "density": 0.25082872928176797,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.847503662109375,
+     "jls_const_bpp": 6.675750732421875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.675750732421875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.270782470703125,
+     "jls_const_bpp": 6.675750732421875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.023468017578125,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.284698486328125,
+     "jls_const_bpp": 5.06573486328125,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 2.780670166015625,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.40399169921875,
+     "jls_const_bpp": 3.869171142578125,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 1.7471923828125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "LG_-_LG-H850_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.36077880859375,
+     "jls_const_bpp": 4.55804443359375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.55804443359375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.707122802734375,
+     "jls_const_bpp": 4.55804443359375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.888427734375,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.417724609375,
+     "jls_const_bpp": 4.55804443359375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.73028564453125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.51849365234375,
+     "jls_const_bpp": 4.55804443359375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.96197509765625,
+     "jls_vst_near": 12,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Leica_-_D-LUX_4_-_3_2",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.452117919921875,
+     "jls_const_bpp": 8.626739501953125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.626739501953125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.6304931640625,
+     "jls_const_bpp": 8.626739501953125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.376922607421875,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.7279052734375,
+     "jls_const_bpp": 8.626739501953125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.110198974609375,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.92755126953125,
+     "jls_const_bpp": 8.626739501953125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.14422607421875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_1_S1_-_12bit_12bit_compressed_Lossy_type_2_3_2_",
+   "density": 0.3181242078580482,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.6451416015625,
+     "jls_const_bpp": 5.67974853515625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.67974853515625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.42706298828125,
+     "jls_const_bpp": 5.67974853515625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.891815185546875,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.39459228515625,
+     "jls_const_bpp": 4.076385498046875,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.0439453125,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.49609375,
+     "jls_const_bpp": 2.92572021484375,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 1.822113037109375,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_Coolpix_P1100_-_12bit_uncompressed_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.17327880859375,
+     "jls_const_bpp": 7.15338134765625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.15338134765625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.3751220703125,
+     "jls_const_bpp": 7.15338134765625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.729522705078125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.393035888671875,
+     "jls_const_bpp": 7.15338134765625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.703765869140625,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.50506591796875,
+     "jls_const_bpp": 7.15338134765625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.8194580078125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_D200_-_12bit_12bit_uncompressed_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.037139892578125,
+     "jls_const_bpp": 6.27630615234375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.27630615234375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.804534912109375,
+     "jls_const_bpp": 6.27630615234375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.556732177734375,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.80517578125,
+     "jls_const_bpp": 4.672332763671875,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.241180419921875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.885955810546875,
+     "jls_const_bpp": 3.959808349609375,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 2.185455322265625,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_D610_-_12bit_12bit_compressed_Lossless_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.437652587890625,
+     "jls_const_bpp": 4.627960205078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.627960205078125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.332489013671875,
+     "jls_const_bpp": 4.627960205078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.7794189453125,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.321258544921875,
+     "jls_const_bpp": 4.627960205078125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.9384765625,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.401458740234375,
+     "jls_const_bpp": 3.033966064453125,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 1.873321533203125,
+     "jls_vst_near": 12,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_Z_7_2_-_12bit_12bit_compressed_Lossy_type_2_3_2_",
+   "density": 0.315939957112223,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.20050048828125,
+     "jls_const_bpp": 5.773651123046875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.773651123046875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.7393798828125,
+     "jls_const_bpp": 4.20159912109375,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 4.593536376953125,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.903411865234375,
+     "jls_const_bpp": 3.4716796875,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 3.25634765625,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.00347900390625,
+     "jls_const_bpp": 2.67449951171875,
+     "jls_const_near": 4,
+     "jls_vst_bpp": 2.20648193359375,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Nikon_-_Z_f_-_14bit_14bit_compressed_3_2_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.496734619140625,
+     "jls_const_bpp": 7.61358642578125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.61358642578125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.296539306640625,
+     "jls_const_bpp": 3.9461669921875,
+     "jls_const_near": 6,
+     "jls_vst_bpp": 3.629974365234375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.413848876953125,
+     "jls_const_bpp": 2.94586181640625,
+     "jls_const_near": 13,
+     "jls_vst_bpp": 2.6097412109375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.612213134765625,
+     "jls_const_bpp": 2.1109619140625,
+     "jls_const_near": 26,
+     "jls_vst_bpp": 1.782684326171875,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Olympus_-_C5060WZ_-_12bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.1768798828125,
+     "jls_const_bpp": 8.26556396484375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.26556396484375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 4.084136962890625,
+     "jls_const_bpp": 4.791900634765625,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 4.394317626953125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 3.1168212890625,
+     "jls_const_bpp": 3.753875732421875,
+     "jls_const_near": 11,
+     "jls_vst_bpp": 3.3331298828125,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.19586181640625,
+     "jls_const_bpp": 2.841400146484375,
+     "jls_const_near": 22,
+     "jls_vst_bpp": 2.3603515625,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Olympus_-_E-PL2_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.115203857421875,
+     "jls_const_bpp": 6.4052734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.4052734375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.453155517578125,
+     "jls_const_bpp": 6.4052734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.128631591796875,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.51287841796875,
+     "jls_const_bpp": 6.4052734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.306976318359375,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.71875,
+     "jls_const_bpp": 6.4052734375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.14398193359375,
+     "jls_vst_near": 13,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "PARROT_-_Bebop_Drone_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.767608642578125,
+     "jls_const_bpp": 4.95819091796875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.95819091796875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.335784912109375,
+     "jls_const_bpp": 4.95819091796875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.7958984375,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.3094482421875,
+     "jls_const_bpp": 4.95819091796875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.620025634765625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.398590087890625,
+     "jls_const_bpp": 4.95819091796875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.360595703125,
+     "jls_vst_near": 8,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DC-G100D_-_4_3",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.677398681640625,
+     "jls_const_bpp": 6.831390380859375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.831390380859375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 2.806549072265625,
+     "jls_const_bpp": 4.040374755859375,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 3.1270751953125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 1.9415283203125,
+     "jls_const_bpp": 3.0035400390625,
+     "jls_const_near": 7,
+     "jls_vst_bpp": 2.170013427734375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.216827392578125,
+     "jls_const_bpp": 2.10968017578125,
+     "jls_const_near": 15,
+     "jls_vst_bpp": 1.4522705078125,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DC-G90_-_4_3",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.882293701171875,
+     "jls_const_bpp": 5.0418701171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.0418701171875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.63525390625,
+     "jls_const_bpp": 5.0418701171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.8919677734375,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.50396728515625,
+     "jls_const_bpp": 3.441558837890625,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.047393798828125,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.50531005859375,
+     "jls_const_bpp": 2.742462158203125,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 1.895843505859375,
+     "jls_vst_near": 13,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DC-TZ200_-_4_3",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.168487548828125,
+     "jls_const_bpp": 6.416595458984375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.416595458984375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 4.08740234375,
+     "jls_const_bpp": 6.416595458984375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.61370849609375,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 3.133026123046875,
+     "jls_const_bpp": 6.416595458984375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.41650390625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.20269775390625,
+     "jls_const_bpp": 6.416595458984375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.196624755859375,
+     "jls_vst_near": 8,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DMC-G2_-_1_1",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.96826171875,
+     "jls_const_bpp": 6.941192626953125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.941192626953125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.213714599609375,
+     "jls_const_bpp": 4.139434814453125,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 3.56622314453125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.23956298828125,
+     "jls_const_bpp": 3.27789306640625,
+     "jls_const_near": 6,
+     "jls_vst_bpp": 2.520355224609375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.37841796875,
+     "jls_const_bpp": 2.286102294921875,
+     "jls_const_near": 13,
+     "jls_vst_bpp": 1.649017333984375,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DMC-G3_-_4_3",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.862579345703125,
+     "jls_const_bpp": 6.824493408203125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.824493408203125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.323211669921875,
+     "jls_const_bpp": 5.237335205078125,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 4.09326171875,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.34210205078125,
+     "jls_const_bpp": 4.50372314453125,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 2.828887939453125,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.47235107421875,
+     "jls_const_bpp": 3.39544677734375,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 1.780731201171875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DMC-G7_-_4_3",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.230224609375,
+     "jls_const_bpp": 7.23492431640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.23492431640625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.086639404296875,
+     "jls_const_bpp": 7.23492431640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.853515625,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.138092041015625,
+     "jls_const_bpp": 7.23492431640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.552215576171875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.307708740234375,
+     "jls_const_bpp": 7.23492431640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.61004638671875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DMC-G80_-_16_9",
+   "density": 0.9833690987124464,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.89141845703125,
+     "jls_const_bpp": 6.911468505859375,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.911468505859375,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.8829345703125,
+     "jls_const_bpp": 4.58447265625,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 4.6920166015625,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.942626953125,
+     "jls_const_bpp": 3.75323486328125,
+     "jls_const_near": 4,
+     "jls_vst_bpp": 3.34136962890625,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.012603759765625,
+     "jls_const_bpp": 2.87908935546875,
+     "jls_const_near": 8,
+     "jls_vst_bpp": 2.266876220703125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Panasonic_-_DMC-TZ61_-_1_1",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 8.16461181640625,
+     "jls_const_bpp": 8.040679931640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.040679931640625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.30712890625,
+     "jls_const_bpp": 8.040679931640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.693695068359375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.3421630859375,
+     "jls_const_bpp": 8.040679931640625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.648162841796875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.454986572265625,
+     "jls_const_bpp": 6.497406005859375,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 1.782440185546875,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Phase_One_-_P20_-_IIQ_L_1_1_",
+   "density": 0.2500213110561759,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.763580322265625,
+     "jls_const_bpp": 9.84722900390625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.84722900390625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 2.3568115234375,
+     "jls_const_bpp": 3.314544677734375,
+     "jls_const_near": 47,
+     "jls_vst_bpp": 2.750885009765625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 1.504669189453125,
+     "jls_const_bpp": 2.373199462890625,
+     "jls_const_near": 95,
+     "jls_vst_bpp": 1.8017578125,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 0.89556884765625,
+     "jls_const_bpp": 1.668365478515625,
+     "jls_const_near": 191,
+     "jls_vst_bpp": 1.192840576171875,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Samsung_-_NX210_-_12bit_3_2_",
+   "density": 0.7664041994750657,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.2376708984375,
+     "jls_const_bpp": 6.733856201171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.733856201171875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.2186279296875,
+     "jls_const_bpp": 6.733856201171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.028594970703125,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.26312255859375,
+     "jls_const_bpp": 5.137908935546875,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 2.78436279296875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.385986328125,
+     "jls_const_bpp": 3.921173095703125,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 1.74420166015625,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Samsung_-_SM-G930F_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.883026123046875,
+     "jls_const_bpp": 5.072662353515625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.072662353515625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.364349365234375,
+     "jls_const_bpp": 5.072662353515625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.858306884765625,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.35479736328125,
+     "jls_const_bpp": 3.52667236328125,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.042144775390625,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.583099365234375,
+     "jls_const_bpp": 2.421844482421875,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 1.978668212890625,
+     "jls_vst_near": 13,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Samsung_-_SM-G930T_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.24530029296875,
+     "jls_const_bpp": 5.398712158203125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.398712158203125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.256561279296875,
+     "jls_const_bpp": 5.398712158203125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.87091064453125,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.340667724609375,
+     "jls_const_bpp": 5.398712158203125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.021484375,
+     "jls_vst_near": 5,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.455902099609375,
+     "jls_const_bpp": 5.398712158203125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.87274169921875,
+     "jls_vst_near": 13,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_DSC-HX99_-_12bit_12bit_compressed_4_3_",
+   "density": 0.1385033624266705,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.632476806640625,
+     "jls_const_bpp": 9.069305419921875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.069305419921875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.30316162109375,
+     "jls_const_bpp": 5.665618896484375,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 3.690887451171875,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.3321533203125,
+     "jls_const_bpp": 4.72015380859375,
+     "jls_const_near": 10,
+     "jls_vst_bpp": 2.64691162109375,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.452911376953125,
+     "jls_const_bpp": 3.764892578125,
+     "jls_const_near": 20,
+     "jls_vst_bpp": 1.718231201171875,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_DSC-RX100M5A_-_12bit_12bit_compressed_3_2_",
+   "density": 0.17950297802423495,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.727813720703125,
+     "jls_const_bpp": 8.014923095703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.014923095703125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.277679443359375,
+     "jls_const_bpp": 8.014923095703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.079986572265625,
+     "jls_vst_near": 2,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.331756591796875,
+     "jls_const_bpp": 8.014923095703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.762420654296875,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.519256591796875,
+     "jls_const_bpp": 8.014923095703125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.819580078125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_DSLR-A230_-_12bit_12bit_compressed_3_2_",
+   "density": 0.7094266277939747,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.631317138671875,
+     "jls_const_bpp": 7.389068603515625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.389068603515625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 2.944732666015625,
+     "jls_const_bpp": 4.2330322265625,
+     "jls_const_near": 4,
+     "jls_vst_bpp": 3.458404541015625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.147308349609375,
+     "jls_const_bpp": 3.370849609375,
+     "jls_const_near": 8,
+     "jls_vst_bpp": 2.4656982421875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.399993896484375,
+     "jls_const_bpp": 2.434844970703125,
+     "jls_const_near": 17,
+     "jls_vst_bpp": 1.67852783203125,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_ILCE-7C_-_14bit_14bit_compressed_3_2_",
+   "density": 0.2981544060306732,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.914337158203125,
+     "jls_const_bpp": 7.009918212890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 7.009918212890625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.207061767578125,
+     "jls_const_bpp": 7.009918212890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.5899658203125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.240478515625,
+     "jls_const_bpp": 5.437225341796875,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 2.75128173828125,
+     "jls_vst_near": 6,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.389556884765625,
+     "jls_const_bpp": 4.2021484375,
+     "jls_const_near": 3,
+     "jls_vst_bpp": 1.713165283203125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_ILCE-7S_-_14bit_14bit_compressed_3_2_",
+   "density": 0.21898714573331268,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 7.10601806640625,
+     "jls_const_bpp": 8.48028564453125,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 8.48028564453125,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.995147705078125,
+     "jls_const_bpp": 5.018524169921875,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 4.455230712890625,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 3.088165283203125,
+     "jls_const_bpp": 4.11761474609375,
+     "jls_const_near": 10,
+     "jls_vst_bpp": 3.412750244140625,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 2.23480224609375,
+     "jls_const_bpp": 3.150970458984375,
+     "jls_const_near": 21,
+     "jls_vst_bpp": 2.483489990234375,
+     "jls_vst_near": 15,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_NEX-3N_-_12bit_12bit_compressed_3_2_",
+   "density": 0.2503139388865634,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 4.757659912109375,
+     "jls_const_bpp": 6.880340576171875,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 6.880340576171875,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.083953857421875,
+     "jls_const_bpp": 5.325897216796875,
+     "jls_const_near": 1,
+     "jls_vst_bpp": 3.476318359375,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.136962890625,
+     "jls_const_bpp": 4.576202392578125,
+     "jls_const_near": 2,
+     "jls_vst_bpp": 2.417205810546875,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.278656005859375,
+     "jls_const_bpp": 3.475677490234375,
+     "jls_const_near": 5,
+     "jls_vst_bpp": 1.6544189453125,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "Sony_-_ZV-1M2_-_12bit_3_2_",
+   "density": 0.15414954806902217,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 6.777069091796875,
+     "jls_const_bpp": 9.02252197265625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 9.02252197265625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 2.44580078125,
+     "jls_const_bpp": 9.02252197265625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.818328857421875,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 1.64031982421875,
+     "jls_const_bpp": 9.02252197265625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.8526611328125,
+     "jls_vst_near": 7,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.0103759765625,
+     "jls_const_bpp": 9.02252197265625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 1.35003662109375,
+     "jls_vst_near": 14,
+     "jls_vst_S": 16
+    }
+   }
+  },
+  {
+   "file": "bq_-_Aquaris_U_Plus_-_16bit_4_3_",
+   "density": 1.0,
+   "res": {
+    "k0.0": {
+     "floor_bpp": 5.00982666015625,
+     "jls_const_bpp": 5.1480712890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 5.1480712890625,
+     "jls_vst_near": 0
+    },
+    "k0.25": {
+     "floor_bpp": 3.38037109375,
+     "jls_const_bpp": 5.1480712890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 4.86016845703125,
+     "jls_vst_near": 1,
+     "jls_vst_S": 16
+    },
+    "k0.5": {
+     "floor_bpp": 2.388275146484375,
+     "jls_const_bpp": 5.1480712890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 3.70751953125,
+     "jls_vst_near": 3,
+     "jls_vst_S": 16
+    },
+    "k1.0": {
+     "floor_bpp": 1.519805908203125,
+     "jls_const_bpp": 5.1480712890625,
+     "jls_const_near": 0,
+     "jls_vst_bpp": 2.139678955078125,
+     "jls_vst_near": 10,
+     "jls_vst_S": 16
+    }
+   }
+  }
+ ]
+}

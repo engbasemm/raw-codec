@@ -1,0 +1,273 @@
+# Paper 2 · task-aware RAW compression with a recoverable RAW (plan, draft 1, 3 Dec 2026)
+
+Status: design draft. Nothing here is a result. The run plan (`PREDECLARED.md`) is written only after the author has agreed to
+this design, and before any run.
+
+## 1. The author's condition (3 Dec 2026)
+
+> The RAW must stay near lossless, or in a way that an ISP can easily recover any error.
+
+The condition is made testable as a **per-pixel error bound tied to the sensor noise**:
+
+    |x̂ - x| <= δ(x) = k · σ(x)      for every pixel, with σ(x) the measured noise standard deviation at level x
+
+- `k = 0` is lossless.
+- `k < 1` means every coding error is below the noise already in the capture, so an ISP denoiser that handles the sensor noise
+  also absorbs the coding error. This is "an ISP can easily recover any error", stated as a bound that is checked on every pixel.
+- A plain L∞ bound in DN (`δ` constant, as in JPEG-LS near-lossless) is reported as well, because that is the standard form.
+
+The bound is enforced by construction (§2), not hoped for: the decoder output is checked per pixel and the fraction outside the
+bound must be exactly 0.
+
+## 2. Design: a two-layer bitstream
+
+| Layer | What it carries | Who uses it |
+|---|---|---|
+| L1, task layer | A learned latent at a low rate (CompressAI hyperprior / Cheng2020-attention family) on the μ-companded RAW | The detector reads L1 directly (or its decoded image); trained with rate + detection loss |
+| L2, residual layer | The residual `x - decode(L1)`, quantised with a step that guarantees the bound `δ(x)`, entropy-coded losslessly with a learned context model | The ISP / storage: L1 + L2 reconstructs the RAW within the bound |
+
+- **Where μZone enters.** Uniform quantisation in the μ-companded domain gives an error that grows with the signal level, roughly
+  like shot noise. So the compander sets the residual quantiser's step so that it follows `σ(x)`. This is the link to paper 1
+  and the reason a 7-parameter compander matters here: it decides how many bits the bound costs.
+- **Bounded by construction.** Quantising the residual with step `2δ+1` in DN (or the level-dependent step) bounds the L∞ error;
+  this is the lossy-plus-residual scheme of near-lossless learned coding (e.g. DLPR), applied to RAW with a noise-shaped bound.
+- **The question the paper answers.** At a fixed bound (`k` = 0, 0.25, 0.5, 1), how many bits does the full RAW cost, and how many
+  bits does the machine need (L1 only) to detect as well as from the full RAW?
+
+## 2a. Agreed design: RAW-JointGAD (author, 4 Dec 2026)
+
+JointGAD's concept (thesis Ch. 4: the codec compresses the stem output F0 of the perception encoder, heads read the encoder
+features on board, losses balanced by learned uncertainties) carried to sensor RAW with the near-lossless condition:
+
+- Input: Bayer RAW unified to canonical RGGB, 4 planes. Front end: muZone (paper 1).
+- Shared encoder: ResNet-50; **the stem output F0 is the L1 latent** (no separate analysis transform).
+- **Rate gradient reaches the stem and muZone only**; stages 1-4 are task-only (as JointGAD, plus muZone).
+- Entropy model for L1: hyperprior + **checkerboard context** (two-pass, parallel decoding); real rANS bitstreams (author's port).
+- Receiver: attention synthesis g_s -> 4-plane RAW x_hat (not RGB); distortion in noise units.
+- L2: learned residual coder for d = q(x) - q(x_hat) under the noise-shaped quantiser, planes in CFA order G1 -> G2 -> R, B, each
+  conditioned on x_hat, sigma(x_hat) and the planes already decoded; bound |x - x_rec| <= k sigma(x) by construction (k = 0 lossless).
+- Detector: **RetinaNet-R50 in mmdet** (paper 1's stack), path S (on board, from the encoder of x) and path R (from x_hat).
+- Loss: uncertainty-weighted {L_det, R_L1 + lambda D_noise, R_L2}.
+- Data: codec pre-training on raw.pixls.us CC0 (no labels); joint training and test on the **full PASCAL RAW NEF set**
+  (~4,259 files, ~90 GB; needs ~50 GB freed on the SSD under the data-map tiering).
+- Baselines: decoupled codec (the L1-only run) + detector; floor; JPEG-LS / JPEG XL; without muZone; L2 without CFA ordering;
+  RGB route (ISP + HEVC).
+- New against JointGAD: RAW in and out; the guaranteed L2 layer; muZone sets the quantisation domain; CFA-ordered L2; real bitstreams.
+- JointGAD is under a Valeo filing and under review (NCAA-D-25-00269R3): P2 cites it; Valeo is informed before P2 is submitted.
+
+## 2a-1. Order of work and the NOD decision (author, 4 Dec 2026)
+
+PASCAL RAW first; NOD (~150-250 GB, form-gated) only if PASCAL shows the idea works. Decision rule, fixed now:
+- **Stop / rethink** if G1 fails: learned L1+L2 is not at least 15 % below the floor (noise-bounded indices + JPEG XL) at every k
+  on the held-out cameras (raw.pixls.us test split) and on PASCAL.
+- **Download NOD** if G1 passes AND on PASCAL the joint model keeps detection (path S) at parity with the uncompressed-RAW detector
+  at an L1 rate below the floor's rate at k = 1. NOD then gives the second camera pair and the low-light case (G3).
+- **Decide after** the first complete PASCAL run (L1 + L2 + detection, one seed); no extra runs to rescue a failed gate.
+
+## 2b. Implementation (4 Dec 2026, development; no result yet)
+
+| Piece | File | Env |
+|---|---|---|
+| Pack RAW to canonical RGGB planes + noise fit + split (seed 0, by file 80/10/10; crops for train/val, full planes for test) | `tools/pack_raw.py` | paper2 venv |
+| L1 model: the port's MeanScaleHyperprior, 4-plane in/out (`RawMSH`); fixed mu-law compander (mu = 0 linear) | `rawcodec/model.py`, `port.py` | openmmlab |
+| Data: Bayer-correct flips (mirror the mosaic, shift one pixel, re-pack) | `rawcodec/data.py` | openmmlab |
+| Training: bpp + lambda * mean(((x_hat - x) / sigma(x))^2) (distortion in noise units); last checkpoint used | `rawcodec/train.py` | openmmlab |
+| Launcher: paper 1's machine lock and thermal watchdog (imported from protocol.py) | `tools/run_job.py` | openmmlab |
+| L1 eval: real rANS bitstreams, tiled 512, decoded RAW saved | `rawcodec/eval_l1.py` | openmmlab |
+| L2 eval: index residual d = q(x) - q(x_L1) under the floor's quantiser (bound by construction, asserted per pixel), vs the floor on the same files | `tools/eval_l2.py` | paper2 venv |
+
+| Checkerboard context (two rANS streams, anchors / non-anchors; decoder bit-exact, tested) | `rawcodec/ckbd.py` (`--model ckbd`) | openmmlab |
+| Noise-shaped quantiser shared by L2 (identical to floor_check.bins in 480 tested cases) | `rawcodec/bounds.py`, `tools/test_bounds.py` | both |
+| Learned L2: discretised Laplacian per pixel, planes G1 -> G2 -> R -> B, conditioned on decoded L1, bin width, k, earlier planes; rANS with bypass for out-of-table values (exact in tests, real bits within ~1 % of the estimate) | `rawcodec/l2.py` | openmmlab |
+| L2 training on a frozen L1 (k drawn from {0, .25, .5, 1}) / real-bitstream eval vs the floor on the same files | `rawcodec/train_l2.py`, `rawcodec/eval_l2_learned.py` | openmmlab |
+
+Night of 4 Dec (queued, machine lock, validation split only): `l1_lin_l0.05_s0` (MSH, lambda 0.05: L1 at ~0.1 bpp with errors
+~7 sigma, too coarse a predictor for L2) -> `ckbd_l2.0_s0` (checkerboard, lambda 2.0, 100k) -> eval_l1 + eval_l2 (JPEG XL L2) for both
+-> `l2_on_ckbd_l2.0_s0_s0` (learned L2, 20k) -> eval_l2_learned. Logs: `logs/overnight_4dec*.log`, `runs/jobs.log`.
+
+Smoke test (300 iterations, 2 files; pipeline check, not a result): the chain runs end to end and the bound holds; with a generic
+coder (JPEG XL) on the residual, L1 + L2 is above the floor. Next piece: a learned conditional coder for L2 (per-pixel discrete
+distribution of d with mean / scale predicted from the decoded L1 and the noise level; DLPR-style), coded with the port's rANS.
+
+Night of 4 Dec, outcome (validation: one 256x256 packed crop per file, 46 files; real bitstreams, bound asserted; bpp per sensor
+pixel; sources `runs/*/eval_val/l2_summary.txt`, `runs/l2_on_ckbd_l2.0_s0_s0/eval_val/l2_learned.txt`). G1 FAILS for every variant:
+
+| k | floor | L1 lin 0.05 + JPEG XL | ckbd 2.0 + JPEG XL | ckbd 2.0 + learned L2 (no spatial context) |
+|---|---|---|---|---|
+| 0 | 6.519 | 7.100 | 7.605 | 7.456 |
+| 0.25 | 3.340 | 3.397 | 3.892 | 3.760 |
+| 0.5 | 2.393 | 2.473 | 2.983 | 2.910 |
+| 1 | 1.553 | 1.672 | 2.226 | 2.245 |
+
+Reading: the ckbd L1 costs 0.79 bpp and its L2 still needs 6.66 bpp at k = 0, more than JPEG XL on the indices alone: the
+first learned L2 saw no decoded neighbours in its own plane. Fix (4 Dec morning, `l2.L2Spatial`, `--arch spatial`): each plane in
+4 passes over its 2x2 phases, later passes see decoded neighbours; tested exact (odd sizes, bypass, empty phases). Control
+`--no-l1` (no L1: d = plain bin index) measures what L1 adds. Queued (author approved): `tools/queue_l2_spatial_4dec.sh` ->
+`l2sp_on_l1_lin_l0.05_s0_s0` then `l2sp_nol1_s0`, 20k each (~55 min each) + eval. Log `logs/queue_l2_spatial_4dec.log`.
+Also 4 Dec: PASCAL part aa overshot by 1.8 MB and the downloader looped 03:07-09:04; the first 10 GiB matched the purl md5, the tail
+was cut; the downloader now checks every part's md5 (purl) and backs off.
+
+## 3a. Correction (3 Dec, evening): no true Bayer data on disk
+
+- PASCAL RAW `png/` is NOT a mosaic: the four 2x2 phases have the same mean (e.g. 481.7 / 481.3 / 482.3 / 481.7), so it is a
+  binned single-channel image of the 12-bit data. `original/demosaic*` are 8-bit RGB(A).
+- LOD `RAW_dark` is demosaiced, resized 16-bit RGB; paper 1's noise fit gives sigma ~0.04-0.05 of full scale in green (sigma / x
+  0.2-0.5), so a k·sigma bound on these files would be loose and the floor check would mislead.
+- The dataset zips on the SSD (`06_Datasets/`) hold the same PNGs. `00Train-raws.zip` (16,089 `.raw`, 3840x2088x16 bit, 2023)
+  has unknown provenance: not used unless the author confirms it is public / not employer data.
+- So the floor check waits for real sensor RAW with a known CFA (candidates: PASCAL RAW original NEF, NOD (two cameras), RAOD
+  (automotive Sony IMX490, HDR), RAWDet-7). SSD free space is ~48 GB: download a subset first.
+
+## 3b. Development sample (3 Dec, night): raw.pixls.us, CC0
+- `/media/PortableHDD/06_Datasets/rawpixls_cc0_sample/`: 510 files, one per camera model (9.5 GB cap), CC0 only, sha256-checked,
+  `MANIFEST.json` (`tools/fetch_rawpixls.py`, seed 0). Real Bayer mosaics from DSLRs, mirrorless, phones, action cameras, drones,
+  Raspberry Pi: the four CFA layouts and 10-16 bit. Single test shots (no labels): for the codec, the noise model and the CFA study,
+  not for detection.
+- Some files are already camera-quantised (lossy NEF / ARW); `cfa_survey.py` flags them (code density < 0.5). They are reported
+  apart, because a "near-lossless" bound on them is measured against already-quantised data.
+- After the download, `tools/after_rawpixls.sh` writes `evidence/cfa_survey_rawpixls.*` and `evidence/floor_check_rawpixls.*` (60 files).
+- MIT-Adobe FiveK DNG (research licence) is the scene-level alternative; it downloads at ~30 KB/s from here, so it is not used now.
+
+## 3. Data (checked on disk, 3 Dec)
+
+| Dataset | As stored here | Note |
+|---|---|---|
+| LOD | 2,229 three-channel 16-bit PNG, 800×1200, full 16-bit granularity | Demosaiced and resized linear RAW, not the sensor mosaic; the paper says so |
+| PASCAL RAW | 4,259 single-channel PNG, 400×600, values up to ~4,000 (12-bit) | A Bayer mosaic: the true coding case. Also demosaiced folders (normal, low, over-exposed) |
+
+The noise model `σ(x)` per channel comes from the measurement already made for paper 1 (`evidence/` noise analysis, 200 LOD training
+frames), re-measured on training frames only.
+
+## 4. Comparisons (all with real bitstreams, written and decoded; no entropy estimates)
+
+- Lossless: PNG, JPEG XL lossless, FFV1 (ffmpeg), and the learned codec at `k = 0`.
+- Near-lossless: JPEG-LS (CharLS) with `δ` in DN; JPEG XL at the bound-meeting quality (checked per pixel).
+- Same codec without the compander (linear input), to isolate μZone.
+- Image-quality-only learned codec (rate + distortion, no detection loss), to isolate the task term.
+- RGB route: a fixed ISP then JPEG / HEVC at the same total rate, for the machine-rate question.
+- Prior RAW-domain work: ρ-Vision (TPAMI 2024) as the closest RAW-codec-plus-detector method.
+
+Metrics: bpp (total and L1), L∞ error in DN and in noise units, fraction of pixels outside the bound (must be 0), PSNR on RAW,
+PSNR / SSIM after a fixed ISP, detection mAP@0.5 from L1 and from L1+L2, BD-rate (machine rate at equal mAP), encode and decode
+time.
+
+## 5. Protocol (paper 1's, unchanged)
+
+Seeds set explicitly (3 at least, 5 for the main contrasts); last epoch reported; design choices on a fold of the training set,
+never the test set; one recipe for every method except the part under test; families and Holm correction declared in
+`PREDECLARED.md` before the runs; every number written into `evidence/` by a script. Training through `paper_tools/protocol.py`,
+one job at a time.
+
+## 6. Constraints
+
+- Codec (author's decision, 3 Dec 2026): the author's own ported CompressAI 1.1.5 in `WoodScapeGit/omnidet/models/compressAI`,
+  loaded read-only by `rawcodec/port.py` (openmmlab env, Python 3.8: the compiled rANS coder matches; IPython stubbed; nothing
+  installed or copied). The RAW models subclass its classes (4-plane input/output) in this folder.
+  At publication: the released code must not include the JointGAD / FPDA parts (e.g. `ImprovedFPDA`; Valeo filings on JointGAD,
+  FPDA and "Content-Aware Dynamic Compression", 2025ID02084) unless Valeo clears them; the CompressAI-derived parts are Apache-2.0.
+- Nothing from VxLab. Public datasets only.
+- CompressAI is not installed in the `openmmlab` env: installing it needs the author's approval (CLAUDE.md rule 4). JPEG-LS (CharLS)
+  and JPEG XL tools are not installed either; ffmpeg is.
+
+## 6b. Related work found (search of 3 Dec 2026; to be read in full before PREDECLARED.md)
+
+| Line of work | Closest papers | What they lack for our question |
+|---|---|---|
+| Learned near-lossless coding, L∞ bound | DLPR (Bai et al., CVPR 2021 / TPAMI, arXiv 2209.04847): lossy layer + residual quantised with bin 2τ+1 | sRGB images; constant τ, not tied to sensor noise; no task layer |
+| Learned RAW coding | ρ-Vision RIC (Li et al., TPAMI 2024); RawNIND (arXiv 2501.08924); Raw-JPEG Adapter (arXiv 2509.19624); RealCamNet (ACM MM 2024) | Lossy or lossless, no per-pixel bound; ρ-Vision's detector is not on a scalable layer |
+| Scalable coding for machines and humans | Choi & Bajić (TIP 2022); base-layer efficiency (arXiv 2307.02430); VVC+M (arXiv 2305.10453) | sRGB; the human layer is lossy, not bounded; not RAW |
+| Noise-level quantisation of RAW | IEEE TIP 2022 quadratic steps vs shot noise (~50 % saving vs lossless; citation to confirm); astronomy CCD work (astro-ph/0208386) | Hand-designed, no learning, no machine task |
+| Industrial RAW codec | JPEG XS 2nd edition, CFA/Bayer mode (ISO/IEC 21122), automotive, visually lossless up to ~10:1 | Visually lossless, not bounded per pixel; no task layer. Must be a baseline |
+
+No paper found combining all three: a per-pixel error bound in noise units on RAW, a learned codec, and a machine layer.
+Baselines added: JPEG XS (CFA mode) and DLPR on RAW. Floor to measure first: noise-bounded uniform quantisation + a standard
+lossless coder (no learning); the learned layers must beat it.
+
+## 7. Open decisions for the author
+
+1. `k` values for the bound (proposed 0, 0.25, 0.5, 1) and whether a fixed L∞ in DN is reported beside them.
+2. Whether L1 detection is read from the latent (no decoding on the receiver) or from the decoded L1 image. Proposed: both, the
+   decoded image as the main row (a standard detector, comparable with paper 1).
+3. Settled 3 Dec: the author's own CompressAI port (no install); imagecodecs (JPEG-LS, JPEG XL) installed in ~/venvs/paper2.
+
+4 Dec, 10:15: PASCAL download bug. fetch_pascal_window.sh streamed each part into tar while downloading; the feeder's log lines
+went into the archive pipe, tar exited at once ("not in gzip format"), and the feeder deleted the md5-verified part aa (10 GB).
+No NEF was extracted. Replaced by `tools/fetch_pascal_full.sh`: download + md5 all 14 parts (~146 GB on the SSD, 458 GB free),
+then one extraction pass with logs to files; parts are deleted only after tar exits 0 and >= 4,259 NEFs exist (else FAILED, parts
+kept). Part aa is being fetched again (~2.3 h); total ~1.5 days at ~1.2 MB/s. Log: logs/fetch_pascal_full.log. The annotations
+(4,259 XML) are already on disk: PASCAL_RAW_NEF_part_aa/PASCALRAW/annotations (3 Dec partial extraction; keep that folder).
+
+4 Dec, 10:20: RAW-JointGAD v0 code (development, no result): `rawcodec/jointgad.py` (MuZone4 = paper 1's 7-scalar core on the 4
+planes; LatentCodec = F0 / learned step, hyperprior + checkerboard, attention synthesis with the port's Cheng-2020 blocks -> 4
+planes; sigma_map; rate_bpp), `rawdet/models.py` (mmdet: RawJointGADResNet, 4-plane stem from ImageNet as (R, G/2, G/2, B), must
+use frozen_stages=-1; RawJointGADRetinaNet: uncertainty-weighted det + (R + lambda D_noise) + aux). `tools/test_jointgad.py`: 8/8
+pass on CPU (per-plane MuZone4; deterministic latent bitstreams, |y_hat - y| <= 0.5; finite loss; codec loss reaches codec + stem +
+MuZone4 and not stages 1-4; detection loss reaches stem + stages and not the codec). Not yet: path R (detection on x_hat), the
+PASCAL NEF dataset class (packed crops + boxes / 2 + noise metadata; crop, never resize), the codec pre-training stage on
+raw.pixls.us (stem + MuZone4 + codec, rate-distortion only), lambda choice.
+
+4 Dec, 11:45: PASCAL RAW NEF loader (development, no result). `rawdet/pascal.py`: read_planes (rawpy, no demosaic, canonical RGGB
+with the offset kept), parse_voc, map_boxes (600x400 annotation frame -> packed planes through a MEASURED mapping), Bayer-correct
+flip and crop with boxes, mmdet PascalRawNEF dataset + LoadNEFPlanes + RawRandomCropFlip (never resizes). Splits: paper 1's
+official train.txt (2,129: 90 % train / 10 % val, seed 0) and val.txt (2,130) as test. Classes car, person, bicycle.
+`tools/index_pascal.py` (index with noise fits), `tools/calib_pascal_boxes.py` (registration of the downscaled NEF against the
+600x400 JPEG; self-test recovers a known mapping within 0.01 px). Geometry: D3200 visible 6034 x 4012, camera JPEG 6016 x 4000,
+annotations 600 x 400. `tools/test_pascal_loader.py`: 9/9 pass on the raw.pixls.us D3200 NEF. `tools/after_pascal_download.sh`
+waits for the download's DONE, then runs the index and the calibration (log: logs/after_pascal_download.log).
+Run A (spatial L2 on the cheap L1, 20k): real bitstreams on 46 val crops: k 0 -4.8 %, k 0.25 +4.2 %, k 0.5 +1.7 %, k 1 -9.4 % vs
+the floor (first learned version below the floor anywhere; G1 needs >= +15 % at every k). Run B (no L1) running.
+
+4 Dec, 12:10: run B (l2sp_nol1_s0) diverged at step 8200 (NaN: exp(log_s) overflowed before the clamp; fixed in l2.Head, clamp
+before exp); stopped. Before that, at step 5000, its val estimate was far above run A's (k0 9.74 vs ~6.99): L1 carries the
+information the first pass of each plane lacks (indication only, unfinished run). rawcodec/train_jointgad_codec.py: stage-1 RD
+pre-training of MuZone4 + stem + latent codec (smoke 300 steps OK). Queued (author approved): tools/queue_4dec_afternoon.sh:
+l2sp_on_l1_lin_l0.05_50k_s0 (50k) + eval, then jgcodec_l0.05_s0 (50k). Log: logs/queue_4dec_afternoon.log.
+
+4 Dec, 13:10: stage 2 prepared (no run): configs/rawjointgad_retinanet_pascal.py (RetinaNet-R50 + RawJointGADResNet + codec loss
+with uncertainties; PascalRawNEF train/val/test; crops 512 packed for training, full frame for test, never resized; VOC mAP@0.5
+11-point; 12 epochs, decay 8 and 11, AdamW 1e-4 = design choice to check on val), tools/convert_stage1.py (stage-1 codec ->
+load_from; coder tables dropped, rebuilt by update()), tools/test_joint_config.py: 5/5 pass on CPU (config builds; 159 stage-1
+tensors load with no mismatch; one train step on the real NEF pipeline; inference). LoadNEFPlanes now sets scale_factor (1, 1).
+
+4 Dec, 13:40: rawcodec/l1_any.py: one L1 loader for msh / ckbd / JointGAD codec (CodecPath); eval_l1 and train_l2 use it, so the
+stage-1 JointGAD codec goes through the same real-bitstream L1 + L2 + floor comparison as the other L1s. Checked on CPU: old
+and new code paths give identical bytes (1112 = 1112); the JointGAD smoke checkpoint codes and decodes real bitstreams.
+Constraint for the paper: GPU and CPU runs of the same L1 give slightly different rANS byte counts (up to 8 bytes per file on
+the val crops), i.e. the entropy parameters are not bit-identical across devices; encoder and decoder must run on the same
+device type (known issue of learned entropy coders; integer-arithmetic inference would remove it). State it; do not mix devices.
+
+4 Dec, 15:10: two diagnostics on the validation crops (development only).
+- tools/l2_breakdown.py (row D, CPU, real rANS bytes per plane x pass; runs/l2sp_on_l1_lin_l0.05_s0_s0/breakdown_val.json): even
+  pass 4 (all 4-neighbours decoded) costs close to the order-0 entropy of d (k0 G1 7.05 vs 7.32; k1 1.62 vs 1.67). The residual
+  is mostly sensor noise; context can predict little of it.
+- tools/noise_bound.py (evidence/noise_bound_val.json): entropy of the noise-shaped index of round(mu + N(0, sigma^2)) with the
+  clean value known (mu ~ x proxy, the capture's own noise fit). On the 34 files with code density >= 0.5, the largest saving any
+  coder could make against the JPEG XL floor is about +4.7 % (k0), +7.7 % (k0.25), +10.9 % (k0.5), +17.0 % (k1). Row D already
+  reaches +4.2 % / +1.7 % at k0.25 / k0.5. Caveat: the fit over-estimates sigma on some files (floor below the "bound" on 5/34
+  dense files at k0, row D on 7/34), so the bound is approximate.
+- Consequence: gate G1 (>= 15 % below the floor at every k) is not reachable under the noise model for k <= 0.5 by any coder.
+  Decision needed from the author/supervisors (gates are theirs): restate G1 relative to the noise headroom, move the claim to
+  the task layer + guarantee, or change the operating points. Until then: no new L2 capacity runs.
+4 Dec 15:40: author chose framing (b). Draft updated: noise-limit section (Table, Fig. noise_limit), G1 revised to a detection gate on PASCAL RAW (margin/rate TODO for supervisors), L2 frozen (no more capacity runs).
+
+4 Dec 16:18: SIDD-CC RAW subset download started (author approved): tools/fetch_sidd_cc.py -> /media/PortableHDD/06_Datasets/SIDD_CC_raw_subset (115 instances x 1 noisy/clean pair + metadata, 12.05 GB, sha256-verified per file; log logs/fetch_sidd_cc.log). Use: true noise vs clean reference (mean of ~150 frames) to tighten the noise limit. No detection labels; not for training.
+4 Dec 16:31: second PASCAL stream (tools/fetch_pascal_reverse.sh, parts from an backwards) running: Stanford limits ~1.2 MB/s per connection; two streams ~2.2 MB/s. SIDD (Hugging Face) slow on the server side (~85 KB/s at 16:28), independent of our streams. tools/noise_sidd.py ready (Gaussian and measured-noise limits vs the floor); first instance: sigma fit within 1 % of the true sigma, noise kurtosis 6.5, neighbour corr 0.06; the Gaussian 'limit' over-estimates the limit (max saving +7..10 % with the measured noise law vs ~+1 % Gaussian, 1 file only).
+
+4 Dec, 19:30: supervisor review of draft 1 (5-page version, 16:17) received: reviews/supervisor_review_2026-12-04_on_draft1.pdf.
+Key asks: L2-without-L1 ablation (decisive), report against simulcast (L1 + floor), per-file bound (done: Table 2), deterministic
+decoding (integer L1 synthesis/entropy params) or "same device" guarantee, cite Jähne / Pence / Bernstein / Choi & Bajić / FCM,
+GAT+JPEG-LS/JPEG XL baselines, second detection set mandatory, 3 seeds + bootstrap, G4 quantitative. Triage pending author.
+PASCAL curls hung 19:10-19:20 (no --speed-limit); killed by PID, both resumed.
+4 Dec, 19:40: queued tools/queue_nol1_control.sh (author approved): l2sp_nol1_r2_s0, the L2-without-L1 control, after queue_after_jgcodec. Log: logs/queue_nol1_control.log.
+4 Dec, 20:15: review response: reviews/response_to_review_2026-12-04.md. Draft: simulcast + bootstrap table (tab:devstats), prior art
+(Jähne, Pence, Bernstein, Choi & Bajić, FCTM, DLPR CVPR, FLLIC, JPEG XS, AODRaw, RAWDet-7; metadata checked), contribution 1 narrowed,
+determinism limitation, next steps per review. tools/gat_baseline.py -> evidence/gat_baseline_val.json: VST + JPEG-LS NEAR is
+20-24 % above the floor at k>0 (floor is strong). Package rebuilt.
+4 Dec, 20:25: AUTHOR DECISIONS on the review: (1) path R: receiver-side detector (stages 1-4 on the decoded F0_hat), detection
+loss reaches the codec through it, rate-accuracy curves; path S stays as the on-board use. (2) Second labelled dataset: AODRaw.
+(3) Gates: both, detection gate primary (G1a) + rate gate = fraction of the floor's excess over the noise limit closed (G1b).
+(4) Draft goes to the supervisors only after row G (L2 without L1) and the full SIDD run.
+4 Dec, 20:45: versioning (author): reviewed draft = v1.0; current = v1.1. Package manuscript/paper2_supervisor_package_v1.1.zip
+(draft PDF, response .md + .pdf, sources); response reviews/paper2_v1.1_response_to_v1.0_review.md (PDF via
+reviews/make_response_pdf.py); review stored as reviews/paper2_v1.0_review.pdf. Copies on SSD 02_Academic/PHDWork. Not sent yet
+(waits for row G + SIDD).

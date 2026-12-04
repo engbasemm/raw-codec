@@ -1,0 +1,26 @@
+% RAW-JointGAD task layer and its gradient routing (rawcodec/jointgad.py, rawdet/models.py). TikZ from the code, no generated image.
+\begin{tikzpicture}[>=Stealth, font=\small,
+  blk/.style={draw, rounded corners=2pt, thick, align=center, minimum height=1.0cm, inner sep=3pt},
+  inp/.style={blk, fill=gray!15}, mz/.style={blk, fill=blue!5}, cod/.style={blk, fill=blue!12}, det/.style={blk, fill=green!8},
+  note/.style={font=\scriptsize, align=center, text=black!75}, gr/.style={->, thick, densely dashed}]
+\node[inp] (x) at (0,0) {$x$: 4 planes\\ $\tfrac H2\times\tfrac W2$};
+\node[mz] (mu) at (2.3,0) {$\mu$Zone\\ 7 scalars\\ per plane};
+\node[mz] (st) at (5.0,0) {stem: conv $7{\times}7$/2,\\ BN, ReLU, pool/2\\ (ImageNet init.)};
+\node[blk, fill=yellow!20] (f0) at (7.6,0) {$F_0$\\ 64 ch.};
+\node[det] (dt) at (12.2,1.5) {ResNet-50 stages 1--4, FPN,\\ RetinaNet head $\to L_\mathrm{det}$};
+\node[cod] (q) at (9.6,-1.5) {$\div$ step,\\ round};
+\node[cod] (hp) at (11.8,-1.5) {hyperprior +\\ checkerboard\\ context};
+\node[cod] (sy) at (14.6,-1.5) {synthesis,\\ attention blocks};
+\node[inp] (xh) at (16.8,-1.5) {$\hat x_{L1}$};
+\draw[->, thick] (x) -- (mu); \draw[->, thick] (mu) -- (st); \draw[->, thick] (st) -- (f0);
+\draw[->, thick] (f0.east) -- (8.5,0) |- (q.west); \draw[->, thick] (8.5,0) |- (dt.west);
+\draw[->, thick] (q) -- (hp); \draw[->, thick] (hp) -- (sy); \draw[->, thick] (sy) -- (xh);
+\node[note, below=0.08cm of hp] {rate $R$ (bits)};
+\node[note, below=0.08cm of xh, xshift=-0.5cm] {$D=\mathrm{mean}\,((\hat x_{L1}-x)/\sigma)^2$};
+\draw[gr, red!70!black] (dt.north) -- (12.2,2.6) -| node[pos=0.25, above, note, text=red!70!black]
+   {gradient of $L_\mathrm{det}$: stages and stem, not the codec} (st.north);
+\draw[gr, blue!70!black] (q.south) -- (9.6,-2.9) -| node[pos=0.25, below, note, text=blue!70!black]
+   {gradient of $R+\lambda D$: codec, stem and $\mu$Zone} (mu.south);
+\draw[gr, blue!70!black] (5.0,-2.9) -- (st.south);
+\node[note, anchor=west] at (-0.7,-3.65) {$L = e^{-s_1}L_\mathrm{det} + e^{-s_2}(R+\lambda D) + s_1 + s_2$, with $s_1, s_2$ learned};
+\end{tikzpicture}

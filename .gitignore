@@ -1,0 +1,22 @@
+# checkpoints and arrays (large; kept on disk, not in git)
+*.pth
+*.npy
+*.bin
+# download / job logs
+logs/
+runs/**/stdout.log
+# python
+__pycache__/
+*.pyc
+# LaTeX build outputs
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.blg
+reviews/*.aux
+reviews/*.log
+reviews/*.tex
+# built packages (regenerated from the sources)
+manuscript/paper2_supervisor_package_*/
+manuscript/*.zip
+manuscript/supervisor_draft_*/

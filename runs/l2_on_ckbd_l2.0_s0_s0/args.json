@@ -1,0 +1,13 @@
+{
+ "l1": "runs/ckbd_l2.0_s0/last.pth",
+ "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+ "out": "runs/l2_on_ckbd_l2.0_s0_s0",
+ "iters": 20000,
+ "batch": 8,
+ "crop": 224,
+ "lr": 0.0001,
+ "val_every": 5000,
+ "seed": 0,
+ "channels": 64,
+ "blocks": 3
+}

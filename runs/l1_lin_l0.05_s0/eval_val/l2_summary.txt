@@ -1,0 +1,7 @@
+# produced by tools/eval_l2.py: 46 test files, L1 from runs/l1_lin_l0.05_s0/last.pth; bits per sensor pixel, real bitstreams,
+# every pixel checked within k*sigma(x) (0 outside, asserted). floor = noise-bounded indices + JPEG XL lossless (no L1)
+L1 alone: mean 0.087 bpp
+k 0.00  floor mean 6.519  L1+L2 mean 7.100  (L1+L2 < floor in 7/46 files)
+k 0.25  floor mean 3.340  L1+L2 mean 3.397  (L1+L2 < floor in 11/46 files)
+k 0.50  floor mean 2.393  L1+L2 mean 2.473  (L1+L2 < floor in 4/46 files)
+k 1.00  floor mean 1.553  L1+L2 mean 1.672  (L1+L2 < floor in 2/46 files)
