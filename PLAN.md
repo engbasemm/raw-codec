@@ -380,3 +380,4 @@ package only at tier-1 (author). Action list: reviews/paper2_v1.2_actions.md. Do
 layering holds for the hyperprior L1, NOT for the stem L1 of row F), cross-device test (evidence/cross_device*.json: fails, silent;
 float64 partly fixes), SIDD checks added and rerunning. Detection jobs held by runs/HOLD (tools/run_job.py) until the G1a/G1b
 thresholds are committed (N5).
+5 Dec 2026, 13:10: PREDECLARED.md committed (7d21455): G1a = path-R mAP@0.5 within 1.0 point of the uncompressed-RAW baseline, at the path-R model's own L1 rate; charm model decides; last epoch; read once on test (PASCAL, then NOD). G1b not yet fixed (waits for N1). runs/HOLD removed. Row J (row H's coder on the stem L1, runs/l2spf_on_jgcodec_l0.05_s0_s0, 20k) running since 13:07.
