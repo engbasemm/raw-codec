@@ -344,3 +344,6 @@ centred crop; or ask the NOD authors.
 - Max saving vs floor, measured noise law: +5.3 / +10.6 / +13.5 / +17.0 %. The Table tab:limit method: +6.2 / +11.6 / +15.2 / +20.6 %
   → overstates the room by 0.8–3.6 points (our capture shares are conservative). Gaussian with true sigma: about half.
 - Draft: the one-capture sentence and its TODO replaced by macros sidd* (make_numbers.py). Builds (13 pages).
+- 5 Dec 06:15: the whole internet line is at ~15 KB/s (eno1 rx; ping fine, no local consumer): PASCAL streams 1–2 KB/s, NOD 3 KB/s.
+  Likely the provider's throttle (quota?). Left: PASCAL ~56 GB (af rest, ag–aj, ak), NOD train ~15 GB. Stage 2 waits for PASCAL.
+  Needs the author: line speed / quota, or download elsewhere and copy to /media/PortableHDD/06_Datasets.
