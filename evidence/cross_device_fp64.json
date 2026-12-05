@@ -1,0 +1,154 @@
+{
+ "dtype": "64",
+ "torch": "2.4.1+cu121",
+ "cuda": "12.1",
+ "rows": [
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.0,
+   "frac_wrong": 0.0,
+   "bytes": 196104
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.25,
+   "frac_wrong": 0.0,
+   "bytes": 102380
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.5,
+   "frac_wrong": 0.0,
+   "bytes": 71140
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 1.0,
+   "frac_wrong": 0.0,
+   "bytes": 44420
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.0,
+   "frac_wrong": 3.814697265625e-06,
+   "bytes": 209688
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.25,
+   "frac_wrong": 0.0,
+   "bytes": 108868
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.5,
+   "frac_wrong": 0.0,
+   "bytes": 78280
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 1.0,
+   "frac_wrong": 0.0,
+   "bytes": 51292
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "k": 0.0,
+   "frac_wrong": 0.03879547119140625,
+   "bytes": 266792
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "k": 0.25,
+   "frac_wrong": 0.0,
+   "bytes": 74296
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "k": 0.5,
+   "frac_wrong": 0.5701866149902344,
+   "bytes": 49312
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "k": 1.0,
+   "frac_wrong": 0.10642242431640625,
+   "bytes": 31880
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "k": 0.0,
+   "frac_wrong": 0.0,
+   "bytes": 221556
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "k": 0.25,
+   "frac_wrong": 0.0,
+   "bytes": 122500
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "k": 0.5,
+   "frac_wrong": 0.439849853515625,
+   "bytes": 90340
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "k": 1.0,
+   "frac_wrong": 0.46953582763671875,
+   "bytes": 61528
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "k": 0.0,
+   "frac_wrong": 0.0,
+   "bytes": 299164
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "k": 0.25,
+   "frac_wrong": 0.0,
+   "bytes": 98640
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "k": 0.5,
+   "frac_wrong": 0.0,
+   "bytes": 67920
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "k": 1.0,
+   "frac_wrong": 0.0,
+   "bytes": 42388
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "k": 0.0,
+   "frac_wrong": 1.9073486328125e-05,
+   "bytes": 260764
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "k": 0.25,
+   "frac_wrong": 0.7122116088867188,
+   "bytes": 87280
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "k": 0.5,
+   "frac_wrong": 0.0,
+   "bytes": 57916
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "k": 1.0,
+   "frac_wrong": 0.0,
+   "bytes": 36404
+  }
+ ],
+ "n_fail": 8,
+ "n": 24,
+ "produced_by": "tools/cross_device_fp64.py"
+}
