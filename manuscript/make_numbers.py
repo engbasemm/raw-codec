@@ -80,7 +80,10 @@ ROWS = [("A", "L1 hyperprior ($\\lambda{=}0.05$) + JPEG XL residual", "l1_lin_l0
         ("G", "Control: no L1, learned residual alone, spatial context (20k)", "l1_lin_l0.05_s0", "l2sp_nol1_r2_s0"),
         ("H", "L1 hyperprior ($\\lambda{=}0.05$) + learned residual, fractional mean, mixture, noise input (20k)", "l1_lin_l0.05_s0",
          "l2spf_on_l1_lin_l0.05_s0_s0"),
-        ("I", "as H, 50k steps", "l1_lin_l0.05_s0", "l2spf_on_l1_lin_l0.05_s0_50k_s0")]
+        ("I", "as H, 50k steps", "l1_lin_l0.05_s0", "l2spf_on_l1_lin_l0.05_s0_50k_s0"),
+        ("J", "RAW-JointGAD codec L1 (stage 1) + row H's residual coder (20k)", "jgcodec_l0.05_s0", "l2spf_on_jgcodec_l0.05_s0_s0"),
+        ("K", "row I as a device-independent integer codec (integer L1 decoder and L2 parameters)", "l1_lin_l0.05_s0",
+         "int_l2spf_on_l1_lin_l0.05_s0_50k_s0")]
 floor = None; lines = []
 for tag, label, l1run, l2run in ROWS:
     s = summary(l1run, l2run)
@@ -118,7 +121,8 @@ def boot(tot, ref, B=10000, seed=0):
 
 STAT_ROWS = [("D", "l2sp_on_l1_lin_l0.05_s0_s0"), ("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("F", "l2sp_on_jgcodec_l0.05_s0_s0"),
              ("G", "l2sp_nol1_r2_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0"),
-             ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0")]
+             ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0"), ("J", "l2spf_on_jgcodec_l0.05_s0_s0"),
+             ("K", "int_l2spf_on_l1_lin_l0.05_s0_50k_s0")]
 stat_lines = []
 for tag, run in STAT_ROWS:
     d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
@@ -180,7 +184,7 @@ def npix(stem):
     except Exception:
         return None
 for tag, run in (("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("H", "l2spf_on_l1_lin_l0.05_s0_s0"),
-                  ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0")):
+                  ("I", "l2spf_on_l1_lin_l0.05_s0_50k_s0"), ("K", "int_l2spf_on_l1_lin_l0.05_s0_50k_s0")):
     d = jload(os.path.join(RUNS, run, "eval_val", "l2_learned.json"))
     for k in KS:
         base = f"swM{tag}{KN[k]}"

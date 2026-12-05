@@ -10,7 +10,7 @@ import json, os, random
 
 RUNS = "runs"; G = "l2sp_nol1_r2_s0"; KS = ("0.0", "0.25", "0.5", "1.0")
 ROWS = {"D": "l2sp_on_l1_lin_l0.05_s0_s0", "E": "l2sp_on_l1_lin_l0.05_s0_50k_s0", "F": "l2sp_on_jgcodec_l0.05_s0_s0",
-        "H": "l2spf_on_l1_lin_l0.05_s0_s0", "I": "l2spf_on_l1_lin_l0.05_s0_50k_s0"}
+        "H": "l2spf_on_l1_lin_l0.05_s0_s0", "I": "l2spf_on_l1_lin_l0.05_s0_50k_s0", "J": "l2spf_on_jgcodec_l0.05_s0_s0"}
 PACKED = "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed/meta.json"
 
 
@@ -33,6 +33,8 @@ def stat(a, b):
 
 g = load(G); meta = json.load(open(PACKED)); out = dict(g_run=G, rows={}, produced_by="tools/n4_rowg_rule.py")
 for tag, run in ROWS.items():
+    if not os.path.exists(os.path.join(RUNS, run, "eval_val", "l2_learned.json")):
+        print(tag, "not evaluated yet; skipped"); continue
     r = load(run); fs = sorted(set(r) & set(g)); res = {}
     for k in KS:
         q = lambda d, f, key: d[f]["res"][f"k{k}"][key]
