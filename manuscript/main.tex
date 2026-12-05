@@ -43,20 +43,21 @@ Cameras that send their data to a perception computer face two demands at once: 
 few bits as possible, and the RAW signal should stay recoverable for the image signal processor (ISP), for storage and for re-training.
 We make the second demand testable as a per-pixel bound tied to the sensor noise, $|\hat x - x| \le k\,\sigma(x)$ for every
 pixel, where $\sigma(x)$ is the noise of the capture itself and $k=0$ is lossless; for $k<1$ every coding error is below the
-noise already present, so an ISP that handles the sensor noise also absorbs the coding error. The codec has two layers. A learned
+noise already present (whether an ISP then treats the decoded RAW as the original is a separate test, G4). The codec has two layers. A learned
 task layer (L1) codes the stem features of the detector's own backbone; the receiver runs the rest of the detector on the
 decoded features and can also reconstruct a four-plane Bayer RAW from them. A learned residual layer (L2) codes the residual of a noise-shaped integer
-quantiser whose bins guarantee the bound by construction. We also show how far any such coder can go: below the noise
-level, the residual is mostly sensor noise, and its entropy, computed from each capture's own noise fit, caps the saving
-that any coder can make against JPEG~XL for $k\le0.5$ (development estimate: from \nbZeroMax\,\% at $k=0$ to \nbHalfMax\,\% at $k=0.5$). The value of learning therefore lies in the task layer: the detector runs on L1 at a small
+quantiser whose bins guarantee the bound by construction. We also estimate how far such a coder can go: below the noise
+level the residual is mostly sensor noise, and its entropy under a Gaussian model of each capture's own noise fit leaves
+little room against JPEG~XL for $k\le0.5$ (development estimate, not a bound: from \nbZeroMax\,\% at $k=0$ to \nbHalfMax\,\% at $k=0.5$). The value of learning therefore lies in the task layer: the detector runs on L1 at a small
 fraction of the RAW rate, and the RAW stays recoverable within the noise. \TODO{rates and detection accuracy on PASCAL RAW and
 NOD}.
 \end{abstract}
 
 \begin{figure}[!tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/tikz_system}}
-\caption{The two-layer codec. On the camera side the L1 encoder computes the stem features $F_0$ of the detector's backbone;
-the detector reads $F_0$ on board, and $F_0$ is entropy-coded as the L1 stream. The L2 encoder decodes L1 locally and codes the
+\caption{The two-layer codec. On the camera side the L1 encoder computes the stem features $F_0$ of the detector's backbone
+and entropy-codes them as the L1 stream; the detector runs at the receiver on the decoded $\hat F_0$ (path R; reading $F_0$ on
+board, path S, is the alternative). The L2 encoder decodes L1 locally and codes the
 residual between the noise-shaped bin indices of the RAW and of the L1 reconstruction. The receiver decodes L1 alone (a
 low-rate preview for the machine) or L1 + L2, which returns a RAW within $k\,\sigma(x)$ of the original at every pixel.}
 \label{fig:system}
@@ -82,10 +83,12 @@ RAW consumers need. The contributions, as planned:
   learned coder can be placed on top of it.
 \item A two-layer RAW codec: a task layer on the detector's stem features (L1) and a learned residual layer with in-plane
   spatial context and Bayer-plane ordering (L2), with real arithmetic-coded bitstreams.
-\item The noise limit of near-lossless RAW coding: the entropy of the noise-shaped index of a noisy capture, even with the
-  clean signal known, bounds the rate of every coder. On public RAW files it leaves little room below JPEG~XL at $k\le0.5$,
-  and a learned residual coder with spatial context and a noise-matched distribution captures \nbZeroCaptureI\,\% and
-  \nbQuarterCaptureI\,\% of it at $k=0$ and $0.25$. A check against a clean reference (SIDD-CC) confirms the limit within a few points.
+\item A Gaussian-model estimate of the noise limit of near-lossless RAW coding: the entropy of the noise-shaped index of a
+  noisy capture with the clean signal known. On public RAW files it leaves little room below JPEG~XL at $k\le0.5$; in
+  development (one crop per file, one seed) a learned residual coder with spatial context and a noise-matched distribution
+  reaches \nbZeroCaptureI\,\% and \nbQuarterCaptureI\,\% of that room at $k=0$ and $0.25$. Against a clean reference
+  (SIDD-CC) the estimate is within \siddZeroOverStrat{} to \siddOneOverStrat{} points of the measured-noise value; it is an
+  estimate, not a bound.
 \item A controlled evaluation of the task layer on PASCAL RAW~\cite{omidzohoor2014pascalraw} with RetinaNet~\cite{lin2017focal}:
   detection accuracy against L1 rate, with the full RAW recoverable at every bound. \TODO{findings}
 \end{enumerate}
@@ -99,8 +102,7 @@ levels; JPEG~XL~\cite{alakuijala2019jpegxl} is the strongest general lossless co
 codes a learned lossy layer plus a bounded residual. For CFA data, lossless and near-lossless coding of real Bayer
 captures was studied early with classical coders~\cite{bazhyna2008cfa}; CNN prediction inside a predictive lossless coder
 followed~\cite{ayyoubzadeh2020mosaic}, and RAWIC~\cite{zheng2026rawic} recently reported a learned lossless Bayer coder about
-8\,\% below JPEG~XL on DSLR captures. Our noise limit (Section~\ref{sec:limit}) explains why such gains stay small on real
-sensor data: below the noise level little structure is left to model. Gains reported on RAW simulated from RGB
+8\,\% below JPEG~XL on DSLR captures. Gains reported on RAW simulated from RGB
 images~\cite{li2024rawsnapshots} may not carry over, since simulated RAW lacks the real sensor noise. \TODO{verify the
 simulation's noise model in \cite{li2024rawsnapshots} before keeping this sentence}
 \textbf{Quantising to the noise.} Noise equalisation transforms sensor data so that the noise is constant, quantises to
@@ -200,7 +202,7 @@ result. \TODO{maker split; ISO strata}
 \textbf{Detection data.} PASCAL RAW~\cite{omidzohoor2014pascalraw}: 4,259 original NEF files (Nikon D3200), three classes, the
 official 2,129/2,130 split; 10\,\% of the training list is held out for design choices. Boxes are mapped from the annotated
 $600\times400$ frame to the sensor grid through a transform measured by registration, not assumed. \TODO{download in progress}
-\textbf{Rate.} Bits per sensor pixel of real bitstreams (every stream written, decoded and checked), including the side
+\textbf{Rate.} Bits per sensor pixel of real bitstreams (every stream written, decoded and checked on the encoding device; cross-device decoding is discussed in the limitations), including the side
 information. \textbf{Bound.} Checked on every pixel of every file; any violation fails the run.
 \textbf{References.} \emph{Floor}: the non-learned coder at the same bound, the noise-bounded indices of the four planes,
 tiled into one image and coded losslessly by JPEG~XL (effort 7), plus 64 bytes of side information (no L1).
@@ -265,7 +267,15 @@ choice on \swMIQuarterNLearned{} files at $k=0.25$ and \swMIOneNLearned{} at $k=
 residual coder as row D, trained and evaluated without any L1 input. Its saving against the floor is \devGZeroSave{} to
 \devGOneSave\,\%, a loss at every $k$, and row D beats it on \gapDGQuarterWins{} files at every $k$, by \gapDGZero{} to \gapDGOne{} points (intervals
 \gapDGZeroLo{} to \gapDGOneHi). The gain of the layered codec therefore comes from the L1 reconstruction, not from the spatial
-context of the residual coder alone.
+context of the residual coder alone. Row G is also the best standalone learned RAW coder, so the fair simulcast is L1 beside the
+cheaper of the floor and row G per file; row G is below the floor on at most \nfIQuarterGbelowFloor{} files, and row I with the
+mode switch saves \nfIZeroMFairSim, \nfIQuarterMFairSim, \nfIHalfMFairSim{} and \nfIOneMFairSim\,\% against it. Two rules, read
+after row G (paired, intervals excluding zero): L2 given L1 costs less than row G (layering beats learned simulcast), and L1 +
+L2 given L1 costs no more than row G (the task stream comes free). With the cheap hyperprior L1 both hold on every file at
+every $k$ (rows D--I, \texttt{tools/n4\_rowg\_rule.py}). \textbf{With the RAW-JointGAD stem codec as L1 (row F) they do not}:
+L2 given that L1 differs from row G by \nfFZeroRuleOne{} to \nfFOneRuleOne\,\% (intervals include zero). Row F uses the older
+residual coder; \TODO{row J: row I's coder on the stem L1 (running)} decides whether the paper's task layer also supports the
+layering.
 Figure~\ref{fig:dev} shows the same comparison per file, and Fig.~\ref{fig:qual} one crop.
 
 \begin{figure}[!tbp]
@@ -311,8 +321,8 @@ independent across pixels. A coder of the noise-shaped indices $q_k(y)$ that kne
   H_k(\mu) = -\sum_j p_j \log_2 p_j, \qquad p_j = \Pr\big[q_k(\mathrm{round}(\mu+n)) = j\big],
 \end{equation}
 bits per pixel, computed from the real bins of the quantiser and the capture's own noise fit, with $\mu\approx x$ as the proxy
-(the entropy depends on $\mu$ only through $\sigma(\mu)$ and the local bins). The mean of $H_k$ over a file is a lower bound
-for every coder under the noise model. Table~\ref{tab:limit} compares it with the floor on the \nbDense{} validation files whose
+(the entropy depends on $\mu$ only through $\sigma(\mu)$ and the local bins). The mean of $H_k$ over a file estimates the lowest rate under
+this Gaussian noise model; it is an estimate, not a bound, since the real noise and the fit both depart from the model. Table~\ref{tab:limit} compares it with the floor on the \nbDense{} validation files whose
 cameras use at least half of their codes (on the others the camera quantises its codes and the model does not apply).
 
 \begin{table}[ht]
@@ -325,7 +335,7 @@ sensor pixel; savings against the floor. Generated by \texttt{tools/noise\_bound
  & $k=0$ & $k=0.25$ & $k=0.5$ & $k=1$ \\
 \midrule
 Floor (indices + JPEG~XL) & \nbZeroFloor & \nbQuarterFloor & \nbHalfFloor & \nbOneFloor \\
-Noise limit (any coder) & \nbZeroBound & \nbQuarterBound & \nbHalfBound & \nbOneBound \\
+Noise limit (Gaussian-model estimate) & \nbZeroBound & \nbQuarterBound & \nbHalfBound & \nbOneBound \\
 Largest possible saving (\%) & \nbZeroMax & \nbQuarterMax & \nbHalfMax & \nbOneMax \\
 Row D, L1 + learned L2 (\%) & \nbZeroRowD & \nbQuarterRowD & \nbHalfRowD & \nbOneRowD \\
 Share of the possible saving reached (\%) & \nbZeroCapture & \nbQuarterCapture & \nbHalfCapture & \nbOneCapture \\
@@ -335,44 +345,53 @@ Share of the possible saving reached (\%) & \nbZeroCaptureI & \nbQuarterCaptureI
 \end{tabular}
 \end{table}
 
-Two observations agree with the limit. First, the learned L2 gains little from context (Fig.~\ref{fig:limit}b): in the last pass,
-which sees all four decoded neighbours, plane G1 costs \bdZeroGonePassFour{} bits per pixel at $k=0$ against \bdZeroGoneHzero{}
-for a coder with no context at all, and \bdOneGonePassFour{} against \bdOneGoneHzero{} at $k=1$. Second, at $k\le0.5$ the
-largest possible saving is below 15\,\%, so the original gate G1 was out of reach for any coder. The limit is approximate: on
+As a diagnostic of our L2 (not of the data), the context of decoded neighbours buys little (Fig.~\ref{fig:limit}b): in the
+last pass, which sees all four decoded neighbours, plane G1 costs \bdZeroGonePassFour{} bits per pixel at $k=0$ against
+\bdZeroGoneHzero{} for the order-0 entropy of the residual, and \bdOneGonePassFour{} against \bdOneGoneHzero{} at $k=1$; the
+order-0 figure is an oracle that pays nothing for its histogram. \TODO{adaptive order-0 coder that pays for its model} At
+$k\le0.5$ the estimated largest saving is below 15\,\%, so the original gate G1 was out of reach under the noise model. The limit is approximate: on
 \nbZeroFloorBelow{} of the \nbDense{} files the floor itself is below it at $k=0$, so the noise fit over-estimates $\sigma$ there
 (row D: \nbZeroRowDBelow{} files). We checked the method against a clean reference: \siddN{} SIDD-CC captures from \siddCams{} phone cameras, each with a
 ground truth averaged over about 150 frames (512\,$\times$\,512 centre crop per plane). The codec's fitted $\sigma$ was
-\siddSigRatio{} times the true one (median; 10th--90th percentile \siddSigRatioLo{}--\siddSigRatioHi{}). With the clean value, the
-true $\sigma$ and the \emph{measured} law of the noise, the largest possible saving over the floor is \siddZeroEmp{},
-\siddQuarterEmp{}, \siddHalfEmp{} and \siddOneEmp\,\% at $k=0$, 0.25, 0.5 and 1. The method of Table~\ref{tab:limit} gives
-\siddZeroProxy{}, \siddQuarterProxy{}, \siddHalfProxy{} and \siddOneProxy\,\% on the same captures, so it overstates the room by
-\siddZeroOver{} to \siddOneOver{} points and the shares of the limit we report are, if anything, low. A Gaussian with the true
-$\sigma$ gives about half the measured-noise values (\siddZeroGauss{} to \siddOneGauss\,\%): the real noise is heavier-tailed,
-and a Gaussian limit would understate the room. On \siddFallback{} captures, and on the NOD night frames, no $8\times8$ block lay
+\siddSigRatio{} times the true one (median; 10th--90th percentile \siddSigRatioLo{}--\siddSigRatioHi{}); the true $\sigma$ is
+fitted to the variance of the noisy-minus-clean difference per level over the whole plane. In the centre crops the noise
+normalised by it has variance \siddVarZ{} (median; \siddVarZLo{}--\siddVarZHi; camera \siddLowCam{}, \siddLowCamN{} captures,
+\siddLowCamVarZ), kurtosis \siddKurt{} (\siddKurtTrim{} with the largest 0.1\,\% of values removed; 90th percentile
+\siddKurtHi) and neighbour correlation \siddCorr: close to Gaussian, with heavy tails from sparse outliers on a few captures.
+With the clean value, the true $\sigma$ and the \emph{measured} law of the noise, estimated within four level strata, the
+largest saving over the floor is \siddZeroStrat, \siddQuarterStrat, \siddHalfStrat{} and \siddOneStrat\,\% at $k=0$, 0.25,
+0.5 and 1 (one law pooled over all levels: \siddZeroEmp{} to \siddOneEmp\,\%, so pooling does not create room). The method of
+Table~\ref{tab:limit} gives \siddZeroProxy, \siddQuarterProxy, \siddHalfProxy{} and \siddOneProxy\,\% on the same captures,
+\siddZeroOverStrat{} to \siddOneOverStrat{} points more. A Gaussian with the true $\sigma$ gives less (\siddZeroGauss{} to
+\siddOneGauss\,\%), mainly because that $\sigma$ is larger than the noise of the crop where the normalised variance is below one.
+The estimate is not a bound: the floor is below the measured-noise value on \siddZeroFloorBelow{} of the \siddN{} captures at
+$k=0$ and \siddQuarterFloorBelow{} at $k=0.25$. On \siddFallback{} captures, and on the NOD night frames, no $8\times8$ block lay
 fully above the black level (these sensors record values below black); the fit then selects blocks above the sensor minimum.
 
 \begin{figure}[!tbp]
 \centering\includegraphics[width=\linewidth]{figures/fig_noise_limit.pdf}
-\caption{(a) The largest saving against the floor that any coder could make under the noise model, and the saving of row D, on
+\caption{(a) The largest saving against the floor estimated under the Gaussian noise model, and the saving of row D, on
 the \nbDense{} validation files with code density $\ge0.5$; the dashed line is the original gate G1. (b) Saving of the learned
-L2 (row D) against the order-0 entropy of the residual, per pass within a plane, mean over the four planes: the context of
-decoded neighbours buys at most about a tenth of the bits.}
+L2 (row D) against the oracle order-0 entropy of the residual (which pays nothing for its histogram), per pass within a plane,
+mean over the four planes: against that oracle, the context of decoded neighbours buys about a tenth of the bits.}
 \label{fig:limit}
 \end{figure}
 
 \section{Next steps}
 \begin{enumerate}
-\item Row G (L2 without L1) decides whether L1 helps L2. If not, condition L2 on L1's decoder features, or train L1 for the
-  residual rate as DLPR does; if L1 still does not help, report the codec as a noise-bounded learned RAW coder with a cheap
-  separate task stream.
-\item Freeze L2 (no further capacity runs, since the noise limit leaves little to gain) and measure the codec once on the
-  held-out cameras, with the noise limit of each file, three seeds, and a separate report for files with camera-side
-  quantisation.
+\item Row J (row I's residual coder on the stem L1) decides whether the RAW-JointGAD task layer helps L2 as the hyperprior L1
+  does. If not, condition L2 on L1's decoder features, or train L1 for the residual rate as DLPR does; if it still does not
+  help, report the codec as a noise-bounded learned RAW coder with a cheap separate task stream.
+\item Improve L2 where the estimate leaves room ($k\ge0.5$) and on camera-quantised files: histogram packing (a dense index of
+  the codes that occur) before L2. Freeze L2 only after that, then measure the codec once on the held-out cameras, with the
+  noise estimate of each file, three seeds, and a separate report for files with camera-side quantisation.
 \item Classical noise-bound baselines: JPEG-LS near-lossless and JPEG~XL after a variance-stabilising transform; DLPR with
-  that transform; JPEG~XS; RAWIC at $k=0$. Integer L1 for deterministic decoding. Complexity (operations per pixel, time,
+  that transform; JPEG~XS; RAWIC at $k=0$; JPEG-LS on the noise-shaped indices and JPEG~XL after the transform, to separate
+  the quantiser's share from the entropy coder's. Integer networks for the L1 synthesis and every entropy parameter, so that
+  decoding is device-independent. Complexity (operations per pixel, time,
   memory).
-\item RAW-JointGAD on PASCAL RAW and NOD: stage-1 codec pre-training (running), joint training with RetinaNet-R50 on
-  path R, rate--accuracy curves against the uncompressed-RAW detector and against a decoupled codec followed by a detector.
+\item RAW-JointGAD on PASCAL RAW and NOD: stage-1 codec pre-training (done, checkerboard and channel-group entropy models), joint training with RetinaNet-R50 on
+  path R (queued; gate G1a fixed beforehand in \texttt{PREDECLARED.md}), rate--accuracy curves against the uncompressed-RAW detector and against a decoupled codec followed by a detector.
 \item Baselines for G5 and the ISP-recoverability test for G4. \TODO{choose}
 \item NOD~\cite{morawski2021nod,morawski2022genisp}, Nikon D750 set, as the second labelled dataset (decided 4 Dec 2026): 14-bit
   Bayer NEF, night scenes, person/bicycle/car; all 400 test and 400 validation images of the official split and 1,888 of the
@@ -386,9 +405,13 @@ decoded neighbours buys at most about a tenth of the bits.}
 The development numbers come from one crop per file and one seed. \emph{Deterministic decoding.} The L1 synthesis and the
 entropy parameters are computed in floating point. L2 adds its residual to $q_k(\hat x_{L1})$, so a decoder whose L1
 reconstruction differs from the encoder's by one code across a bin edge breaks the bound silently, without a decoding error
-(byte counts already differ by a few bytes per file between GPU and CPU). Until the L1 synthesis and all entropy parameters
-run as integer networks~\cite{balle2019integer}, the guarantee holds only when encoder and decoder run on the same kind of
-device; cross-device decoding of every file will be tested and reported as part of the guarantee. \emph{Noise fit.} The bound is
+Worse, the entropy parameters themselves differ slightly between devices, which desynchronises the arithmetic decoder.
+Tested on the same machine and library versions (\texttt{tools/cross\_device.py}, \xdN{} files, every $k$): streams written on the
+GPU and decoded on the CPU give \xdLoneLo--\xdLoneHi\,\% wrong pixels in L1 and \xdLtwoLo--\xdLtwoHi\,\% wrong symbols in
+L2, both directions, and no decoding error is raised; each device decodes its own streams exactly. Computing the L2 entropy
+parameters in double precision on both sides still fails in \xdFpFail{} of \xdFpN{} file--$k$ cases. Until the L1 synthesis
+and all entropy parameters run as integer networks~\cite{balle2019integer}, decoding is guaranteed only on the encoding
+device, or on an identical device with the same driver and library versions and deterministic kernels. \emph{Noise fit.} The bound is
 relative to the fitted $\sigma$; the fit must keep $a\ge0$ and is checked against a clean reference (SIDD-CC,
 Section~\ref{sec:limit}). JointGAD is under review and subject to the employer's publication approval.
 

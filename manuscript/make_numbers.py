@@ -253,9 +253,52 @@ if sd:
             mac(f"sidd{KN[k]}{m}", f"{z['max_saving_' + n]:+.1f}")
         mac(f"sidd{KN[k]}Over", f"{z['max_saving_lim_proxy'] - z['max_saving_lim_emp']:.1f}")
         mac(f"sidd{KN[k]}FloorBelow", z["files_floor_below_lim_emp"])
+        if "max_saving_lim_emp_strat" in z:                       # level-stratified measured law (review v1.2, N1)
+            mac(f"sidd{KN[k]}Strat", f"{z['max_saving_lim_emp_strat']:+.1f}")
+            mac(f"sidd{KN[k]}OverStrat", f"{z['max_saving_lim_proxy'] - z['max_saving_lim_emp_strat']:.1f}")
+    pc = sd.get("planes_check")
+    if pc:                                                        # per-plane noise checks (review v1.2, N1)
+        mac("siddVarZ", f2(pc["var_z"]["median"])); mac("siddVarZLo", f2(pc["var_z"]["p10"])); mac("siddVarZHi", f2(pc["var_z"]["p90"]))
+        mac("siddKurt", f2(pc["kurtosis"]["median"])); mac("siddKurtHi", f2(pc["kurtosis"]["p90"]))
+        mac("siddKurtTrim", f2(pc["kurtosis_trim999"]["median"]))
+        mac("siddCorr", f2(max(pc["corr_h"]["median"], pc["corr_v"]["median"])))
+        import statistics
+        vz = {}
+        for r in sd["rows"]:
+            vz.setdefault(r["camera"], []).extend(pl["var_z"] for pl in r["planes"])
+        lowcam = min(vz, key=lambda c: statistics.median(vz[c]))
+        mac("siddLowCam", lowcam); mac("siddLowCamVarZ", f2(statistics.median(vz[lowcam]))); mac("siddLowCamN", len(vz[lowcam]) // 4)
 else:
     for n in ("siddN", "siddFallback", "siddFailed", "siddCams", "siddSigRatio", "siddSigRatioLo", "siddSigRatioHi"):
         mac(n, todo("SIDD"))
+# ---------- cross-device decoding (review v1.2, N6; tools/cross_device.py, tools/cross_device_fp64.py): GPU-written streams decoded
+# on the CPU of the same machine; share of wrong L1 pixels and wrong L2 symbols (range over files and k), and the float64 follow-up
+xd = jload(os.path.join(EVID, "cross_device.json"))
+if xd:
+    l1 = [r["l1"]["frac_px_differ"] for r in xd["rows"] if not r["l1"].get("raised")]
+    l2 = [v[d]["frac_wrong"] for r in xd["rows"] for v in r["l2"].values() for d in ("cuda_to_cpu", "cpu_to_cuda") if not v[d].get("raised")]
+    mac("xdN", len(xd["rows"])); mac("xdLoneLo", f"{100 * min(l1):.0f}"); mac("xdLoneHi", f"{100 * max(l1):.0f}")
+    mac("xdLtwoLo", f"{100 * min(l2):.0f}"); mac("xdLtwoHi", f"{100 * max(l2):.0f}")
+    mac("xdRaised", sum(r["l1"].get("raised", False) for r in xd["rows"]) + sum(v[d].get("raised", False) for r in xd["rows"]
+                                                                               for v in r["l2"].values() for d in ("cuda_to_cpu", "cpu_to_cuda")))
+    mac("xdSelfOk", "all" if all(v["cuda_self_ok"] and v["cpu_self_ok"] for r in xd["rows"] for v in r["l2"].values()) else "not all")
+xf = jload(os.path.join(EVID, "cross_device_fp64.json"))
+if xf:
+    mac("xdFpFail", xf["n_fail"]); mac("xdFpN", xf["n"])
+# ---------- review v1.2, N4: row G read with the fair simulcast L1 + min(floor, G) and the two layering rules (tools/n4_rowg_rule.py)
+n4 = jload(os.path.join(EVID, "n4_rowg_rule.json"))
+if n4:
+    for tag in ("F", "I", "J"):
+        if tag not in n4["rows"]:
+            continue
+        for k in KS:
+            e = n4["rows"][tag]["k"][k]
+            for key, nm in (("rule_i_L2_vs_G", "RuleOne"), ("rule_ii_total_vs_G", "RuleTwo"), ("total_vs_fair_simulcast", "FairSim"),
+                            ("M0_vs_fair_simulcast", "MFairSim")):
+                if key in e:
+                    x = e[key]; b = f"nf{tag}{KN[k]}{nm}"
+                    mac(b, f"{x['gap']:+.1f}"); mac(b + "Lo", f"{x['lo']:+.1f}"); mac(b + "Hi", f"{x['hi']:+.1f}"); mac(b + "Wins", f"{x['wins']}/{x['n']}")
+            mac(f"nf{tag}{KN[k]}GbelowFloor", e["files_G_below_floor"])
 # ---------- classical noise-bound baselines on the same crops (tools/gat_baseline.py)
 gb = jload(os.path.join(EVID, "gat_baseline_val.json"))
 if gb:
