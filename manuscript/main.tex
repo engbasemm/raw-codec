@@ -72,7 +72,7 @@ JPEG-LS~\cite{weinberger2000loco} and JPEG~XL~\cite{alakuijala2019jpegxl} bound 
 Learned lossy-plus-residual coding~\cite{bai2024dlpr} combines a learned lossy layer with a residual that bounds the error,
 for processed images and a constant bound in grey levels.
 
-This paper carries the joint coding-and-detection design of JointGAD~\cite{jointgad}, in which the codec compresses the stem
+This paper carries the joint coding-and-detection design of JointGAD~\cite{jointgad,barakat2026thesis}, in which the codec compresses the stem
 output of the perception encoder and the heads read the encoder features on board, to sensor RAW, and adds the guarantee the
 RAW consumers need. The contributions, as planned:
 \begin{enumerate}
@@ -153,7 +153,7 @@ $\pm k\sigma(x)$, as the construction guarantees (checked for every code by the 
 
 \subsection{Task layer (L1)}
 L1 codes a latent at a low rate. In the final model (RAW-JointGAD) the latent is the stem output $F_0$ of the detector's
-ResNet-50~\cite{he2016deep} backbone: the four planes pass through the seven-scalar $\mu$Zone front end of our previous work
+ResNet-50~\cite{he2016deep} backbone: the four planes pass through the seven-scalar $\mu$Zone front end of our previous work~\cite{barakat2026muzone}
 (applied per plane), the stem ($7\times7$ convolution, initialised from ImageNet as R, G/2, G/2, B), and $F_0$ is divided by a
 learned per-channel step and coded with a hyperprior~\cite{balle2018variational} and a checkerboard
 context~\cite{he2021checkerboard}. A synthesis transform with attention blocks~\cite{cheng2020learned} reconstructs the four
