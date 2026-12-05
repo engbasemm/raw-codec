@@ -84,7 +84,8 @@ RAW consumers need. The contributions, as planned:
   spatial context and Bayer-plane ordering (L2), with real arithmetic-coded bitstreams.
 \item The noise limit of near-lossless RAW coding: the entropy of the noise-shaped index of a noisy capture, even with the
   clean signal known, bounds the rate of every coder. On public RAW files it leaves little room below JPEG~XL at $k\le0.5$,
-  and a learned residual coder with spatial context captures about half of it at $k\le0.25$.
+  and a learned residual coder with spatial context and a noise-matched distribution captures \nbZeroCaptureI\,\% and
+  \nbQuarterCaptureI\,\% of it at $k=0$ and $0.25$. A check against a clean reference (SIDD-CC) confirms the limit within a few points.
 \item A controlled evaluation of the task layer on PASCAL RAW~\cite{omidzohoor2014pascalraw} with RetinaNet~\cite{lin2017focal}:
   detection accuracy against L1 rate, with the full RAW recoverable at every bound. \TODO{findings}
 \end{enumerate}
@@ -242,22 +243,29 @@ near-lossless after a variance-stabilising transform with the largest step that 
 
 \textbf{L1 + L2 against the floor.} Table~\ref{tab:dev} compares the bitstreams tried so far on the \nValCrops{} validation crops.
 A residual coded by JPEG~XL never beats the floor: the L1 reconstruction tells it less than the neighbouring pixels already do.
-A learned residual coder without in-plane context loses too. With in-plane spatial context the learned residual on the cheap
-L1 is below the floor at $k=0.25$ (saving \devDQuarterSave\,\%) and $k=0.5$ (saving \devDHalfSave\,\%), and still above it at $k=0$
-(saving \devDZeroSave\,\%) and $k=1$ (saving \devDOneSave\,\%). Under the noise limit of Section~\ref{sec:limit} this is
-already about half of what is possible at $k\le0.25$. Training L2 for 50k instead of 20k steps (row E) adds little: \devEQuarterSave\,\% at $k=0.25$ against \devDQuarterSave\,\%. \TODO{row F}
+A learned residual coder without in-plane context loses too. With in-plane spatial context (row D) the learned residual on the
+cheap L1 is below the floor at $k=0.25$ (\devDQuarterSave\,\%) and $k=0.5$ (\devDHalfSave\,\%) but above it at $k=0$
+(\devDZeroSave\,\%) and $k=1$ (\devDOneSave\,\%). Training for 50k instead of 20k steps (row E) adds little. The loss at $k=1$ has
+a simple cause: there most index residuals are $-1$, $0$ or $+1$, and a coder whose means are integers cannot express a predicted
+mean of, say, $0.4$. Row H keeps the passes and inputs of row D and changes only the per-pixel distribution: a mean on a
+$1/8$ grid, a mixture of a Gaussian and a Laplacian of the same variance, and the capture's own noise level as an input. It
+beats row D at every $k$, by \gapHDZero, \gapHDQuarter, \gapHDHalf{} and \gapHDOne{} points of the floor's rate (all paired
+intervals exclude zero), and at 50k steps (row I) it beats row E by \gapIEZero{} to \gapIEOne{} points. Row I is the residual
+coder we adopt. With the stage-1 RAW-JointGAD codec as L1 (row F) the learned residual loses to the floor at every $k$
+(\devFZeroSave{} to \devFOneSave\,\%); its real bitstreams are also well above its training estimate, unlike the other rows.
+\TODO{row F: cause of the gap between estimated and real L2 bits; re-run after stage 2}
 
 \textbf{Against simulcast and with intervals.} Table~\ref{tab:devstats} gives the same rows with intervals and per-file
-wins. Against the floor, row D saves \stDQuarterFloor\,\% at $k=0.25$ (95\,\% interval \stDQuarterFloorLo{} to
-\stDQuarterFloorHi, \stDQuarterFloorWins{} of \stDN{} files) and \stDHalfFloor\,\% at $k=0.5$ (\stDHalfFloorLo{} to
-\stDHalfFloorHi, \stDHalfFloorWins{} files). Against simulcast, which is the fair reference for a codec that serves the machine
-and the RAW, the layered codec saves \stDQuarterSim\,\% at $k=0.25$ (\stDQuarterSimLo{} to \stDQuarterSimHi, all
-\stDQuarterSimWins{} files) and \stDHalfSim\,\% at $k=0.5$ (\stDHalfSimLo{} to \stDHalfSimHi, \stDHalfSimWins{} files), and
-loses at $k=1$. On the \stDNDense{} files without camera-side quantisation the savings are nearly the same
-(\stDDenseQuarterSim\,\% and \stDDenseHalfSim\,\% against simulcast). These numbers do not yet show that L1 helps L2: the
-learned residual alone costs \stDQuarterLtwoOnly{} bits per pixel at $k=0.25$, and part or all of its gain over the floor may
-come from its spatial context rather than from L1. Row G, the same L2 trained and evaluated without any L1 input, decides
-this. \TODO{row G: if it matches row D, the claim becomes a noise-bounded learned RAW coder plus a separate task stream}
+wins. An encoder that picks, per file, the cheapest of L1 + learned L2, L1 + JPEG~XL residual and simulcast (one byte of side
+information) is never worse than simulcast by more than that byte. With row I this saves \swMIZeroFloor, \swMIQuarterFloor, \swMIHalfFloor{} and
+\swMIOneFloor\,\% against the floor at $k=0$, 0.25, 0.5 and 1, and \swMIZeroSim, \swMIQuarterSim, \swMIHalfSim{} and
+\swMIOneSim\,\% against simulcast, which is the fair reference for a codec that serves the machine and the RAW (95\,\% intervals:
+\swMIZeroSimLo{} to \swMIZeroSimHi{} at $k=0$, \swMIOneSimLo{} to \swMIOneSimHi{} at $k=1$). The learned residual is the
+choice on \swMIQuarterNLearned{} files at $k=0.25$ and \swMIOneNLearned{} at $k=1$. \textbf{L1 helps L2.} Row G is the same
+residual coder as row D, trained and evaluated without any L1 input. Its saving against the floor is \devGZeroSave{} to
+\devGOneSave\,\%, a loss at every $k$, and row D beats it on \gapDGQuarterWins{} files at every $k$, by \gapDGZero{} to \gapDGOne{} points (intervals
+\gapDGZeroLo{} to \gapDGOneHi). The gain of the layered codec therefore comes from the L1 reconstruction, not from the spatial
+context of the residual coder alone.
 Figure~\ref{fig:dev} shows the same comparison per file, and Fig.~\ref{fig:qual} one crop.
 
 \begin{figure}[!tbp]
@@ -321,6 +329,8 @@ Noise limit (any coder) & \nbZeroBound & \nbQuarterBound & \nbHalfBound & \nbOne
 Largest possible saving (\%) & \nbZeroMax & \nbQuarterMax & \nbHalfMax & \nbOneMax \\
 Row D, L1 + learned L2 (\%) & \nbZeroRowD & \nbQuarterRowD & \nbHalfRowD & \nbOneRowD \\
 Share of the possible saving reached (\%) & \nbZeroCapture & \nbQuarterCapture & \nbHalfCapture & \nbOneCapture \\
+Row I, adopted residual coder (\%) & \nbZeroRowI & \nbQuarterRowI & \nbHalfRowI & \nbOneRowI \\
+Share of the possible saving reached (\%) & \nbZeroCaptureI & \nbQuarterCaptureI & \nbHalfCaptureI & \nbOneCaptureI \\
 \bottomrule
 \end{tabular}
 \end{table}
