@@ -368,3 +368,9 @@ stage 1 (jgcodec_l0.05_s0), same settings: L1 bytes +3.3 % in total (229,900 -> 
 CI +3.5 to +19.5 %; charm smaller on 19/46 files), val D_noise (estimate, last step) 28.9 -> 25.7. Joint R-D training lands on a different
 operating point, so this is not the screening's equal-distortion comparison (frozen front, rate only: charm -7.4 %). Not a rate win
 at stage 1; the deciding comparison is rate at equal detection accuracy after stage 2. Stage 2 stays queued with charm (author decision).
+
+5 Dec 2026, 12:26: author: "yes, run stage 2 with checkerboard too". tools/queue_stage2_ckbd.sh (log logs/queue_stage2_ckbd.log):
+after the G1a baseline, stage2_pascal_R_l0.05_s0 from the checkerboard stage 1, same config as the charm stage 2 except the entropy
+model. GPU order: charm stage 2 -> G1a baseline -> checkerboard stage 2.
+Author: supervisor reviewed v1.2 (reviews/paper2_v1.2_review.pdf, not yet in the repo): direction right; the next package goes to the
+supervisor only when the paper reaches the tier-1 state.
