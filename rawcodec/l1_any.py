@@ -15,7 +15,7 @@ def load_l1(path, dev, freeze=True):
     ck = torch.load(path, map_location="cpu"); a = ck["args"]
     if "stem_from" in a:                                   # JointGAD codec path
         from .train_jointgad_codec import CodecPath
-        net, kind, comp = CodecPath(stem_from=None), "jg", Compander(0.0)
+        net, kind, comp = CodecPath(stem_from=None, codec=dict(context=a.get("context", "ckbd"))), "jg", Compander(0.0)
     else:
         kind = a.get("model", "msh"); net, comp = KINDS[kind](a["N"], a["M"]), Compander(a["mu"])
     if kind == "jg":                                       # coder tables (sized for the trained coder) are rebuilt by update()

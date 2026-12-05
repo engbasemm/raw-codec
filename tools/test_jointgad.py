@@ -1,5 +1,5 @@
 """CPU checks of RAW-JointGAD v0 (rawcodec/jointgad.py, rawdet/models.py). openmmlab env, from paper2_raw_codec/:
-    OMP_NUM_THREADS=4 nice -n 10 ~/miniconda3/envs/openmmlab/bin/python tools/test_jointgad.py
+    OMP_NUM_THREADS=4 nice -n 10 ~/miniconda3/envs/openmmlab/bin/python tools/test_jointgad.py [ckbd|charm]
 1. MuZone4 starts as paper 1's core (same scalars) and keeps planes separate.
 2. Latent codec: real bitstreams decode deterministically; every y_hat is within 0.5 of y around its mean (rounding only).
 3. Detector loss on a synthetic batch (4 planes, boxes, noise metadata), backward.
@@ -19,6 +19,7 @@ from mmdet.utils import register_all_modules
 import rawdet.models  # noqa: F401
 from rawcodec.jointgad import MuZone4
 
+CTX = sys.argv[1] if len(sys.argv) > 1 else "ckbd"; print("context:", CTX)
 torch.manual_seed(0); register_all_modules()
 ok = lambda c, m: print(("PASS " if c else "FAIL ") + m) or c
 res = []
@@ -37,6 +38,7 @@ m.type = "RawJointGADRetinaNet"; m.lmbda = 0.01
 m.data_preprocessor = dict(type="DetDataPreprocessor", mean=[0.0], std=[1.0], bgr_to_rgb=False, pad_size_divisor=32)
 m.backbone.type = "RawJointGADResNet"; m.backbone.stem_from = None; m.backbone.init_cfg = None; m.backbone.frozen_stages = -1   # the stem is the latent: it must train
 m.bbox_head.num_classes = 3
+m.backbone.codec = dict(context=CTX)
 m.backbone.path = "S"
 det = MODELS.build(m); det.init_weights()
 bb = det.backbone
@@ -85,7 +87,7 @@ def grads_r(loss):
     det.zero_grad(set_to_none=True); loss.backward(retain_graph=True)
     has = lambda ps: any(p.grad is not None and p.grad.abs().sum() > 0 for p in ps)
     c = bb.codec
-    return dict(step=has([c.log_step]), entropy=has(list(c.entropy_parameters.parameters()) + list(c.h_s.parameters())),
+    return dict(step=has([c.log_step]), entropy=has([p for n, p in c.named_parameters() if not n.startswith(("g_s", "log_step"))]),
                 synth=has(c.g_s.parameters()), stem=has(bb.conv1.parameters()), muzone=has(bb.muzone.parameters()),
                 layer1=has(bb.layer1.parameters()))
 losses = det.loss(inp, ds)

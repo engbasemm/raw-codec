@@ -347,3 +347,12 @@ centred crop; or ask the NOD authors.
 - 5 Dec 06:15: the whole internet line is at ~15 KB/s (eno1 rx; ping fine, no local consumer): PASCAL streams 1–2 KB/s, NOD 3 KB/s.
   Likely the provider's throttle (quota?). Left: PASCAL ~56 GB (af rest, ag–aj, ak), NOD train ~15 GB. Stage 2 waits for PASCAL.
   Needs the author: line speed / quota, or download elsewhere and copy to /media/PortableHDD/06_Datasets.
+
+5 Dec 2026, 08:53: author: "yes, retrain stage 1 with charm now". rawcodec/jointgad.py LatentCodec gains context='charm' (channel
+groups 8/8/16/32, checkerboard inside each, group g reads the decoded groups < g; same layers as screen_entropy's charm), with real
+compress/decompress (2 streams per group + z). Old checkerboard checkpoints load unchanged. Tests: tools/test_charm_codec.py
+(causality, decode = forward F0_hat, bytes track the estimate as for ckbd, old checkpoint loads) and tools/test_jointgad.py charm
+(gradient routing, path R) all pass. Stage 2 config: configs/rawjointgad_retinanet_pascal_charm.py (smoke checkpoint: all 204
+tensors load). tools/queue_stage2_pascal.sh stopped (it was waiting for PASCAL) and replaced by tools/queue_charm_stage1_stage2.sh:
+runs/jgcodec_charm_l0.05_s0 (50k steps, same settings as jgcodec_l0.05_s0 except --context; ~3 h) -> eval_l1 on val -> wait for
+PASCAL -> index, calibration -> stage2_pascal_R_charm_l0.05_s0. Log: logs/queue_charm_stage1_stage2.log.

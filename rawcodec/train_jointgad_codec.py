@@ -4,7 +4,7 @@ D_noise = mean(((x_hat - x) / sigma(x))^2), sigma from each file's noise fit. On
 detector stages are not built here. The checkpoint initialises the joint detection stage on PASCAL RAW (rawdet/models.py).
 Run through tools/run_job.py; design choices on the val split only.
 
-    python -m rawcodec.train_jointgad_codec --data <packed> --out runs/<name> --lmbda 0.05 --iters 50000 --seed 0
+    python -m rawcodec.train_jointgad_codec --data <packed> --out runs/<name> --lmbda 0.05 --iters 50000 --seed 0 [--context charm]
 """
 import argparse, json, math, os, random, time
 
@@ -70,12 +70,13 @@ def main():
     ap.add_argument("--batch", type=int, default=8); ap.add_argument("--crop", type=int, default=224)
     ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--val-every", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--stem-from", default="torchvision://resnet50")
+    ap.add_argument("--context", default="ckbd", choices=("ckbd", "charm"))   # entropy-model context (LatentCodec)
     g = ap.parse_args()
     assert g.crop % 16 == 0, "F0 needs a grid divisible by 4 (hyper-analysis) and even (checkerboard): crop % 16 == 0"
     os.makedirs(g.out, exist_ok=True); json.dump(vars(g), open(os.path.join(g.out, "args.json"), "w"), indent=1)
     random.seed(g.seed); np.random.seed(g.seed); torch.manual_seed(g.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    net = CodecPath(g.stem_from or None).to(dev)
+    net = CodecPath(g.stem_from or None, codec=dict(context=g.context)).to(dev)
     tr = PackedRaw(g.data, "train", crop=g.crop, augment=True)
     va = PackedRaw(g.data, "val", crop=g.crop, augment=False)
     gen = torch.Generator(); gen.manual_seed(g.seed)
