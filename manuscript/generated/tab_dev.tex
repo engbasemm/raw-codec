@@ -13,7 +13,7 @@ F & RAW-JointGAD codec L1 (stage 1) + learned residual, spatial context & 0.153 
 G & Control: no L1, learned residual alone, spatial context (20k) & 0.000 & 7.70 (-18.0) & 3.95 (-18.2) & 2.95 (-23.4) & 2.15 (-38.3) \\
 H & L1 hyperprior ($\lambda{=}0.05$) + learned residual, fractional mean, mixture, noise input (20k) & 0.087 & 6.75 (-3.5) & 3.13 (+6.2) & 2.24 (+6.3) & 1.50 (+3.3) \\
 I & as H, 50k steps & 0.087 & 6.70 (-2.8) & 3.11 (+7.0) & 2.21 (+7.6) & 1.46 (+6.1) \\
-J & RAW-JointGAD codec L1 (stage 1) + row H's residual coder (20k) & \multicolumn{5}{c}{\TODO{run not finished}} \\
+J & RAW-JointGAD codec L1 (stage 1) + row H's residual coder (20k) & 0.153 & 7.97 (-22.2) & 4.05 (-21.3) & 3.12 (-30.3) & 2.31 (-48.5) \\
 K & row I as a device-independent integer codec (integer L1 decoder and L2 parameters) & \multicolumn{5}{c}{\TODO{run not finished}} \\
 \bottomrule
 \end{tabular}

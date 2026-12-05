@@ -71,3 +71,17 @@
 2026-12-05 05:00:50 screen_charm_60k_s0: finished, exit 0
 2026-12-05 05:00:50 screen_ar_60k_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant ar --out runs/screen_ar_60k_s0 --iters 60000 --val-every 10000 --seed 0
 2026-12-05 05:11:09 screen_ar_60k_s0: finished, exit 0
+2026-12-05 08:51:14 smoke_jgcodec_charm: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_jointgad_codec --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/smoke_jgcodec_charm --lmbda 0.05 --iters 300 --val-every 300 --seed 0 --context charm
+2026-12-05 08:52:25 smoke_jgcodec_charm: finished, exit 0
+2026-12-05 08:53:19 jgcodec_charm_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_jointgad_codec --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/jgcodec_charm_l0.05_s0 --lmbda 0.05 --iters 50000 --val-every 5000 --seed 0 --context charm
+2026-12-05 11:45:06 jgcodec_charm_l0.05_s0: finished, exit 0
+2026-12-05 11:45:06 eval_jgcodec_charm_l0.05_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l1 --ckpt runs/jgcodec_charm_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/jgcodec_charm_l0.05_s0/eval_val --split val
+2026-12-05 11:45:27 eval_jgcodec_charm_l0.05_s0: finished, exit 0
+2026-12-05 12:27:50 stage2_holdtest: held by /media/basem/Collection/Work/Academic/PHDWork/PHD_Topics/DualNeuralCVISP/paper2_raw_codec/runs/HOLD; waiting
+2026-12-05 12:27:55 holdtest_free: start: true
+2026-12-05 12:28:00 holdtest_free: finished, exit 0
+2026-12-05 13:07:46 l2spf_on_jgcodec_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatialf --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2spf_on_jgcodec_l0.05_s0_s0 --iters 20000 --val-every 5000 --seed 0
+2026-12-05 15:37:47 l2spf_on_jgcodec_l0.05_s0_s0: finished, exit 0
+2026-12-05 15:37:47 eval_l2spf_on_jgcodec_l0.05_s0_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_l2_learned --l2 runs/l2spf_on_jgcodec_l0.05_s0_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --l1-eval runs/jgcodec_l0.05_s0/eval_val --floor runs/jgcodec_l0.05_s0/eval_val/l2_summary.json --out runs/l2spf_on_jgcodec_l0.05_s0_s0/eval_val
+2026-12-05 15:40:09 eval_l2spf_on_jgcodec_l0.05_s0_s0: finished, exit 0
+2026-12-05 15:41:12 eval_int_l2spf_on_l1_lin_l0.05_s0_50k_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.eval_int --l1 runs/l1_lin_l0.05_s0/last.pth --l2 runs/l2spf_on_l1_lin_l0.05_s0_50k_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out runs/int_l2spf_on_l1_lin_l0.05_s0_50k_s0/eval_val

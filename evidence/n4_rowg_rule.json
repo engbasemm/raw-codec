@@ -633,6 +633,127 @@
      }
     }
    }
+  },
+  "J": {
+   "run": "l2spf_on_jgcodec_l0.05_s0_s0",
+   "k": {
+    "0.0": {
+     "G_mean": 7.6953,
+     "floor_mean": 6.5194,
+     "L1_mean": 0.1525,
+     "L2_mean": 7.8152,
+     "total_mean": 7.9677,
+     "files_G_below_floor": 0,
+     "rule_i_L2_vs_G": {
+      "gap": -1.56,
+      "lo": -6.54,
+      "hi": 2.85,
+      "wins": 27,
+      "n": 46
+     },
+     "rule_ii_total_vs_G": {
+      "gap": -3.54,
+      "lo": -8.57,
+      "hi": 0.98,
+      "wins": 25,
+      "n": 46
+     },
+     "total_vs_fair_simulcast": {
+      "gap": -19.42,
+      "lo": -27.18,
+      "hi": -12.69,
+      "wins": 12,
+      "n": 46
+     }
+    },
+    "0.25": {
+     "G_mean": 3.9481,
+     "floor_mean": 3.3405,
+     "L1_mean": 0.1525,
+     "L2_mean": 3.9009,
+     "total_mean": 4.0534,
+     "files_G_below_floor": 3,
+     "rule_i_L2_vs_G": {
+      "gap": 1.2,
+      "lo": -5.79,
+      "hi": 7.53,
+      "wins": 27,
+      "n": 46
+     },
+     "rule_ii_total_vs_G": {
+      "gap": -2.67,
+      "lo": -9.82,
+      "hi": 3.85,
+      "wins": 24,
+      "n": 46
+     },
+     "total_vs_fair_simulcast": {
+      "gap": -16.17,
+      "lo": -22.97,
+      "hi": -10.0,
+      "wins": 14,
+      "n": 46
+     }
+    },
+    "0.5": {
+     "G_mean": 2.9524,
+     "floor_mean": 2.3925,
+     "L1_mean": 0.1525,
+     "L2_mean": 2.9658,
+     "total_mean": 3.1183,
+     "files_G_below_floor": 3,
+     "rule_i_L2_vs_G": {
+      "gap": -0.45,
+      "lo": -9.06,
+      "hi": 7.24,
+      "wins": 29,
+      "n": 46
+     },
+     "rule_ii_total_vs_G": {
+      "gap": -5.62,
+      "lo": -14.39,
+      "hi": 2.36,
+      "wins": 23,
+      "n": 46
+     },
+     "total_vs_fair_simulcast": {
+      "gap": -22.72,
+      "lo": -32.0,
+      "hi": -14.32,
+      "wins": 11,
+      "n": 46
+     }
+    },
+    "1.0": {
+     "G_mean": 2.1474,
+     "floor_mean": 1.5529,
+     "L1_mean": 0.1525,
+     "L2_mean": 2.1537,
+     "total_mean": 2.3062,
+     "files_G_below_floor": 2,
+     "rule_i_L2_vs_G": {
+      "gap": -0.29,
+      "lo": -11.12,
+      "hi": 9.47,
+      "wins": 28,
+      "n": 46
+     },
+     "rule_ii_total_vs_G": {
+      "gap": -7.39,
+      "lo": -18.64,
+      "hi": 2.7,
+      "wins": 23,
+      "n": 46
+     },
+     "total_vs_fair_simulcast": {
+      "gap": -35.32,
+      "lo": -48.1,
+      "hi": -23.68,
+      "wins": 9,
+      "n": 46
+     }
+    }
+   }
   }
  },
  "produced_by": "tools/n4_rowg_rule.py"

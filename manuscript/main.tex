@@ -282,8 +282,13 @@ after row G (paired, intervals excluding zero): L2 given L1 costs less than row 
 L2 given L1 costs no more than row G (the task stream comes free). With the cheap hyperprior L1 both hold on every file at
 every $k$ (rows D--I, \texttt{tools/n4\_rowg\_rule.py}). \textbf{With the RAW-JointGAD stem codec as L1 (row F) they do not}:
 L2 given that L1 differs from row G by \nfFZeroRuleOne{} to \nfFOneRuleOne\,\% (intervals include zero). Row F uses the older
-residual coder; \TODO{row J: row I's coder on the stem L1 (running)} decides whether the paper's task layer also supports the
-layering.
+residual coder; with row H's coder on the same stem L1 (row J, 20k steps as row F) the result is the same: L2 given the stem L1
+differs from row G by \nfJZeroRuleOne, \nfJQuarterRuleOne, \nfJHalfRuleOne{} and \nfJOneRuleOne\,\% (intervals
+\nfJZeroRuleOneLo{} to \nfJZeroRuleOneHi{} at $k=0$, \nfJOneRuleOneLo{} to \nfJOneRuleOneHi{} at $k=1$; wins
+\nfJQuarterRuleOneWins{} files at $k=0.25$), and L1 + L2 is \devJZeroSave{} to \devJOneSave\,\% against the floor. The
+stem codec's reconstruction, trained for rate and noise-unit distortion at $\lambda=0.05$, gives the residual coder nothing
+that the residual's own context does not already give. \textbf{With the paper's task layer, layering does not pay}; the gain
+of rows D--I comes from a reconstruction-trained L1.
 Figure~\ref{fig:dev} shows the same comparison per file, and Fig.~\ref{fig:qual} one crop.
 
 \begin{figure}[!tbp]
@@ -393,9 +398,9 @@ mean over the four planes: against that oracle, the context of decoded neighbour
 
 \section{Next steps}
 \begin{enumerate}
-\item Row J (row I's residual coder on the stem L1) decides whether the RAW-JointGAD task layer helps L2 as the hyperprior L1
-  does. If not, condition L2 on L1's decoder features, or train L1 for the residual rate as DLPR does; if it still does not
-  help, report the codec as a noise-bounded learned RAW coder with a cheap separate task stream.
+\item Row J shows that the RAW-JointGAD stem L1 does not help L2. Either condition L2 on L1's decoder features or train L1 for
+  the residual rate as DLPR does (and test again with row J's rule), or report the system as a task stream (path R) beside a
+  noise-bounded learned RAW coder (rows I/K), compared with the fair simulcast. \TODO{framing decision (author)}
 \item Improve L2 where the estimate leaves room ($k\ge0.5$) and on camera-quantised files: histogram packing (a dense index of
   the codes that occur) before L2. Freeze L2 only after that, then measure the codec once on the held-out cameras, with the
   noise estimate of each file, three seeds, and a separate report for files with camera-side quantisation.
