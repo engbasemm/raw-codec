@@ -354,7 +354,13 @@ Share of the possible saving reached (\%) & \nbZeroCaptureI & \nbQuarterCaptureI
 As a diagnostic of our L2 (not of the data), the context of decoded neighbours buys little (Fig.~\ref{fig:limit}b): in the
 last pass, which sees all four decoded neighbours, plane G1 costs \bdZeroGonePassFour{} bits per pixel at $k=0$ against
 \bdZeroGoneHzero{} for the order-0 entropy of the residual, and \bdOneGonePassFour{} against \bdOneGoneHzero{} at $k=1$; the
-order-0 figure is an oracle that pays nothing for its histogram. \TODO{adaptive order-0 coder that pays for its model} At
+order-0 figure is an oracle that pays nothing for its histogram. An adaptive order-0 coder that learns the histogram as it
+codes and pays for it (Krichevsky--Trofimov estimate, \texttt{tools/order0\_adaptive.py}) needs \aoZeroAll, \aoQuarterAll,
+\aoHalfAll{} and \aoOneAll{} bits per pixel over all planes and passes; the learned L2 is below it by \aoZeroRowDSave,
+\aoQuarterRowDSave, \aoHalfRowDSave{} and \aoOneRowDSave\,\% (row D) and \aoZeroRowISave{} to \aoOneRowISave\,\% (row I).
+In the first pass of plane G1, where the decoded L1 is the only context, row D's L2 costs \bdZeroGonePassOne{} bits per pixel at
+$k=0$ against \aoZeroGonePassOne{} for the adaptive coder: given L1 alone it is still worse calibrated than a per-file
+histogram, which is the part of L2 that row H's distribution was designed to improve. At
 $k\le0.5$ the estimated largest saving is below 15\,\%, so the original gate G1 was out of reach under the noise model. The limit is approximate: on
 \nbZeroFloorBelow{} of the \nbDense{} files the floor itself is below it at $k=0$, so the noise fit over-estimates $\sigma$ there
 (row D: \nbZeroRowDBelow{} files). We checked the method against a clean reference: \siddN{} SIDD-CC captures from \siddCams{} phone cameras, each with a

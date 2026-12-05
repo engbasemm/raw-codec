@@ -299,6 +299,17 @@ if n4:
                     x = e[key]; b = f"nf{tag}{KN[k]}{nm}"
                     mac(b, f"{x['gap']:+.1f}"); mac(b + "Lo", f"{x['lo']:+.1f}"); mac(b + "Hi", f"{x['hi']:+.1f}"); mac(b + "Wins", f"{x['wins']}/{x['n']}")
             mac(f"nf{tag}{KN[k]}GbelowFloor", e["files_G_below_floor"])
+# ---------- review v1.2, N3: adaptive order-0 coder that pays for its histogram (tools/order0_adaptive.py), against the learned L2
+ao = jload(os.path.join(EVID, "order0_adaptive_val.json")); n4b = jload(os.path.join(EVID, "n4_rowg_rule.json"))
+if ao:
+    for k in KS:
+        r = ao["res"][f"k{k}"]
+        mac(f"ao{KN[k]}All", f2(r["adaptive_all"])); mac(f"ao{KN[k]}GonePassOne", f2(r["adaptive"][0][0]))
+        mac(f"ao{KN[k]}GonePassFour", f2(r["adaptive"][0][3]))
+        if n4b:
+            for tag in ("D", "I"):
+                l2m = n4b["rows"][tag]["k"][k]["L2_mean"]
+                mac(f"ao{KN[k]}Row{tag}Save", f"{100 * (1 - l2m / r['adaptive_all']):.1f}")
 # ---------- classical noise-bound baselines on the same crops (tools/gat_baseline.py)
 gb = jload(os.path.join(EVID, "gat_baseline_val.json"))
 if gb:
