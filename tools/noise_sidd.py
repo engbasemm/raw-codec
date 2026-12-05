@@ -12,6 +12,8 @@ from cfa_str and packed into 4 planes; the analysis uses a centred crop of CROP 
       lim_emp    as lim_true, with the measured law of the normalised noise (y - mu) / sigma_true of the plane (empirical CDF,
                  pooled over levels) instead of a Gaussian: the Gaussian has the largest entropy for its variance, so lim_true
                  over-estimates the limit when the real noise is heavy-tailed
+      lim_emp_strat  as lim_emp, with one empirical law per level stratum (4 quantile strata of mu): checks that pooling one CDF
+                 over all levels does not manufacture room (supervisor review v1.2, N1)
       ce_true    realised code length -log2 P(q(y) | mu) under N(mu, sigma_true^2): what a coder that knew mu and the noise
                  law would spend on these very pixels (checks the Gaussian model against the real noise)
 Pixels whose y is clipped (y <= 0 or y >= W) are kept in the rates and excluded from the variance fit.
@@ -135,14 +137,20 @@ def main():
               zh = np.where(ok[:, 1:] & ok[:, :-1], 1, 0).astype(bool); zv = (ok[1:] & ok[:-1])
               rh = float(np.corrcoef(z[:, 1:][zh], z[:, :-1][zh])[0, 1]); rv = float(np.corrcoef(z[1:][zv], z[:-1][zv])[0, 1])
               zz = z[ok]; kurt = float(np.mean(zz ** 4) / np.mean(zz ** 2) ** 2)
-              zs = np.sort(zz); ecdf = (lambda zs: lambda t: np.searchsorted(zs, t, side="right") / len(zs))(zs)
-              fits[-1] = fits[-1] + (ecdf,)
+              zt = zz[np.abs(zz) <= np.quantile(np.abs(zz), 0.999)]            # top 0.1 % of |z| trimmed (N1)
+              kurt_trim = float(np.mean(zt ** 4) / np.mean(zt ** 2) ** 2)
+              mk = lambda zs: (lambda t: np.searchsorted(zs, t, side="right") / len(zs))
+              zs = np.sort(zz); ecdf = mk(zs)
+              mo = mc[ok]; qe = np.quantile(mc.ravel(), [0.25, 0.5, 0.75])         # level strata on the crop's clean values
+              st_id = np.searchsorted(qe, mo); strat = [mk(np.sort(zz[st_id == i])) for i in range(4)]
+              fits[-1] = fits[-1] + (ecdf, qe, strat)
               row["planes"].append(dict(a_fit=af, c_fit=cf, a_true=at, c_true=ct, median_level=lvl, sigma_fit_over_true=sf / st,
-                                        corr_h=rh, corr_v=rv, kurtosis=kurt, clipped_frac=float(1 - ok.mean()), true_bins=tf))
+                                        corr_h=rh, corr_v=rv, kurtosis=kurt, kurtosis_trim999=kurt_trim,
+                                        var_z=float(zz.var()), mean_z=float(zz.mean()), clipped_frac=float(1 - ok.mean()), true_bins=tf))
           for k in KS:
-              idx, lims = [], dict(lim_proxy=0.0, lim_true=0.0, ce_true=0.0, lim_emp=0.0)
+              idx, lims = [], dict(lim_proxy=0.0, lim_true=0.0, ce_true=0.0, lim_emp=0.0, lim_emp_strat=0.0)
               for p in range(4):
-                  af, cf, at, ct, ecdf = fits[p]; lut, _ = bins(k, af, cf, int(B), W)
+                  af, cf, at, ct, ecdf, qe, strat = fits[p]; lut, _ = bins(k, af, cf, int(B), W)
                   y, mu = ycrop[p].ravel(), mcrop[p].ravel()
                   idx.append(lut[ycrop[p]])
                   yf = y.astype(float)
@@ -151,6 +159,9 @@ def main():
                   lims["lim_true"] += entropy(mu, st, lut, W) / 4
                   lims["ce_true"] += cross_entropy(y, mu, st, lut, W) / 4
                   lims["lim_emp"] += entropy(mu, st, lut, W, ecdf) / 4         # measured noise law, no Gaussian assumption
+                  sid = np.searchsorted(qe, mu)
+                  lims["lim_emp_strat"] += sum(entropy(mu[sid == i], st[sid == i], lut, W, strat[i]) * (sid == i).sum()
+                                               for i in range(4) if (sid == i).any()) / len(mu) / 4
               floor = code(tile(idx), "jpegxl") / (4 * CROP * CROP)
               row["res"][f"k{k}"] = dict(floor_bpp=floor, **lims)
           rows.append(row)
@@ -166,7 +177,7 @@ def main():
     summ = {}
     for k in KS:
         f = np.array([r["res"][f"k{k}"]["floor_bpp"] for r in rows])
-        s = {n: np.array([r["res"][f"k{k}"][n] for r in rows]) for n in ("lim_proxy", "lim_true", "ce_true", "lim_emp")}
+        s = {n: np.array([r["res"][f"k{k}"][n] for r in rows]) for n in ("lim_proxy", "lim_true", "ce_true", "lim_emp", "lim_emp_strat")}
         summ[f"k{k}"] = dict(floor=f.mean(), **{n: v.mean() for n, v in s.items()},
                              **{f"max_saving_{n}": 100 * (1 - v.mean() / f.mean()) for n, v in s.items()},
                              files_floor_below_lim_true=int((f < s["lim_true"]).sum()),
@@ -174,15 +185,20 @@ def main():
     ratio = [q["sigma_fit_over_true"] for r in rows for q in r["planes"]]
     out = dict(data=g.data, crop=CROP, n=len(rows), sigma_fit_over_true=dict(median=float(np.median(ratio)),
                p10=float(np.percentile(ratio, 10)), p90=float(np.percentile(ratio, 90))) if ratio else None, summary=summ, rows=rows, failed=failed,
-               n_fit_fallback=sum(1 for r in rows if r['fit_fallback']))
+               n_fit_fallback=sum(1 for r in rows if r['fit_fallback']),
+               planes_check={q: dict(median=float(np.median(v)), p10=float(np.percentile(v, 10)), p90=float(np.percentile(v, 90)))
+                             for q in ("var_z", "kurtosis", "kurtosis_trim999", "corr_h", "corr_v")
+                             for v in [[pl[q] for r in rows for pl in r["planes"]]] if v})
     json.dump(out, open(g.out, "w"), indent=1)
+    print("per-plane checks (median, p10, p90):", json.dumps(out["planes_check"]))
     print(f"failed {len(failed)}; codec fit needed the fallback in {out['n_fit_fallback']}")
     print(f"\n{len(rows)} instances; sigma_fit/sigma_true median {out['sigma_fit_over_true']}")
     for k in KS:
         z = summ[f"k{k}"]
         print(f"k={k:4.2f} floor {z['floor']:.3f} | limit proxy {z['lim_proxy']:.3f} ({z['max_saving_lim_proxy']:+.1f} %) | "
               f"true {z['lim_true']:.3f} ({z['max_saving_lim_true']:+.1f} %) | realised {z['ce_true']:.3f} "
-              f"({z['max_saving_ce_true']:+.1f} %) | measured-noise limit {z['lim_emp']:.3f} ({z['max_saving_lim_emp']:+.1f} %) | "
+              f"({z['max_saving_ce_true']:+.1f} %) | measured-noise limit {z['lim_emp']:.3f} ({z['max_saving_lim_emp']:+.1f} %), "
+              f"stratified {z['lim_emp_strat']:.3f} ({z['max_saving_lim_emp_strat']:+.1f} %) | "
               f"floor below it in {z['files_floor_below_lim_emp']}/{len(rows)}")
 
 

@@ -1,0 +1,456 @@
+{
+ "torch": "2.4.1+cu121",
+ "cuda": "12.1",
+ "cudnn": 90100,
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "l1": "runs/l1_lin_l0.05_s0/last.pth",
+ "l2": "runs/l2spf_on_l1_lin_l0.05_s0_50k_s0/last.pth",
+ "tile": 512,
+ "rows": [
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9397354125976562
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9858207702636719,
+      "bytes": 196104
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9856109619140625,
+      "bytes": 196104
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8976020812988281,
+      "bytes": 102380
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8960456848144531,
+      "bytes": 102380
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7930526733398438,
+      "bytes": 71136
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.7995948791503906,
+      "bytes": 71140
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.6314735412597656,
+      "bytes": 44428
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.6297683715820312,
+      "bytes": 44420
+     },
+     "cpu_self_ok": true
+    }
+   }
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9573135375976562
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9881515502929688,
+      "bytes": 209684
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.988250732421875,
+      "bytes": 209688
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9234962463378906,
+      "bytes": 108868
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9239997863769531,
+      "bytes": 108868
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8557586669921875,
+      "bytes": 78280
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8566818237304688,
+      "bytes": 78280
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7230987548828125,
+      "bytes": 51288
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.7230644226074219,
+      "bytes": 51292
+     },
+     "cpu_self_ok": true
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9716606140136719
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9941062927246094,
+      "bytes": 266792
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9942588806152344,
+      "bytes": 266792
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9179115295410156,
+      "bytes": 74300
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9177207946777344,
+      "bytes": 74296
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8527183532714844,
+      "bytes": 49316
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8476982116699219,
+      "bytes": 49312
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7618980407714844,
+      "bytes": 31880
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.7681617736816406,
+      "bytes": 31880
+     },
+     "cpu_self_ok": true
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9072189331054688
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9917526245117188,
+      "bytes": 221556
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9923057556152344,
+      "bytes": 221556
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9332084655761719,
+      "bytes": 122500
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9334754943847656,
+      "bytes": 122500
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8631515502929688,
+      "bytes": 90336
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8634757995605469,
+      "bytes": 90340
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 2.384185791015625e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7330436706542969,
+      "bytes": 61520
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.7319679260253906,
+      "bytes": 61528
+     },
+     "cpu_self_ok": true
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9334259033203125
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9941482543945312,
+      "bytes": 299164
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9937667846679688,
+      "bytes": 299164
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8792800903320312,
+      "bytes": 98640
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8788948059082031,
+      "bytes": 98640
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7654685974121094,
+      "bytes": 67924
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.75787353515625,
+      "bytes": 67920
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.6246604919433594,
+      "bytes": 42380
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.6133880615234375,
+      "bytes": 42388
+     },
+     "cpu_self_ok": true
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "l1": {
+    "raised": false,
+    "max_abs_dn": NaN,
+    "frac_px_differ": 0.9670257568359375
+   },
+   "l2": {
+    "k0.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9967575073242188,
+      "bytes": 260764
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9966888427734375,
+      "bytes": 260764
+     },
+     "cpu_self_ok": true
+    },
+    "k0.25": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.9054679870605469,
+      "bytes": 87280
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.9077033996582031,
+      "bytes": 87280
+     },
+     "cpu_self_ok": true
+    },
+    "k0.5": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.8286705017089844,
+      "bytes": 57916
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.8305244445800781,
+      "bytes": 57916
+     },
+     "cpu_self_ok": true
+    },
+    "k1.0": {
+     "residuals_equal": true,
+     "logw_max_diff": 4.76837158203125e-07,
+     "cuda_to_cpu": {
+      "raised": false,
+      "frac_wrong": 0.7385292053222656,
+      "bytes": 36396
+     },
+     "cuda_self_ok": true,
+     "cpu_to_cuda": {
+      "raised": false,
+      "frac_wrong": 0.7433967590332031,
+      "bytes": 36404
+     },
+     "cpu_self_ok": true
+    }
+   }
+  }
+ ],
+ "produced_by": "tools/cross_device.py"
+}

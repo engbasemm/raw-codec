@@ -3,6 +3,9 @@ lock (one training job on the machine), start only below GPU 75 C / CPU 75 C, th
 and resumed below 75 / 75 C, 4 CPU threads, nice 10. Thresholds, lock file and temps() are imported from protocol.py, not copied.
 
     ~/miniconda3/envs/openmmlab/bin/python tools/run_job.py --name <run> -- python -m rawcodec.train ... --out runs/<run>
+
+Hold: a job whose name starts with a line of runs/HOLD waits before it starts (e.g. detection runs until the gate thresholds are
+committed, supervisor review v1.2 N5).
 """
 import argparse, fcntl, os, signal, subprocess, sys, time
 
@@ -24,6 +27,18 @@ def main():
     def log(s):
         line = time.strftime("%Y-%m-%d %H:%M:%S ") + f"{g.name}: {s}"
         print(line, flush=True); logf.write(line + "\n"); logf.flush()
+
+    hold = os.path.join(HERE, "runs", "HOLD")              # one name prefix per line: matching jobs wait until the line is removed
+    def held():
+        try:
+            return any(l.strip() and g.name.startswith(l.strip()) for l in open(hold))
+        except FileNotFoundError:
+            return False
+    if held():
+        log(f"held by {hold}; waiting")
+        while held():
+            time.sleep(60)
+        log("hold released")
 
     lockf = open(P.LOCK, "w")
     try:
