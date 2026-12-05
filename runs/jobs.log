@@ -54,3 +54,11 @@
 2026-12-05 01:45:02 screen_hyper_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant hyper --out runs/screen_hyper_s0 --iters 10000 --val-every 2500 --seed 0
 2026-12-05 01:47:20 screen_hyper_s0: finished, exit 0
 2026-12-05 01:47:20 screen_ckbd_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant ckbd --out runs/screen_ckbd_s0 --iters 10000 --val-every 2500 --seed 0
+2026-12-05 01:49:32 screen_ckbd_s0: finished, exit 0
+2026-12-05 01:49:32 screen_charm_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant charm --out runs/screen_charm_s0 --iters 10000 --val-every 2500 --seed 0
+2026-12-05 01:53:36 screen_charm_s0: finished, exit 0
+2026-12-05 01:53:36 screen_charm_attn_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant charm_attn --out runs/screen_charm_attn_s0 --iters 10000 --val-every 2500 --seed 0
+2026-12-05 02:07:50 screen_charm_attn_s0: finished, exit 0
+2026-12-05 02:07:50 screen_ar_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.screen_entropy --l1 runs/jgcodec_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --variant ar --out runs/screen_ar_s0 --iters 10000 --val-every 2500 --seed 0
+2026-12-05 02:09:42 screen_ar_s0: finished, exit 0
+2026-12-05 02:10:16 l2spf_on_l1_lin_l0.05_s0_50k_s0: start: /home/basem/miniconda3/envs/openmmlab/bin/python -m rawcodec.train_l2 --arch spatialf --l1 runs/l1_lin_l0.05_s0/last.pth --data /media/PortableHDD/06_Datasets/rawpixls_cc0_packed --out runs/l2spf_on_l1_lin_l0.05_s0_50k_s0 --iters 50000 --val-every 10000 --seed 0

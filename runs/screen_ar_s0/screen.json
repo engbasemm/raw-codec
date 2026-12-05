@@ -1,0 +1,40 @@
+{
+ "variant": "ar",
+ "params": 1657034,
+ "seq_steps_24mp": 375001,
+ "ms_per_crop_parallel_estimate": 0.9968519210815431,
+ "final": {
+  "val_bpp": 0.2501409442087702,
+  "val_bpp_y": 0.247062686772362,
+  "val_bpp_z": 0.0030782574364081956,
+  "it": 10000
+ },
+ "history": [
+  {
+   "val_bpp": 0.6437603657995233,
+   "val_bpp_y": 0.3718109771155352,
+   "val_bpp_z": 0.27194938868398816,
+   "it": 2500
+  },
+  {
+   "val_bpp": 0.3435443346756374,
+   "val_bpp_y": 0.2848212358620843,
+   "val_bpp_z": 0.0587230988135531,
+   "it": 5000
+  },
+  {
+   "val_bpp": 0.2617944782917685,
+   "val_bpp_y": 0.25591575799697747,
+   "val_bpp_z": 0.00587872029479105,
+   "it": 7500
+  },
+  {
+   "val_bpp": 0.2501409442087702,
+   "val_bpp_y": 0.247062686772362,
+   "val_bpp_z": 0.0030782574364081956,
+   "it": 10000
+  }
+ ],
+ "l1": "runs/jgcodec_l0.05_s0/last.pth",
+ "note": "estimated rates on identical integer symbols; ranking only"
+}

@@ -1,0 +1,40 @@
+{
+ "variant": "charm",
+ "params": 2751778,
+ "seq_steps_24mp": 9,
+ "ms_per_crop_parallel_estimate": 2.770876884460449,
+ "final": {
+  "val_bpp": 0.3181978911734375,
+  "val_bpp_y": 0.29862567356654574,
+  "val_bpp_z": 0.01957221760689172,
+  "it": 10000
+ },
+ "history": [
+  {
+   "val_bpp": 0.8506102585926524,
+   "val_bpp_y": 0.5307682920792722,
+   "val_bpp_z": 0.31984196651338015,
+   "it": 2500
+  },
+  {
+   "val_bpp": 0.5598015741496635,
+   "val_bpp_y": 0.47008660233821153,
+   "val_bpp_z": 0.08971497181145195,
+   "it": 5000
+  },
+  {
+   "val_bpp": 0.3797874928790061,
+   "val_bpp_y": 0.35458715298372556,
+   "val_bpp_z": 0.02520033989528057,
+   "it": 7500
+  },
+  {
+   "val_bpp": 0.3181978911734375,
+   "val_bpp_y": 0.29862567356654574,
+   "val_bpp_z": 0.01957221760689172,
+   "it": 10000
+  }
+ ],
+ "l1": "runs/jgcodec_l0.05_s0/last.pth",
+ "note": "estimated rates on identical integer symbols; ranking only"
+}

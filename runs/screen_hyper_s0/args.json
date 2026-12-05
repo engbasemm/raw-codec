@@ -1,0 +1,13 @@
+{
+ "l1": "runs/jgcodec_l0.05_s0/last.pth",
+ "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+ "out": "runs/screen_hyper_s0",
+ "variant": "hyper",
+ "iters": 10000,
+ "batch": 8,
+ "crop": 224,
+ "lr": 0.0001,
+ "val_every": 2500,
+ "seed": 0,
+ "val_batches": 0
+}

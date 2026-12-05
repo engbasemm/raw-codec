@@ -326,3 +326,5 @@ centred crop; or ask the NOD authors.
   spread > 2 px), stage-1 conversion (done: 159 tensors), 12 epochs, val every epoch, seed 0, via run_job. Test split untouched.
   Not yet queued: the matching baseline (same config without the codec loss), needed for gate G1a; ask the author.
   GPU order: screening → row I → stage 2. PASCAL download: 14 parts, two streams, ~6 parts left at 01:40.
+- 5 Dec 02:10 screening (10k): ckbd 0.313, charm 0.318, charm_attn 0.348, hyper 0.505, ar 0.250 bpp (val estimates). Rule 1 → ckbd,
+  but not converged (charm falling fastest). `tools/queue_screen_60k.sh`: ckbd, charm, ar at 60k (~50 min) after row I.
