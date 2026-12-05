@@ -334,3 +334,4 @@ centred crop; or ask the NOD authors.
 - Screening at 60k: charm 0.204 < ckbd 0.221 (−7.4 %) > ar 0.196. Reverses the 10k ranking. Rule 1 → charm.
 - Open for the author: (1) stage 1 again with charm before stage 2, or stage 2 with the current checkerboard codec as queued;
   (2) the detector baseline for G1a.
+- 5 Dec 05:20: NOD download stalled at 1641/2688 since 03:35 (one throttled Drive connection, ~2.5 KB/s); restarted under tools/fetch_watchdog.sh (restarts after 20 min without progress; resumable via CRC skip).
