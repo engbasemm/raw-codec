@@ -328,3 +328,9 @@ centred crop; or ask the NOD authors.
   GPU order: screening → row I → stage 2. PASCAL download: 14 parts, two streams, ~6 parts left at 01:40.
 - 5 Dec 02:10 screening (10k): ckbd 0.313, charm 0.318, charm_attn 0.348, hyper 0.505, ar 0.250 bpp (val estimates). Rule 1 → ckbd,
   but not converged (charm falling fastest). `tools/queue_screen_60k.sh`: ckbd, charm, ar at 60k (~50 min) after row I.
+
+### 5 Dec 2026, 05:30 · row I and the 60k screening in; recommendation written (notes/architecture_options.md §6)
+- Row I + M0: +3.0 / +7.0 / +7.6 / +6.5 % vs floor; +4.2 / +9.4 / +10.8 / +11.4 % vs simulcast; 90 / 88 / 66 / 33 % of the noise limit.
+- Screening at 60k: charm 0.204 < ckbd 0.221 (−7.4 %) > ar 0.196. Reverses the 10k ranking. Rule 1 → charm.
+- Open for the author: (1) stage 1 again with charm before stage 2, or stage 2 with the current checkerboard codec as queued;
+  (2) the detector baseline for G1a.

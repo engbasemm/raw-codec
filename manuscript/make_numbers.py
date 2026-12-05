@@ -199,6 +199,23 @@ for tag, run in (("E", "l2sp_on_l1_lin_l0.05_s0_50k_s0"), ("H", "l2spf_on_l1_lin
         mac(base + "NLearned", f"{nl}/{len(tot)}")
 
 
+# ---------- entropy-model screening of the task layer (rawcodec/screen_entropy.py): frozen JointGAD front, identical integer
+# symbols, rate-only training, val estimates (ranking only). Macros scr<Variant><Budget> in bpp, scr<Variant>Passes.
+VN = {"hyper": "Hyper", "ckbd": "Ckbd", "charm": "Charm", "charm_attn": "CharmAttn", "ar": "Ar"}
+for v, vn in VN.items():
+    for suf, bn in (("_s0", "Tenk"), ("_60k_s0", "Sixtyk")):
+        d = jload(os.path.join(RUNS, f"screen_{v}{suf}", "screen.json"))
+        not_run = suf == "_60k_s0" and v in ("hyper", "charm_attn")      # left out of the 60k check by design (PLAN.md, 5 Dec)
+        mac(f"scr{vn}{bn}", f3(d["final"]["val_bpp"]) if d else ("---" if not_run else todo(f"screen {v}{suf}")))
+        if d and suf == "_s0":
+            mac(f"scr{vn}Passes", f"{d['seq_steps_24mp']:,}".replace(",", "{,}"))
+c60, h60, a60 = (jload(os.path.join(RUNS, f"screen_{v}_60k_s0", "screen.json")) for v in ("ckbd", "charm", "ar"))
+if c60 and h60 and a60:
+    c, h, a = (x["final"]["val_bpp"] for x in (c60, h60, a60))
+    mac("scrCharmVsCkbd", f"{100 * (1 - h / c):.1f}"); mac("scrArVsCkbd", f"{100 * (1 - a / c):.1f}")
+    mac("scrCharmGapToAr", f"{100 * (h / a - 1):.1f}")
+
+
 # ---------- noise limit (tools/noise_bound.py) and where the L2 bits go (tools/l2_breakdown.py), validation crops
 nb = jload(os.path.join(EVID, "noise_bound_val.json"))
 if nb:
@@ -214,6 +231,14 @@ if nb:
             sv = 100 * (1 - t / z["floor"]); mac(f"nb{KN[k]}RowD", f"{sv:+.1f}")
             mac(f"nb{KN[k]}Capture", f"{100 * sv / z['max_saving_pct']:.0f}" if sv > 0 else "0")
             mac(f"nb{KN[k]}RowDBelow", sum(1 for r in hi if rD[r["file"]]["res"][f"k{k}"]["total_bpp"] < r["res"][f"k{k}"]["bound_bpp"]))
+    rI = {r["file"]: r for r in (jload(os.path.join(RUNS, "l2spf_on_l1_lin_l0.05_s0_50k_s0", "eval_val", "l2_learned.json")) or {"rows": []})["rows"]}
+    for k in KS:                                                      # row I (adopted L2) against the same limit, same dense files
+        z = dense[f"k{k}"]
+        if rI:
+            t = sum(rI[r["file"]]["res"][f"k{k}"]["total_bpp"] for r in hi) / len(hi); sv = 100 * (1 - t / z["floor"])
+            mac(f"nb{KN[k]}RowI", f"{sv:+.1f}"); mac(f"nb{KN[k]}CaptureI", f"{100 * sv / z['max_saving_pct']:.0f}" if sv > 0 else "0")
+        else:
+            mac(f"nb{KN[k]}RowI", todo("row I")); mac(f"nb{KN[k]}CaptureI", todo("row I"))
 # ---------- classical noise-bound baselines on the same crops (tools/gat_baseline.py)
 gb = jload(os.path.join(EVID, "gat_baseline_val.json"))
 if gb:

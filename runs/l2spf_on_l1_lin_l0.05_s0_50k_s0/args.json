@@ -1,0 +1,16 @@
+{
+ "l1": "runs/l1_lin_l0.05_s0/last.pth",
+ "data": "/media/PortableHDD/06_Datasets/rawpixls_cc0_packed",
+ "out": "runs/l2spf_on_l1_lin_l0.05_s0_50k_s0",
+ "iters": 50000,
+ "batch": 8,
+ "crop": 224,
+ "lr": 0.0001,
+ "val_every": 10000,
+ "seed": 0,
+ "channels": 64,
+ "blocks": 3,
+ "arch": "spatialf",
+ "no_l1": false,
+ "val_batches": 0
+}

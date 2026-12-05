@@ -131,4 +131,28 @@ Sequential passes are counted for one 24 MP frame (packed 3000 × 2000; latent 7
 | Row G (`runs/l2sp_nol1_r2_s0`) | done 5 Dec 00:41 | Learned L2 alone loses to the floor by 18.0 / 18.2 / 23.4 / 38.3 % (k = 0 / 0.25 / 0.5 / 1). Row D beats it on 46/46 files at every k, by 13.2 / 22.4 / 25.1 / 28.9 points of the floor (bootstrap CIs 11–36, all exclude 0; macros `gapDG*`). **Rule 3: L1 helps L2; the layered design stands and M9 stays a candidate.** |
 | Row H (`runs/l2spf_on_l1_lin_l0.05_s0_s0`) | done 5 Dec 01:40 | Real bitstreams vs the floor: −3.5 / +6.2 / +6.3 / **+3.3 %** (row D: −4.8 / +4.2 / +1.7 / −9.4). Beats row D at all 4 k: +1.3 / +1.9 / +4.6 / +12.7 points, 43–46/46 files, bootstrap CIs exclude 0 (`gapHD*`). **Rule 2: adopt row H.** With M0 on top (`swMH*`, scripted in make_numbers.py; reproduces the row E figures): +2.5 / +6.2 / +6.3 / +3.7 % vs the floor, +3.7 / +8.5 / +9.6 / +8.8 % vs simulcast. Learned L2 chosen in 33 / 46 / 46 / 42 of 46 files. First configuration above the floor at every k. |
 | Screen at 10k (`runs/screen_*_s0`) | done 5 Dec 02:10 | Val bpp of the task stream (estimates): hyper 0.505 (2 passes), **ckbd 0.313** (3), charm 0.318 (9), charm_attn 0.348 (9), ar 0.250 (375,001; serial bound, −20 % vs ckbd). Rule 1 at 10k: keep ckbd. Caveat: all still falling; charm fastest (−16 % over the last 2.5k steps vs −9 % for ckbd). Self-attention did not help at this budget. ar barely uses the hyperprior (z 0.003 vs 0.02–0.05 bpp). |
-| Screen at 60k: ckbd, charm, ar (`runs/screen_*_60k_s0`) | queued after row I | Convergence check; rule 1 applied to these. |
+| Screen at 60k: ckbd, charm, ar (`runs/screen_*_60k_s0`) | done 5 Dec 05:11 | ckbd 0.221, **charm 0.204**, ar 0.196 bpp. charm is 7.4 % below ckbd and 4.5 % above the serial bound; curves flat at the end (< 1 % per 10k). **The 10k ranking reversed.** Rule 1: charm (9 passes, gain ≥ 2 %). Macros `scr*`. |
+| Row I = row H at 50k (`runs/l2spf_on_l1_lin_l0.05_s0_50k_s0`) | done 5 Dec 04:22 | vs the floor: −2.8 / +7.0 / +7.6 / +6.1 %; beats row E at every k by 1.2 / 2.2 / 5.7 / 15.5 points (44–46/46 files, CIs exclude 0; `gapIE*`). With M0: **+3.0 / +7.0 / +7.6 / +6.5 %** vs the floor, +4.2 / +9.4 / +10.8 / +11.4 % vs simulcast, all CIs exclude 0 (`swMI*`). Share of the noise limit captured (34 dense files): 90 / 88 / 66 / 33 % (row D: 51 / 52 / 14 / 0; `nb*CaptureI`). |
+
+## 6. Recommendation (5 Dec 2026, from the results above and the rules of section 4)
+
+**Residual layer (L2): row H's coder, 50k steps (row I), with the per-file mode switch M0.**
+- Rule 2 met twice: H beats D (20k) and I beats E (50k) at every k, intervals excluding 0.
+- With M0 it is above the floor at every k (+3.0 to +7.6 %) and above simulcast by +4.2 to +11.4 %.
+- It captures 88–90 % of the noise limit at k ≤ 0.25. More L2 context (M8) is not worth it there.
+- What is left is at k = 0.5 (66 %) and k = 1 (33 %). This is the only place where a further L2 change could pay. A candidate is a
+  wider spatial context at k = 1 only, but it is not proposed until the paper's main results are in.
+
+**Task layer (L1) entropy model: channel groups + checkerboard (M5, "charm"), 9 sequential passes.**
+- At 60k steps it is 7.4 % below the checkerboard and within 4.5 % of the serial autoregressive bound.
+- Self-attention (M6) was worse at 10k (+9 % vs charm) and slower per pass; dropped.
+- The serial autoregressive model (M4) is reported as the bound only. It suits the archive use case (U3), at minutes per frame.
+- L1 is about 3 % of the total rate, so this choice is about the task stream's rate at equal detection accuracy (G1a, use cases
+  U2 and U4), not the total.
+- Next step for L1: train charm jointly in stage 2 (path R) instead of the checkerboard. The queued stage-2 run uses the stage-1
+  codec as trained (checkerboard). Swapping the entropy model means a new stage-1 run first. **Author's decision.**
+
+**Design kept:** L1 + L2 layers (rule 3, row G: L1 is what makes L2 work); simulcast and the floor remain the comparisons.
+
+**Lesson for the protocol:** a 10k-step screening ranked by speed of convergence, not by final rate. Screenings are run to a
+flat curve from now on.
