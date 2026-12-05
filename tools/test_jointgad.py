@@ -112,4 +112,13 @@ res.append(ok(err < 1e-4, f"path R at inference: stages read the decoder's F0_ha
 with torch.no_grad():
     outs = bb(xin)
 res.append(ok(len(outs) == 4 and bb.codec_out is None, "path R at inference: backbone runs on F0_hat, no training outputs kept"))
+# 6: G1a baseline (use_codec=False): same detector, no codec, detection loss only
+m.backbone.path = "S"; m.backbone.use_codec = False; m.uncertainty = False
+torch.manual_seed(0); det = MODELS.build(m); det.init_weights(); det.train()
+losses = det.loss(inp, ds)
+res.append(ok(det.backbone.codec is None and set(losses) == {"loss_cls", "loss_bbox"},
+              f"G1a baseline: no codec, detection loss only: {sorted(losses)}"))
+det.zero_grad(set_to_none=True); det.parse_losses(losses)[0].backward()
+res.append(ok(det.backbone.conv1.weight.grad is not None and det.backbone.muzone.rho.grad is not None,
+              "G1a baseline: detection loss trains the stem and MuZone4"))
 print("ALL PASS" if all(res) else "SOME FAILED")

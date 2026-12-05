@@ -8,6 +8,7 @@ RawJointGADRetinaNet: RetinaNet whose loss adds the codec terms, balanced by lea
   L = exp(-s_det) L_det + exp(-s_cod) (R + lambda D_noise) + s_det + s_cod, plus the entropy bottleneck's auxiliary loss
   (which reaches only its quantiles). R in bits per sensor pixel; D_noise = mean(((x_hat - x) / sigma(x))^2) over the valid
   (unpadded) area, sigma from the per-file noise fit carried in the data sample's metainfo (noise, black, white).
+use_codec=False (backbone) gives the uncompressed-RAW baseline of gate G1a: the same detector without the codec, loss = L_det.
 The pipeline must not resize: the noise model and the Bayer grid hold only at native resolution (crop instead).
 """
 import math
@@ -32,14 +33,16 @@ SCALES = torch.exp(torch.linspace(math.log(0.11), math.log(256.0), 64)).tolist()
 
 @MODELS.register_module()
 class RawJointGADResNet(ResNet):
-    def __init__(self, codec=None, muzone=True, stem_from="torchvision://resnet50", path="R", **kwargs):
+    def __init__(self, codec=None, muzone=True, stem_from="torchvision://resnet50", path="R", use_codec=True, **kwargs):
         kwargs.pop("in_channels", None)
         assert kwargs.get("frozen_stages", -1) < 0, "the stem is the L1 latent and must train: set frozen_stages=-1"
         super().__init__(in_channels=4, **kwargs)
         self.muzone = MuZone4() if muzone else nn.Identity()
-        self.codec = LatentCodec(M=self.stem_channels if hasattr(self, "stem_channels") else 64, **(codec or {}))
+        # use_codec=False: the uncompressed-RAW baseline of gate G1a (same MuZone4, stem and stages; the stages read F0; no codec)
+        self.codec = LatentCodec(M=self.stem_channels if hasattr(self, "stem_channels") else 64, **(codec or {})) if use_codec else None
         self.stem_from = stem_from
         assert path in ("R", "S"), path
+        assert use_codec or path == "S", "without a codec the stages read F0: path='S'"
         self.path = path
         self.codec_out = None
 
@@ -54,6 +57,8 @@ class RawJointGADResNet(ResNet):
                 self.conv1.weight.copy_(torch.cat([w[:, :1], w[:, 1:2] / 2, w[:, 1:2] / 2, w[:, 2:3]], 1))
 
     def update(self):
+        if self.codec is None:
+            return
         self.codec.gaussian_conditional.update_scale_table(SCALES)
         self.codec.entropy_bottleneck.update(force=True)
 
@@ -62,7 +67,7 @@ class RawJointGADResNet(ResNet):
 
     def forward(self, x):
         f0 = self.stem_f0(x)
-        co = self.codec(f0, synth=self.training) if (self.training or self.path == "R") else None
+        co = self.codec(f0, synth=self.training) if self.codec is not None and (self.training or self.path == "R") else None
         self.codec_out = co if self.training else None
         outs = []
         h = co["f0_hat"] if self.path == "R" else f0
@@ -98,6 +103,8 @@ class RawJointGADRetinaNet(RetinaNet):
     def loss(self, batch_inputs, batch_data_samples):
         feats = self.extract_feat(batch_inputs)
         det = self.bbox_head.loss(feats, batch_data_samples)
+        if self.backbone.codec is None:                           # G1a baseline: detection loss only
+            return det
         r, d = self.codec_terms(batch_inputs, batch_data_samples)
         s_det, s_cod = (self.log_var[0], self.log_var[1]) if self.uncertainty else (self.log_var.new_zeros(()),) * 2
         w_det = torch.exp(-s_det)

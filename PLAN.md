@@ -356,3 +356,9 @@ compress/decompress (2 streams per group + z). Old checkerboard checkpoints load
 tensors load). tools/queue_stage2_pascal.sh stopped (it was waiting for PASCAL) and replaced by tools/queue_charm_stage1_stage2.sh:
 runs/jgcodec_charm_l0.05_s0 (50k steps, same settings as jgcodec_l0.05_s0 except --context; ~3 h) -> eval_l1 on val -> wait for
 PASCAL -> index, calibration -> stage2_pascal_R_charm_l0.05_s0. Log: logs/queue_charm_stage1_stage2.log.
+
+5 Dec 2026, 09:55: author: "yes, queue the G1a baseline after stage 2". rawdet/models.py: backbone use_codec=False = the same
+detector on uncompressed RAW (MuZone4 + 4-plane stem, stages on F0, path S, loss = detection only). configs/rawdet_baseline_retinanet_pascal.py:
+identical data/schedule/seed/ImageNet init, no codec, no uncertainty weighting (one term), no stage-1 checkpoint. tools/test_jointgad.py
+section 6 (both contexts): PASS. tools/queue_g1a_baseline.sh (log logs/queue_g1a_baseline.log) waits for queue_charm_stage1_stage2,
+then trains runs/baseline_pascal_raw_s0 (12 epochs, val every epoch). Test split not evaluated.
