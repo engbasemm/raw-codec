@@ -381,3 +381,9 @@ layering holds for the hyperprior L1, NOT for the stem L1 of row F), cross-devic
 float64 partly fixes), SIDD checks added and rerunning. Detection jobs held by runs/HOLD (tools/run_job.py) until the G1a/G1b
 thresholds are committed (N5).
 5 Dec 2026, 13:10: PREDECLARED.md committed (7d21455): G1a = path-R mAP@0.5 within 1.0 point of the uncompressed-RAW baseline, at the path-R model's own L1 rate; charm model decides; last epoch; read once on test (PASCAL, then NOD). G1b not yet fixed (waits for N1). runs/HOLD removed. Row J (row H's coder on the stem L1, runs/l2spf_on_jgcodec_l0.05_s0_s0, 20k) running since 13:07.
+5 Dec 2026, 13:15: SIDD rerun with the N1 checks (115 captures, 5 cameras, 0 failed): var(z) median 0.94 (p10 0.58, p90 1.04;
+camera S6 alone 0.63), kurtosis median 3.28 -> 3.05 with the top 0.1 % trimmed (near-Gaussian; heavy tails only on a few captures,
+mostly S6), spatial correlation ~0.02. Level-stratified measured limit: +6.0 / +11.6 / +14.9 / +18.9 % vs the floor, slightly MORE
+room than the pooled law (+5.3 / +10.6 / +13.5 / +17.0): pooling does not create room. The proxy (Table tab:limit method) is within
+0.2-1.7 points of the stratified limit. The floor beats the measured limit on 12/115 captures at k = 0 (3-4 at k > 0): the limit is
+an estimate, not a bound. The "several times" one-capture result was an S6 capture. Wording to change per N1.
