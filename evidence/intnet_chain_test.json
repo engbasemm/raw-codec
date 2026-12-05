@@ -1,0 +1,362 @@
+{
+ "n_files": 6,
+ "tile": 512,
+ "fa": 16,
+ "max_sum": 1361154280151.0,
+ "sums_below_2p53": true,
+ "rows": [
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 1116,
+   "l1_bytes_float": 1116,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 196396
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 102656
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 71408
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 44648
+    }
+   }
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 1112,
+   "l1_bytes_float": 1116,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 196372
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 102644
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 71396
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 44616
+    }
+   }
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 4748,
+   "l1_bytes_float": 4748,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 209744
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 108908
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 78328
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 51296
+    }
+   }
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 4744,
+   "l1_bytes_float": 4748,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 209724
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 108912
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 78336
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 51308
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 6292,
+   "l1_bytes_float": 6292,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 266856
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 74312
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 49332
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 31924
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_100D_-_RAW_3_2_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 6292,
+   "l1_bytes_float": 6292,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 266880
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 74316
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 49348
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 31920
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 1700,
+   "l1_bytes_float": 1704,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 221708
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 122644
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 90484
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 61608
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M10_-_RAW_3_2_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 1704,
+   "l1_bytes_float": 1704,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 221720
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 122656
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 90508
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 61600
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 3604,
+   "l1_bytes_float": 3604,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 299172
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 98656
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 67916
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 42396
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M3_-_RAW_3_2_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 3604,
+   "l1_bytes_float": 3604,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 299172
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 98648
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 67912
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 42392
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "sender": "cuda",
+   "l1_equal": true,
+   "l1_bytes": 4696,
+   "l1_bytes_float": 4696,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 260784
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 87276
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 57924
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 36404
+    }
+   }
+  },
+  {
+   "file": "Canon_-_EOS_M6_Mark_II_-_C-RAW_1_1_",
+   "sender": "cpu",
+   "l1_equal": true,
+   "l1_bytes": 4692,
+   "l1_bytes_float": 4696,
+   "k": {
+    "0.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 260788
+    },
+    "0.25": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 87284
+    },
+    "0.5": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 57924
+    },
+    "1.0": {
+     "wrong": 0,
+     "violations": 0,
+     "l2_bytes": 36408
+    }
+   }
+  }
+ ],
+ "all_ok": true,
+ "torch": "2.4.1+cu121",
+ "cuda": "12.1",
+ "l1_int_over_float_pct": -0.03610108303249149,
+ "produced_by": "tools/test_intnet_chain.py"
+}
