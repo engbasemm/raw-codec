@@ -101,59 +101,68 @@ def main():
     g = ap.parse_args()
     insts = sorted(d for d in glob.glob(os.path.join(g.data, "Raw/train/Data/*")) if os.path.isdir(d))
     rows = []
+    failed = []
     for d in insts[: g.max or None]:
-        fs = sorted(glob.glob(os.path.join(d, "*.MAT")))
-        get = lambda t: [f for f in fs if f"_{t}_RAW_" in f]
-        if not (get("NOISY") and get("GT") and get("METADATA")):
-            continue                                                        # not downloaded yet
-        meta = scipy.io.loadmat(get("METADATA")[0])
-        B, W = float(meta["BlackLevel"].ravel()[0]), int(round(float(meta["WhiteLevel"].ravel()[0])))
-        cfa = str(meta["cfa_str"].ravel()[0]).lower()
-        nz = scipy.io.loadmat(get("NOISY")[0])["data"].astype(np.float64) * (W - B) + B
-        gt = scipy.io.loadmat(get("GT")[0])["data"].astype(np.float64) * (W - B) + B
-        y_full = np.clip(np.rint(nz), 0, W).astype(np.int64); nonint = float(np.abs(nz - np.rint(nz)).max())
-        Py, Pm = rggb(y_full, cfa), rggb(gt, cfa)
-        cam = os.path.basename(d).split("_")[2]
-        row = dict(inst=os.path.basename(d), camera=cam, black=B, white=W, cfa=cfa, nonint_max=nonint, planes=[], res={})
-        ycrop = [centre(p) for p in Py]; mcrop = [centre(p) for p in Pm]
-        fits = []
-        for p in range(4):
-            af, cf, _ = noise_fit(Py[p], B, W)                     # the codec's fit, on the whole noisy plane
-            at, ct, tf = true_fit(Py[p].ravel().astype(float), Pm[p].ravel(), B, W)
-            lvl = float(np.median(Pm[p] - B))
-            sf, st = np.sqrt(af * max(lvl, 0) + cf), np.sqrt(at * max(lvl, 0) + ct)
-            fits.append((af, cf, at, ct))
-            yc, mc = ycrop[p].astype(float), mcrop[p]; ok = (ycrop[p] > 0) & (ycrop[p] < W)
-            z = (yc - mc) / np.sqrt(at * np.maximum(mc - B, 0) + ct)                       # noise in true-sigma units
-            zh = np.where(ok[:, 1:] & ok[:, :-1], 1, 0).astype(bool); zv = (ok[1:] & ok[:-1])
-            rh = float(np.corrcoef(z[:, 1:][zh], z[:, :-1][zh])[0, 1]); rv = float(np.corrcoef(z[1:][zv], z[:-1][zv])[0, 1])
-            zz = z[ok]; kurt = float(np.mean(zz ** 4) / np.mean(zz ** 2) ** 2)
-            zs = np.sort(zz); ecdf = (lambda zs: lambda t: np.searchsorted(zs, t, side="right") / len(zs))(zs)
-            fits[-1] = fits[-1] + (ecdf,)
-            row["planes"].append(dict(a_fit=af, c_fit=cf, a_true=at, c_true=ct, median_level=lvl, sigma_fit_over_true=sf / st,
-                                      corr_h=rh, corr_v=rv, kurtosis=kurt, clipped_frac=float(1 - ok.mean()), true_bins=tf))
-        for k in KS:
-            idx, lims = [], dict(lim_proxy=0.0, lim_true=0.0, ce_true=0.0, lim_emp=0.0)
-            for p in range(4):
-                af, cf, at, ct, ecdf = fits[p]; lut, _ = bins(k, af, cf, int(B), W)
-                y, mu = ycrop[p].ravel(), mcrop[p].ravel()
-                idx.append(lut[ycrop[p]])
-                yf = y.astype(float)
-                lims["lim_proxy"] += entropy(yf, np.sqrt(af * np.maximum(yf - B, 0) + cf), lut, W) / 4
-                st = np.sqrt(at * np.maximum(mu - B, 0) + ct)
-                lims["lim_true"] += entropy(mu, st, lut, W) / 4
-                lims["ce_true"] += cross_entropy(y, mu, st, lut, W) / 4
-                lims["lim_emp"] += entropy(mu, st, lut, W, ecdf) / 4         # measured noise law, no Gaussian assumption
-            floor = code(tile(idx), "jpegxl") / (4 * CROP * CROP)
-            row["res"][f"k{k}"] = dict(floor_bpp=floor, **lims)
-        rows.append(row)
-        r = row["res"]
-        pl = row["planes"]
-        print(row["inst"], cam, f"fit/true sigma {np.mean([q['sigma_fit_over_true'] for q in pl]):.2f}",
-              f"corr h/v {np.mean([q['corr_h'] for q in pl]):.2f}/{np.mean([q['corr_v'] for q in pl]):.2f}",
-              f"kurt {np.mean([q['kurtosis'] for q in pl]):.2f} clip {np.mean([q['clipped_frac'] for q in pl]):.3f}",
-              {k: (round(v["floor_bpp"], 2), round(v["lim_proxy"], 2), round(v["lim_true"], 2), round(v["lim_emp"], 2))
-               for k, v in r.items()}, flush=True)
+      try:
+          fs = sorted(glob.glob(os.path.join(d, "*.MAT")))
+          get = lambda t: [f for f in fs if f"_{t}_RAW_" in f]
+          if not (get("NOISY") and get("GT") and get("METADATA")):
+              continue                                                        # not downloaded yet
+          meta = scipy.io.loadmat(get("METADATA")[0])
+          B, W = float(meta["BlackLevel"].ravel()[0]), int(round(float(meta["WhiteLevel"].ravel()[0])))
+          cfa = str(meta["cfa_str"].ravel()[0]).lower()
+          nz = scipy.io.loadmat(get("NOISY")[0])["data"].astype(np.float64) * (W - B) + B
+          gt = scipy.io.loadmat(get("GT")[0])["data"].astype(np.float64) * (W - B) + B
+          y_full = np.clip(np.rint(nz), 0, W).astype(np.int64); nonint = float(np.abs(nz - np.rint(nz)).max())
+          Py, Pm = rggb(y_full, cfa), rggb(gt, cfa)
+          cam = os.path.basename(d).split("_")[2]
+          row = dict(inst=os.path.basename(d), camera=cam, black=B, white=W, cfa=cfa, nonint_max=nonint, planes=[], res={},
+                     fit_fallback=False)
+          ycrop = [centre(p) for p in Py]; mcrop = [centre(p) for p in Pm]
+          fits = []
+          for p in range(4):
+              try:
+                  af, cf, _ = noise_fit(Py[p], B, W)                 # the codec's fit, on the whole noisy plane
+              except ValueError:                                     # no 8x8 block fully above black: SIDD is not clipped at black
+                  af, cf, _ = noise_fit(Py[p], B, W, lo=float(Py[p].min()) + 1)   # same fallback as the NOD index
+                  row["fit_fallback"] = True
+              at, ct, tf = true_fit(Py[p].ravel().astype(float), Pm[p].ravel(), B, W)
+              lvl = float(np.median(Pm[p] - B))
+              sf, st = np.sqrt(af * max(lvl, 0) + cf), np.sqrt(at * max(lvl, 0) + ct)
+              fits.append((af, cf, at, ct))
+              yc, mc = ycrop[p].astype(float), mcrop[p]; ok = (ycrop[p] > 0) & (ycrop[p] < W)
+              z = (yc - mc) / np.sqrt(at * np.maximum(mc - B, 0) + ct)                       # noise in true-sigma units
+              zh = np.where(ok[:, 1:] & ok[:, :-1], 1, 0).astype(bool); zv = (ok[1:] & ok[:-1])
+              rh = float(np.corrcoef(z[:, 1:][zh], z[:, :-1][zh])[0, 1]); rv = float(np.corrcoef(z[1:][zv], z[:-1][zv])[0, 1])
+              zz = z[ok]; kurt = float(np.mean(zz ** 4) / np.mean(zz ** 2) ** 2)
+              zs = np.sort(zz); ecdf = (lambda zs: lambda t: np.searchsorted(zs, t, side="right") / len(zs))(zs)
+              fits[-1] = fits[-1] + (ecdf,)
+              row["planes"].append(dict(a_fit=af, c_fit=cf, a_true=at, c_true=ct, median_level=lvl, sigma_fit_over_true=sf / st,
+                                        corr_h=rh, corr_v=rv, kurtosis=kurt, clipped_frac=float(1 - ok.mean()), true_bins=tf))
+          for k in KS:
+              idx, lims = [], dict(lim_proxy=0.0, lim_true=0.0, ce_true=0.0, lim_emp=0.0)
+              for p in range(4):
+                  af, cf, at, ct, ecdf = fits[p]; lut, _ = bins(k, af, cf, int(B), W)
+                  y, mu = ycrop[p].ravel(), mcrop[p].ravel()
+                  idx.append(lut[ycrop[p]])
+                  yf = y.astype(float)
+                  lims["lim_proxy"] += entropy(yf, np.sqrt(af * np.maximum(yf - B, 0) + cf), lut, W) / 4
+                  st = np.sqrt(at * np.maximum(mu - B, 0) + ct)
+                  lims["lim_true"] += entropy(mu, st, lut, W) / 4
+                  lims["ce_true"] += cross_entropy(y, mu, st, lut, W) / 4
+                  lims["lim_emp"] += entropy(mu, st, lut, W, ecdf) / 4         # measured noise law, no Gaussian assumption
+              floor = code(tile(idx), "jpegxl") / (4 * CROP * CROP)
+              row["res"][f"k{k}"] = dict(floor_bpp=floor, **lims)
+          rows.append(row)
+          r = row["res"]
+          pl = row["planes"]
+          print(row["inst"], cam, f"fit/true sigma {np.mean([q['sigma_fit_over_true'] for q in pl]):.2f}",
+                f"corr h/v {np.mean([q['corr_h'] for q in pl]):.2f}/{np.mean([q['corr_v'] for q in pl]):.2f}",
+                f"kurt {np.mean([q['kurtosis'] for q in pl]):.2f} clip {np.mean([q['clipped_frac'] for q in pl]):.3f}",
+                {k: (round(v["floor_bpp"], 2), round(v["lim_proxy"], 2), round(v["lim_true"], 2), round(v["lim_emp"], 2))
+                 for k, v in r.items()}, flush=True)
+      except Exception as e:                                                 # recorded and reported, never silently dropped
+        failed.append(dict(inst=os.path.basename(d), error=repr(e)[:200])); print("FAILED", failed[-1], flush=True)
     summ = {}
     for k in KS:
         f = np.array([r["res"][f"k{k}"]["floor_bpp"] for r in rows])
@@ -164,8 +173,10 @@ def main():
                              files_floor_below_lim_emp=int((f < s["lim_emp"]).sum()))
     ratio = [q["sigma_fit_over_true"] for r in rows for q in r["planes"]]
     out = dict(data=g.data, crop=CROP, n=len(rows), sigma_fit_over_true=dict(median=float(np.median(ratio)),
-               p10=float(np.percentile(ratio, 10)), p90=float(np.percentile(ratio, 90))) if ratio else None, summary=summ, rows=rows)
+               p10=float(np.percentile(ratio, 10)), p90=float(np.percentile(ratio, 90))) if ratio else None, summary=summ, rows=rows, failed=failed,
+               n_fit_fallback=sum(1 for r in rows if r['fit_fallback']))
     json.dump(out, open(g.out, "w"), indent=1)
+    print(f"failed {len(failed)}; codec fit needed the fallback in {out['n_fit_fallback']}")
     print(f"\n{len(rows)} instances; sigma_fit/sigma_true median {out['sigma_fit_over_true']}")
     for k in KS:
         z = summ[f"k{k}"]

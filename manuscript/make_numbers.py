@@ -239,6 +239,23 @@ if nb:
             mac(f"nb{KN[k]}RowI", f"{sv:+.1f}"); mac(f"nb{KN[k]}CaptureI", f"{100 * sv / z['max_saving_pct']:.0f}" if sv > 0 else "0")
         else:
             mac(f"nb{KN[k]}RowI", todo("row I")); mac(f"nb{KN[k]}CaptureI", todo("row I"))
+# ---------- noise limit against a clean reference: SIDD-CC RAW (tools/noise_sidd.py, all complete scenes, 512 x 512 centre crop
+# per plane). Savings vs the floor: proxy = the method of Table tab:limit (fitted sigma, observed code as mean), gauss = clean mean
+# and true sigma, Gaussian, emp = clean mean, true sigma and the measured noise law (the reference limit).
+sd = jload(os.path.join(EVID, "noise_sidd.json"))
+if sd:
+    mac("siddN", sd["n"]); mac("siddFallback", sd.get("n_fit_fallback", 0)); mac("siddFailed", len(sd.get("failed", [])))
+    mac("siddCams", len({r["camera"] for r in sd["rows"]}))
+    q = sd["sigma_fit_over_true"]; mac("siddSigRatio", f2(q["median"])); mac("siddSigRatioLo", f2(q["p10"])); mac("siddSigRatioHi", f2(q["p90"]))
+    for k in KS:
+        z = sd["summary"][f"k{k}"]
+        for n, m in (("lim_proxy", "Proxy"), ("lim_true", "Gauss"), ("lim_emp", "Emp"), ("ce_true", "Real")):
+            mac(f"sidd{KN[k]}{m}", f"{z['max_saving_' + n]:+.1f}")
+        mac(f"sidd{KN[k]}Over", f"{z['max_saving_lim_proxy'] - z['max_saving_lim_emp']:.1f}")
+        mac(f"sidd{KN[k]}FloorBelow", z["files_floor_below_lim_emp"])
+else:
+    for n in ("siddN", "siddFallback", "siddFailed", "siddCams", "siddSigRatio", "siddSigRatioLo", "siddSigRatioHi"):
+        mac(n, todo("SIDD"))
 # ---------- classical noise-bound baselines on the same crops (tools/gat_baseline.py)
 gb = jload(os.path.join(EVID, "gat_baseline_val.json"))
 if gb:

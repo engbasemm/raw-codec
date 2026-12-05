@@ -330,12 +330,16 @@ which sees all four decoded neighbours, plane G1 costs \bdZeroGonePassFour{} bit
 for a coder with no context at all, and \bdOneGonePassFour{} against \bdOneGoneHzero{} at $k=1$. Second, at $k\le0.5$ the
 largest possible saving is below 15\,\%, so the original gate G1 was out of reach for any coder. The limit is approximate: on
 \nbZeroFloorBelow{} of the \nbDense{} files the floor itself is below it at $k=0$, so the noise fit over-estimates $\sigma$ there
-(row D: \nbZeroRowDBelow{} files). A second caveat is more serious. For a given variance the Gaussian has the largest
-entropy, so if the real noise is heavier-tailed the limit lies \emph{below} the values in Table~\ref{tab:limit} and more saving is
-possible. A first check against a clean reference (one SIDD-CC capture, mean of about 150 frames) found the fitted $\sigma$
-within about 1\,\% of the true one, but a noise kurtosis well above the Gaussian value; with the measured noise law the
-largest possible saving on that capture was several times the Gaussian estimate. \TODO{measure on all SIDD-CC captures
-(download running, tools/noise\_sidd.py) and replace Table~\ref{tab:limit} by the measured-noise limit}
+(row D: \nbZeroRowDBelow{} files). We checked the method against a clean reference: \siddN{} SIDD-CC captures from \siddCams{} phone cameras, each with a
+ground truth averaged over about 150 frames (512\,$\times$\,512 centre crop per plane). The codec's fitted $\sigma$ was
+\siddSigRatio{} times the true one (median; 10th--90th percentile \siddSigRatioLo{}--\siddSigRatioHi{}). With the clean value, the
+true $\sigma$ and the \emph{measured} law of the noise, the largest possible saving over the floor is \siddZeroEmp{},
+\siddQuarterEmp{}, \siddHalfEmp{} and \siddOneEmp\,\% at $k=0$, 0.25, 0.5 and 1. The method of Table~\ref{tab:limit} gives
+\siddZeroProxy{}, \siddQuarterProxy{}, \siddHalfProxy{} and \siddOneProxy\,\% on the same captures, so it overstates the room by
+\siddZeroOver{} to \siddOneOver{} points and the shares of the limit we report are, if anything, low. A Gaussian with the true
+$\sigma$ gives about half the measured-noise values (\siddZeroGauss{} to \siddOneGauss\,\%): the real noise is heavier-tailed,
+and a Gaussian limit would understate the room. On \siddFallback{} captures, and on the NOD night frames, no $8\times8$ block lay
+fully above the black level (these sensors record values below black); the fit then selects blocks above the sensor minimum.
 
 \begin{figure}[!tbp]
 \centering\includegraphics[width=\linewidth]{figures/fig_noise_limit.pdf}

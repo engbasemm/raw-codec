@@ -336,3 +336,11 @@ centred crop; or ask the NOD authors.
   (2) the detector baseline for G1a.
 - 5 Dec 05:20: NOD download stalled at 1641/2688 since 03:35 (one throttled Drive connection, ~2.5 KB/s); restarted under tools/fetch_watchdog.sh (restarts after 20 min without progress; resumable via CRC skip).
 - 5 Dec 05:45: restart did not help (new connection also ~3 KB/s: Drive throttles the file). Watchdog now restarts only on exit (STALL off). NOD val/test complete (400/400); train ~840 of 1888 on disk.
+
+### 5 Dec 2026, 06:15 · SIDD noise check done (115 captures, 5 cameras; started early at 05:40, CPU only)
+- First run crashed on a dark capture (no 8x8 block above black + 1; SIDD records values below black). noise_sidd.py: same
+  fallback as NOD when the codec's fit finds no block (2 captures), per-capture failures recorded (0).
+- sigma_fit / sigma_true median 0.98 (p10 0.68, p90 1.12).
+- Max saving vs floor, measured noise law: +5.3 / +10.6 / +13.5 / +17.0 %. The Table tab:limit method: +6.2 / +11.6 / +15.2 / +20.6 %
+  → overstates the room by 0.8–3.6 points (our capture shares are conservative). Gaussian with true sigma: about half.
+- Draft: the one-capture sentence and its TODO replaced by macros sidd* (make_numbers.py). Builds (13 pages).
