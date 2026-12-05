@@ -375,7 +375,7 @@ model. GPU order: charm stage 2 -> G1a baseline -> checkerboard stage 2.
 Author: supervisor reviewed v1.2 (reviews/paper2_v1.2_review.pdf, not yet in the repo): direction right; the next package goes to the
 supervisor only when the paper reaches the tier-1 state.
 
-5 Dec 2026, 13:30: supervisor review of v1.2 received (reviews/paper2_v1.2_review.pdf): right direction, not yet tier-1; next
+5 Dec 2026, 13:05: supervisor review of v1.2 received (reviews/paper2_v1.2_review.pdf): right direction, not yet tier-1; next
 package only at tier-1 (author). Action list: reviews/paper2_v1.2_actions.md. Done today on it: N4 rule (evidence/n4_rowg_rule.json:
 layering holds for the hyperprior L1, NOT for the stem L1 of row F), cross-device test (evidence/cross_device*.json: fails, silent;
 float64 partly fixes), SIDD checks added and rerunning. Detection jobs held by runs/HOLD (tools/run_job.py) until the G1a/G1b

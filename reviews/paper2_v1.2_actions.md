@@ -1,7 +1,7 @@
 # Actions on the supervisor review of v1.2 (5 Dec 2026)
 
 Review: `reviews/paper2_v1.2_review.pdf`. Verdict: right direction, not yet tier-1; the next package goes to the supervisor only at
-the tier-1 state (author, 5 Dec 2026). Status as of 5 Dec 2026, 13:30. Every number below comes from the named evidence file.
+the tier-1 state (author, 5 Dec 2026). Status as of 5 Dec 2026, 13:05. Every number below comes from the named evidence file.
 
 ## Reviewer's order of work
 
