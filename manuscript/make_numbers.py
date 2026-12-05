@@ -306,6 +306,9 @@ if gb:
         z = gb["summary"]["all"][f"k{k}"]
         mac(f"gbVst{KN[k]}", f2(z["jls_vst"]["mean"])); mac(f"gbVst{KN[k]}Save", f"{z['jls_vst']['saving_vs_floor_pct']:+.1f}")
         mac(f"gbConst{KN[k]}", f2(z["jls_const"]["mean"])); mac(f"gbConst{KN[k]}Save", f"{z['jls_const']['saving_vs_floor_pct']:+.1f}")
+        for c, nm in (("jls_idx", "Idx"), ("jxl_vst", "JxlVst")):         # review v1.2, N8: coder vs quantiser share
+            if c in z:
+                mac(f"gb{nm}{KN[k]}", f2(z[c]["mean"])); mac(f"gb{nm}{KN[k]}Save", f"{z[c]['saving_vs_floor_pct']:+.1f}")
 bd = jload(os.path.join(RUNS, "l2sp_on_l1_lin_l0.05_s0_s0", "breakdown_val.json"))
 if bd:
     for k in KS:

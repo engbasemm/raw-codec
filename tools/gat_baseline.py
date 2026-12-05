@@ -12,6 +12,10 @@ Same crops, same bound |x_hat - x| <= k sigma(x), sigma(x) = sqrt(a max(x - blac
              the decoder inverts f and rounds to the nearest code. N is the largest value whose reconstruction meets the bound
              on every pixel of the file (searched down from floor(k S); the encoder checks, the decoder needs only N).
   floor      the paper's floor (noise-shaped indices + JPEG XL), copied from eval_l2 for the same crops.
+  jls_idx    JPEG-LS lossless on the same noise-shaped indices as the floor (same quantiser, other entropy coder).
+  jxl_vst    JPEG XL lossless after the same VST, uniformly quantised with step 2N+1 (N the largest value meeting the bound on
+             every pixel; same transform as jls_vst, other entropy coder). With these, floor vs jls_idx isolates the entropy coder
+             at the floor's quantiser, and floor vs jxl_vst the quantiser at JPEG XL (supervisor review v1.2, N8).
 
     OMP_NUM_THREADS=4 nice -n 15 ~/venvs/paper2/bin/python -I tools/gat_baseline.py --data <packed> \
         --l1-eval runs/l1_lin_l0.05_s0/eval_val --floor runs/l1_lin_l0.05_s0/eval_val/l2_summary.json --out evidence/gat_baseline_val.json
@@ -22,7 +26,7 @@ import imagecodecs as ic
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from floor_check import tile  # noqa: E402
+from floor_check import bins, tile  # noqa: E402
 
 KS = (0.0, 0.25, 0.5, 1.0)
 SIDE_BYTES = 64
@@ -95,6 +99,30 @@ def main():
                     if ok:
                         r["jls_vst_bpp"] = (bits + 8 * SIDE_BYTES) / n; r["jls_vst_near"] = N; r["jls_vst_S"] = Sf; done = True; break
                 assert done, (stem, k)
+            # same noise-shaped indices as the floor, JPEG-LS lossless
+            idx = []
+            for p, (a, b) in enumerate(ab):
+                lut = np.arange(white + 1) if k == 0 else bins(k, a, b, int(black), white)[0]
+                idx.append(lut[X[p]])
+            bits, _ = jls_bits(tile(idx), 0); r["jls_idx_bpp"] = (bits + 8 * SIDE_BYTES) / n
+            # JPEG XL after the VST, uniform quantiser with step 2N+1
+            if k == 0:
+                s_ = ic.jpegxl_encode(tile([X[p] for p in range(4)]).astype(np.uint16), lossless=True, effort=7, numthreads=4)
+                r["jxl_vst_bpp"] = (8 * len(s_) + 8 * SIDE_BYTES) / n; r["jxl_vst_N"] = 0
+            else:
+                done = False
+                for N in range(int(np.floor(k * Sf)), -1, -1):
+                    st = 2 * N + 1; Q = [np.floor((G[p] + N) / st).astype(np.int64) for p in range(4)]; ok = True
+                    for p in range(4):
+                        finv, off = inv[p]
+                        xr = np.clip(np.round(finv((Q[p] * st - off) / Sf)), 0, white)
+                        if not (np.abs(xr - X[p]) <= k * sig[p] + 1e-9).all():
+                            ok = False; break
+                    if ok:
+                        img_q = tile(Q); s_ = ic.jpegxl_encode(img_q.astype(np.uint16), lossless=True, effort=7, numthreads=4)
+                        assert np.array_equal(np.asarray(ic.jpegxl_decode(s_)).reshape(img_q.shape), img_q)
+                        r["jxl_vst_bpp"] = (8 * len(s_) + 8 * SIDE_BYTES) / n; r["jxl_vst_N"] = N; done = True; break
+                assert done, (stem, k, "jxl_vst")
             row["res"][f"k{k}"] = r
         rows.append(row)
         print(stem, {k: (round(v["floor_bpp"], 2), round(v["jls_const_bpp"], 2), round(v["jls_vst_bpp"], 2), v["jls_vst_near"])
@@ -106,7 +134,7 @@ def main():
             fl = np.mean([r["res"][f"k{k}"]["floor_bpp"] for r in sel])
             summ[name][f"k{k}"] = {c: dict(mean=float(np.mean([r["res"][f"k{k}"][c + "_bpp"] for r in sel])),
                                            saving_vs_floor_pct=float(100 * (1 - np.mean([r["res"][f"k{k}"][c + "_bpp"] for r in sel]) / fl)))
-                                   for c in ("floor", "jls_const", "jls_vst")}
+                                   for c in ("floor", "jls_const", "jls_vst", "jls_idx", "jxl_vst")}
     json.dump(dict(data=g.data, floor=g.floor, S=S, summary=summ, rows=rows), open(g.out, "w"), indent=1)
     for name, s in summ.items():
         print(f"\n{name} ({s['n']} files): mean bpp (saving vs floor)")

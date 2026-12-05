@@ -241,7 +241,13 @@ occur: a quarter of the cameras quantise on the camera side, which leaves gaps a
 near-lossless after a variance-stabilising transform with the largest step that keeps every pixel within the bound, costs
 \gbVstQuarter, \gbVstHalf{} and \gbVstOne{} bits per sensor pixel at $k=0.25$, $0.5$ and $1$ (\gbVstQuarterSave,
 \gbVstHalfSave{} and \gbVstOneSave\,\% against the floor); JPEG-LS with one constant step per file costs \gbConstQuarter{} to
-\gbConstOne, since the darkest pixels set the step (\texttt{tools/gat\_baseline.py}).
+\gbConstOne, since the darkest pixels set the step (\texttt{tools/gat\_baseline.py}). The gap of the variance-stabilised coder
+has two parts. With the floor's own indices, JPEG-LS instead of JPEG~XL costs \gbIdxQuarterSave, \gbIdxHalfSave{} and
+\gbIdxOneSave\,\% (the entropy coder); with JPEG~XL after the variance-stabilising transform and a uniform step, the
+quantiser costs \gbJxlVstQuarterSave, \gbJxlVstHalfSave{} and \gbJxlVstOneSave\,\%. The floor is itself the classical
+noise-equalising coder (quantisation to the noise, as in~\cite{jahne2016noiseeq}, followed by JPEG~XL), with an integer
+quantiser whose bins follow the noise exactly rather than through a transform; every comparison with it is a comparison with
+the classical baseline.
 
 \textbf{L1 + L2 against the floor.} Table~\ref{tab:dev} compares the bitstreams tried so far on the \nValCrops{} validation crops.
 A residual coded by JPEG~XL never beats the floor: the L1 reconstruction tells it less than the neighbouring pixels already do.
