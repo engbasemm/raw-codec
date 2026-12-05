@@ -1,0 +1,101 @@
+{
+ "n_files": 2,
+ "tile": 512,
+ "rows": [
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.0,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 196104,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 196104
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.25,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 102380,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 102380
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 0.5,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 71136,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 71136
+  },
+  {
+   "file": "Apple_-_iPhone_8_-_16bit_4_3_",
+   "k": 1.0,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 44412,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 44428
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.0,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 209692,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 209684
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.25,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 108868,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 108868
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 0.5,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 78264,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 78280
+  },
+  {
+   "file": "Canon_-_Canon_PowerShot_ELPH_310_HS_-_12bit_12bit_CHDK_ver._1.4.1_4_3_",
+   "k": 1.0,
+   "inputs_equal": true,
+   "cuda_to_cpu_wrong": 0,
+   "int_bytes": 51288,
+   "cpu_to_cuda_wrong": 0,
+   "cuda_to_cuda_wrong": 0,
+   "cpu_to_cpu_wrong": 0,
+   "float_bytes": 51288
+  }
+ ],
+ "all_exact_cross_device": true,
+ "worst_sum": 6879747646855.0,
+ "sums_below_2p53": true,
+ "int_over_float_bytes_pct": -0.0027836802108160974,
+ "torch": "2.4.1+cu121",
+ "cuda": "12.1",
+ "produced_by": "tools/test_intnet.py"
+}
