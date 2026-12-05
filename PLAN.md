@@ -335,3 +335,4 @@ centred crop; or ask the NOD authors.
 - Open for the author: (1) stage 1 again with charm before stage 2, or stage 2 with the current checkerboard codec as queued;
   (2) the detector baseline for G1a.
 - 5 Dec 05:20: NOD download stalled at 1641/2688 since 03:35 (one throttled Drive connection, ~2.5 KB/s); restarted under tools/fetch_watchdog.sh (restarts after 20 min without progress; resumable via CRC skip).
+- 5 Dec 05:45: restart did not help (new connection also ~3 KB/s: Drive throttles the file). Watchdog now restarts only on exit (STALL off). NOD val/test complete (400/400); train ~840 of 1888 on disk.
