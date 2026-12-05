@@ -102,9 +102,11 @@ levels; JPEG~XL~\cite{alakuijala2019jpegxl} is the strongest general lossless co
 codes a learned lossy layer plus a bounded residual. For CFA data, lossless and near-lossless coding of real Bayer
 captures was studied early with classical coders~\cite{bazhyna2008cfa}; CNN prediction inside a predictive lossless coder
 followed~\cite{ayyoubzadeh2020mosaic}, and RAWIC~\cite{zheng2026rawic} recently reported a learned lossless Bayer coder about
-8\,\% below JPEG~XL on DSLR captures. Gains reported on RAW simulated from RGB
-images~\cite{li2024rawsnapshots} may not carry over, since simulated RAW lacks the real sensor noise. \TODO{verify the
-simulation's noise model in \cite{li2024rawsnapshots} before keeping this sentence}
+8\,\% below JPEG~XL on DSLR captures. $\rho$-Vision~\cite{li2024rawsnapshots} runs detection and compression directly on
+RAW and trains on RAW simulated from RGB datasets by an unpaired (CycleGAN) mapping; whether such simulated RAW reproduces the
+real sensor noise that bounds a near-lossless coder is not established, so we evaluate on real captures only. JPEG~AI, the
+first learned image coding standard, serves human viewing and machine consumption from one compressed-domain
+representation~\cite{ascenso2023jpegai}, for processed RGB images and without a per-pixel bound.
 \textbf{Quantising to the noise.} Noise equalisation transforms sensor data so that the noise is constant, quantises to
 it and codes the result losslessly (``quasi-lossless''), and finds that about eight bits suffice for any
 sensor~\cite{jahne2016noiseeq}. Astronomy has long quantised with a step proportional to the noise before lossless
