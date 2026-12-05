@@ -362,3 +362,9 @@ detector on uncompressed RAW (MuZone4 + 4-plane stem, stages on F0, path S, loss
 identical data/schedule/seed/ImageNet init, no codec, no uncertainty weighting (one term), no stage-1 checkpoint. tools/test_jointgad.py
 section 6 (both contexts): PASS. tools/queue_g1a_baseline.sh (log logs/queue_g1a_baseline.log) waits for queue_charm_stage1_stage2,
 then trains runs/baseline_pascal_raw_s0 (12 epochs, val every epoch). Test split not evaluated.
+
+5 Dec 2026, 12:25: charm stage 1 done (runs/jgcodec_charm_l0.05_s0, 11:45) + eval_l1 on val (real bitstreams). Against the checkerboard
+stage 1 (jgcodec_l0.05_s0), same settings: L1 bytes +3.3 % in total (229,900 -> 237,412 B; per-file geometric mean +10.3 %, bootstrap
+CI +3.5 to +19.5 %; charm smaller on 19/46 files), val D_noise (estimate, last step) 28.9 -> 25.7. Joint R-D training lands on a different
+operating point, so this is not the screening's equal-distortion comparison (frozen front, rate only: charm -7.4 %). Not a rate win
+at stage 1; the deciding comparison is rate at equal detection accuracy after stage 2. Stage 2 stays queued with charm (author decision).
