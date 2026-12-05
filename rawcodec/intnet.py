@@ -25,7 +25,7 @@ import torch.nn.functional as F
 from .l2 import ORDER, PHASES, SCALES
 from .l2f import FRAC_BELOW, NF, NW, L2SpatialF
 
-FA = 12                     # fractional bits of activations and features
+FA = int(__import__("os").environ.get("INTNET_FA", 16))   # fractional bits (16: chosen 5 Dec 2026, see PLAN; 12 cost 1-3 % in L2)
 ONE = float(2 ** FA)
 W_MAX_BITS = 14             # |integer weight| < 2^14
 LOG_MANT_BITS = 16          # mantissa table of det_log
@@ -34,8 +34,17 @@ SLOPE_NUM, SLOPE_DEN = 41.0, 4096.0
 EXACT = 2.0 ** 53
 
 
-def _floor_div_pow2(x, bits):
-    return torch.floor(x / float(2 ** bits))
+ACC_MAX = [0.0]             # largest |accumulated sum| seen by any integer layer (must stay below 2^53: see acc_ok)
+
+
+def _track(acc):
+    ACC_MAX[0] = max(ACC_MAX[0], float(acc.abs().max()))
+    return acc
+
+
+def acc_ok():
+    """(largest sum seen, whether it is below 2^53, i.e. every float64 sum of integers was exact)."""
+    return ACC_MAX[0], ACC_MAX[0] < EXACT
 
 
 class IConv(nn.Module):
@@ -52,7 +61,7 @@ class IConv(nn.Module):
 
     def forward(self, x):
         with torch.backends.cudnn.flags(enabled=False):
-            acc = F.conv2d(x, self.W, self.b, padding=self.padding)
+            acc = _track(F.conv2d(x, self.W, self.b, padding=self.padding))
         return torch.floor((acc + 2.0 ** (self.fw - 1)) / 2.0 ** self.fw)
 
 
@@ -192,3 +201,106 @@ def convert(fl: L2SpatialF) -> IntL2F:
     m = IntL2F(fl.cpu()).double()
     m.cond = fl.cond
     return m
+
+
+# ==================================================================================== L1: hyperprior codec (RawMSH, linear input)
+class IDeconv(nn.Module):
+    """Integer transposed convolution (same requantisation as IConv)."""
+
+    def __init__(self, d: nn.ConvTranspose2d):
+        super().__init__()
+        w = d.weight.detach().double()
+        fw = int(W_MAX_BITS - 1 - math.ceil(math.log2(float(w.abs().max()) + 1e-12)))
+        self.fw, self.stride, self.padding, self.output_padding = fw, d.stride, d.padding, d.output_padding
+        self.register_buffer("W", torch.round(w * 2.0 ** fw))
+        b = d.bias.detach().double() if d.bias is not None else torch.zeros(w.shape[1], dtype=torch.float64)
+        self.register_buffer("b", torch.round(b * 2.0 ** fw * ONE))
+
+    def forward(self, x):
+        with torch.backends.cudnn.flags(enabled=False):
+            acc = F.conv_transpose2d(x, self.W, self.b, stride=self.stride, padding=self.padding,
+                                     output_padding=self.output_padding)
+        _track(acc)
+        return torch.floor((acc + 2.0 ** (self.fw - 1)) / 2.0 ** self.fw)
+
+
+class IIGDN(nn.Module):
+    """Inverse GDN, y = x sqrt(beta + gamma x^2), on integers: x^2 requantised to FA bits, integer gamma and beta, exact sum,
+    then sqrt and one product, both correctly rounded in IEEE float64 (device-independent), then floor."""
+
+    def __init__(self, g):
+        super().__init__()
+        gamma = g.gamma_reparam(g.gamma).detach().double(); beta = g.beta_reparam(g.beta).detach().double()
+        C = gamma.shape[0]
+        fw = int(W_MAX_BITS - 1 - math.ceil(math.log2(float(gamma.abs().max()) + 1e-12)))
+        self.fw = fw
+        self.register_buffer("G", torch.round(gamma.reshape(C, C, 1, 1) * 2.0 ** fw))
+        self.register_buffer("B", torch.round(beta * 2.0 ** fw * ONE))
+
+    def forward(self, x):
+        x2 = torch.floor(_track(x * x) / ONE)
+        with torch.backends.cudnn.flags(enabled=False):
+            acc = _track(F.conv2d(x2, self.G, self.B))
+        norm = torch.floor(acc / 2.0 ** self.fw).clamp_min(0)
+        return torch.floor(x * torch.sqrt(norm) / 2.0 ** (FA // 2))
+
+
+class IntMSH(nn.Module):
+    """Device-independent decoder of a trained RawMSH (mu = 0): integer h_s and g_s, entropy tables computed once (here, on the
+    CPU) and stored. The encoder keeps the float analysis transforms (they run only on the sender) but codes y around the
+    INTEGER decoder's means and indexes, so both sides use identical parameters. Output: decoded DN as integers."""
+
+    def __init__(self, net):
+        super().__init__()
+        net = net.cpu().eval()
+        self.g_a, self.h_a = net.g_a, net.h_a                         # float, encoder only
+        hs = net.h_s; self.hs = nn.ModuleList([IDeconv(hs[0]), IDeconv(hs[2]), IConv(hs[4])])
+        gs = net.g_s; self.gs = nn.ModuleList([IDeconv(gs[0]), IIGDN(gs[1]), IDeconv(gs[2]), IIGDN(gs[3]),
+                                               IDeconv(gs[4]), IIGDN(gs[5]), IDeconv(gs[6])])
+        net.entropy_bottleneck.update(force=True)                    # tables built once, on the CPU
+        self.eb, self.gc = net.entropy_bottleneck, net.gaussian_conditional
+        self.register_buffer("t_scale", self.gc.scale_table.double() * ONE)
+        self.register_buffer("lb", torch.tensor(float(self.gc.lower_bound_scale.bound) * ONE, dtype=torch.float64))
+
+    def to_device(self, dev):
+        """Move to dev; the entropy-model tables are copied, never rebuilt."""
+        self.to(dev)
+        return self
+
+    def _hs(self, z_int):
+        h = ileaky(self.hs[0](z_int)); h = ileaky(self.hs[1](h)); o = self.hs[2](h)
+        return o.chunk(2, 1)                                          # scales, means (integers at FA bits)
+
+    def _gs(self, y_int):
+        h = y_int
+        for layer in self.gs:
+            h = layer(h)
+        return h
+
+    def _indexes(self, s_int):
+        s = torch.maximum(s_int, self.lb)
+        return (len(self.t_scale) - 1 - (s.unsqueeze(-1) <= self.t_scale[:-1]).sum(-1)).int()
+
+    def _z_int(self, z_strings, shape):
+        zh = self.eb.decompress(z_strings, shape)                     # symbols + stored medians (one IEEE float32 add)
+        return torch.floor(zh.double() * ONE + 0.5)
+
+    def _to_dn(self, x_int, black, white):
+        xh = torch.clamp(x_int, 0, ONE)                               # [0, 1] at FA bits
+        return torch.clamp(torch.floor((xh * (white - black) + ONE / 2) / ONE) + black, 0, white)
+
+    @torch.no_grad()
+    def compress(self, tp):
+        """tp: (1, 4, h, w) normalised linear input, padded to 32 (float32, any device)."""
+        y = self.g_a(tp.float()); z = self.h_a(y)
+        z_strings = self.eb.compress(z)
+        s_int, m_int = self._hs(self._z_int(z_strings, z.shape[-2:]))
+        y_strings = self.gc.compress(y.double(), self._indexes(s_int), means=m_int / ONE)
+        return {"strings": [y_strings, z_strings], "shape": z.shape[-2:]}
+
+    @torch.no_grad()
+    def decompress(self, strings, shape, black, white):
+        s_int, m_int = self._hs(self._z_int(strings[1], shape))
+        y_hat = self.gc.decompress(strings[0], self._indexes(s_int), means=m_int / ONE)   # symbols + means, exact in float64
+        x_int = self._gs(torch.round(y_hat.double() * ONE))
+        return self._to_dn(x_int, black, white)

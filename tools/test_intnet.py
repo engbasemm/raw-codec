@@ -11,7 +11,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import torch
-from rawcodec.intnet import convert, side_inputs
+from rawcodec.intnet import acc_ok, FA, convert, side_inputs
 from rawcodec.l2f import ARCHS, sigma_feature
 from rawcodec.train_l2 import KS, Tables, residuals
 
@@ -55,9 +55,9 @@ with torch.no_grad():
             r["float_bytes"] = sum(len(x) for x in fl_g.compress(xh_n, logw, ks.cuda(), d))
             ok_all &= same_in and all(r[f"{a_}_to_{b_}_wrong"] == 0 for a_, b_ in (("cuda", "cpu"), ("cpu", "cuda"), ("cuda", "cuda"), ("cpu", "cpu")))
             rows.append(r); print(r, flush=True)
-worst, exact = im["cpu"].check_range()
+worst, exact = acc_ok()
 tot_i = sum(r["int_bytes"] for r in rows); tot_f = sum(r["float_bytes"] for r in rows)
-out = dict(n_files=N, tile=512, rows=rows, all_exact_cross_device=bool(ok_all), worst_sum=worst, sums_below_2p53=exact,
+out = dict(n_files=N, tile=512, fa=FA, rows=rows, all_exact_cross_device=bool(ok_all), worst_sum=worst, sums_below_2p53=exact,
            int_over_float_bytes_pct=100 * (tot_i / tot_f - 1), torch=torch.__version__, cuda=torch.version.cuda,
            produced_by="tools/test_intnet.py")
 json.dump(out, open("evidence/intnet_l2_test.json", "w"), indent=1)
